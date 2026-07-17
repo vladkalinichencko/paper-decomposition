@@ -1,0 +1,14 @@
+{
+ "seed_arxiv": "2403.00642",
+ "nodes": {
+  "W4392428088": {
+   "title": "Rethinking The Uniformity Metric in Self-Supervised Learning",
+   "year": 2024,
+   "cites": 0,
+   "oa_id": "W4392428088",
+   "depth": 0,
+   "seed": true
+  }
+ },
+ "edges": []
+}

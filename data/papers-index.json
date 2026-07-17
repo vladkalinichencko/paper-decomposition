@@ -1,0 +1,93 @@
+{
+ "papers": [
+  {
+   "slug": "compositional-interpretability-haiku",
+   "title": "From Mechanistic to Compositional Interpretability",
+   "year": 2026,
+   "card": "data/cards/compositional-interpretability-haiku.json"
+  },
+  {
+   "slug": "compositional-interpretability",
+   "title": "From Mechanistic to Compositional Interpretability",
+   "year": 2026,
+   "card": "data/cards/compositional-interpretability.json",
+   "deep": "data/compositional-interpretability.deep.html",
+   "explainer": "data/compositional-interpretability.explainer.html",
+   "decomp": "data/decomp-compositional-interpretability.json"
+  },
+  {
+   "slug": "uniformity-rethink-2024",
+   "title": "Rethinking the Uniformity Metric in Self-Supervised Learning",
+   "year": 2024,
+   "card": "data/cards/uniformity-rethink-2024.json",
+   "decomp": "data/decomp-uniformity-rethink.json"
+  },
+  {
+   "slug": "towards-monosemanticity-sae",
+   "title": "Towards Monosemanticity: SAE (Bricken et al. 2023)",
+   "year": 2023,
+   "card": "data/cards/towards-monosemanticity-sae.json"
+  },
+  {
+   "slug": "vicreg-2022",
+   "title": "VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning",
+   "year": 2022,
+   "card": "data/cards/vicreg-2022.json",
+   "decomp": "data/decomp-vicreg.json"
+  },
+  {
+   "slug": "barlow-twins-2021",
+   "title": "Barlow Twins: Self-Supervised Learning via Redundancy Reduction",
+   "year": 2021,
+   "card": "data/cards/barlow-twins-2021.json",
+   "decomp": "data/decomp-barlow-twins.json"
+  },
+  {
+   "slug": "dino-2021",
+   "title": "Emerging Properties in Self-Supervised Vision Transformers",
+   "year": 2021,
+   "card": "data/cards/dino-2021.json",
+   "decomp": "data/decomp-dino.json"
+  },
+  {
+   "slug": "simsiam-2020",
+   "title": "Exploring Simple Siamese Representation Learning",
+   "year": 2020,
+   "card": "data/cards/simsiam-2020.json",
+   "decomp": "data/decomp-simsiam.json"
+  },
+  {
+   "slug": "byol-2020",
+   "title": "Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning",
+   "year": 2020,
+   "card": "data/cards/byol-2020.json",
+   "decomp": "data/decomp-byol.json"
+  },
+  {
+   "slug": "simclr-2020",
+   "title": "A Simple Framework for Contrastive Learning of Visual Representations",
+   "year": 2020,
+   "card": "data/cards/simclr-2020.json",
+   "decomp": "data/decomp-simclr.json"
+  },
+  {
+   "slug": "alignment-uniformity-2020",
+   "title": "Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere",
+   "year": 2020,
+   "card": "data/cards/alignment-uniformity-2020.json",
+   "decomp": "data/decomp-alignment-uniformity.json"
+  },
+  {
+   "slug": "moco-2019",
+   "title": "Momentum Contrast for Unsupervised Visual Representation Learning",
+   "year": 2019,
+   "card": "data/cards/moco-2019.json",
+   "decomp": "data/decomp-moco.json"
+  }
+ ],
+ "citegraphs": [
+  "citegraph-internatlas.json",
+  "citegraph.json",
+  "citegraph-ssl-union.json"
+ ]
+}

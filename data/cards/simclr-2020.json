@@ -1,0 +1,307 @@
+{
+ "slug": "simclr-2020",
+ "title": "A Simple Framework for Contrastive Learning of Visual Representations",
+ "year": 2020,
+ "one_liner": "Simplified contrastive learning framework using data augmentation composition, projection head, and large batches to learn visual representations without memory bank or specialized architectures.",
+ "choices": [
+  {
+   "axis": "problem",
+   "instance_id": "unsupervised-representation-learning",
+   "params": {},
+   "why": "Core motivation: learning effective visual representations from unlabeled data is a long-standing problem in deep learning.",
+   "quote": "Learning effective visual representations without human supervision is a long-standing problem.",
+   "delta": {
+    "before": "Prior generative and discriminative approaches either computationally expensive or rely on ad-hoc heuristics",
+    "after": "Contrastive learning with carefully chosen components yields simple, scalable, high-performance solution"
+   },
+   "final": true
+  },
+  {
+   "axis": "object",
+   "instance_id": "visual-image-representations",
+   "params": {},
+   "why": "The paper focuses on learning representations of images from the ImageNet dataset and tests on visual classification tasks.",
+   "quote": "SimCLR: a simple framework for contrastive learning of visual representations",
+   "delta": {},
+   "final": true
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "two-view-stochastic-augmentation",
+   "params": {
+    "num_views": 2,
+    "augmentation_family": "random_crop, color_distortion, gaussian_blur"
+   },
+   "why": "Creating positive pairs from independent augmentations of same image is central to contrastive task definition; ablations show composition is crucial.",
+   "quote": "Two separate data augmentation operators are sampled from the same family of augmentations (t ~ T and t' ~ T) and applied to each data example to obtain two correlated views.",
+   "delta": {
+    "before": "Prior work defined contrastive tasks via specialized architectures or fixed splitting procedures",
+    "after": "Augmentation composition decouples predictive task from encoder architecture"
+   }
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "random-crop-resize-augmentation",
+   "params": {
+    "crop_size_range": "0.08 to 1.0 in area",
+    "aspect_ratio_range": "3/4 to 4/3",
+    "resize_to": 224,
+    "horizontal_flip_prob": 0.5
+   },
+   "why": "Ablations in Figure 5 show crop is essential; Figure 3 shows it enables global-to-local and adjacent view prediction naturally.",
+   "quote": "We show that this complexity can be avoided by performing simple random cropping (with resizing) of target images, which creates a family of predictive tasks.",
+   "delta": {}
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "color-distortion-augmentation",
+   "params": {
+    "jitter_strength": 0.8,
+    "drop_probability": 0.2,
+    "color_jitter_params": "brightness, contrast, saturation, hue"
+   },
+   "why": "Ablations show random crop alone allows models to exploit color shortcut; crop + color distortion is critical combination for generalizable features.",
+   "quote": "One composition of augmentations stands out: random cropping and random color distortion... it is critical to compose cropping with color distortion in order to learn generalizable features.",
+   "delta": {
+    "before": "Unsupervised learning could exploit low-level shortcuts like color histograms",
+    "after": "Color distortion forces learning of semantic features invariant to appearance changes"
+   }
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "gaussian-blur-augmentation",
+   "params": {
+    "kernel_size": "10% of image height/width",
+    "sigma_range": [
+     0.1,
+     2.0
+    ],
+    "apply_probability": 0.5
+   },
+   "why": "Ablations show blur improves ResNet-50 from 63.2% to 64.5%; included in default augmentation policy for final model.",
+   "quote": "We blur the image 50% of the time using a Gaussian kernel.",
+   "delta": {}
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "nt-xent-contrastive-loss",
+   "params": {
+    "similarity": "cosine (L2 normalized dot product)",
+    "temperature": "tuned per batch size, default 0.5-1.0",
+    "negatives_per_positive": "2(N-1) from in-batch samples"
+   },
+   "why": "Ablations in Table 4 show NT-Xent outperforms margin and logistic loss; Table 5 shows L2 normalization and temperature are essential.",
+   "quote": "Let sim(u, v) = u^T v / ||u|| ||v|| denote the dot product between L2 normalized u and v (i.e. cosine similarity)... we term it NT-Xent (the normalized temperature-scaled cross entropy loss).",
+   "delta": {
+    "before": "Prior contrastive loss functions (margin, logistic) required semi-hard negative mining to weight examples by hardness",
+    "after": "NT-Xent with normalization and temperature automatically weights negatives by their relative hardness"
+   },
+   "final": true
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "in-batch-negative-sampling",
+   "params": {
+    "batch_size": "256-8192",
+    "negatives_source": "other augmented examples in minibatch"
+   },
+   "why": "Paper replaces memory bank with large batch in-batch negatives; shown to be sufficient with proper batch size (Figure 9).",
+   "quote": "We do not sample negative examples explicitly. Instead, given a positive pair, similar to (Chen et al., 2017), we treat the other 2(N-1) augmented examples within a minibatch as negative examples.",
+   "delta": {
+    "before": "Prior methods (MoCo, InstDisc, PIRL) required explicit memory bank to store representations",
+    "after": "Large batch size provides sufficient negative examples in-batch, eliminating memory bank complexity"
+   }
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "global-batch-norm",
+   "params": {
+    "aggregation": "across all devices",
+    "purpose": "prevent information leakage from same-device positive pairs"
+   },
+   "why": "Distributed training with local BN allows model to exploit shortcuts; global BN ensures representations are not improved by local information.",
+   "quote": "In distributed training with data parallelism, the BN mean and variance are typically aggregated locally per device... We address this issue by aggregating BN mean and variance over all devices during the training.",
+   "delta": {
+    "before": "Standard batch norm in distributed training aggregates statistics per device locally",
+    "after": "Global batch norm prevents information leakage that would improve prediction without improving representations"
+   }
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "projection-head-mlp",
+   "params": {
+    "architecture": "two-layer MLP",
+    "hidden_dim": "typically same as input",
+    "activation": "ReLU",
+    "output_dim": 128
+   },
+   "why": "Figure 8 shows nonlinear projection improves by 3% over linear and >10% over no projection; used for loss computation but discarded for downstream tasks.",
+   "quote": "A small neural network projection head g(·) that maps representations to the space where contrastive loss is applied. We use a MLP with one hidden layer to obtain z_i = g(h_i) = W^(2) σ(W^(1) h_i) where σ is a ReLU nonlinearity.",
+   "delta": {
+    "before": "Prior work used linear projections or no projection; representation quality degraded",
+    "after": "Nonlinear projection improves quality; representation before projection preserves information lost during contrastive training"
+   }
+  },
+  {
+   "axis": "architecture",
+   "instance_id": "resnet-base-encoder",
+   "params": {
+    "backbone": "ResNet-50, ResNet-50 (2x), ResNet-50 (4x)",
+    "pooling": "average pooling",
+    "output_dimension": 2048
+   },
+   "why": "Paper uses ResNet as standard baseline; no architectural constraints required for contrastive framework, unlike prior work.",
+   "quote": "Our framework allows various choices of the network architecture without any constraints. We opt for simplicity and adopt the commonly used ResNet (He et al., 2016).",
+   "delta": {
+    "before": "Prior methods (DIM, CPC v2) required custom architectures with constrained receptive fields",
+    "after": "Standard ResNet sufficient; decoupling task definition from architecture enables simpler, more powerful encoders"
+   },
+   "final": true
+  },
+  {
+   "axis": "training",
+   "instance_id": "large-batch-training",
+   "params": {
+    "batch_size_range": [
+     256,
+     512,
+     1024,
+     2048,
+     4096,
+     8192
+    ],
+    "default_batch_size": 4096
+   },
+   "why": "Figure 9 shows larger batches significantly improve performance at fixed epochs; enables training without memory bank.",
+   "quote": "Contrastive learning benefits from larger batch sizes and longer training compared to its supervised counterpart.",
+   "delta": {
+    "before": "Smaller batches sufficient for supervised learning; memory bank required for contrastive learning to have enough negatives",
+    "after": "Large batch sizes provide sufficient negative examples in-batch; larger batches benefit contrastive learning more than supervised"
+   },
+   "final": true
+  },
+  {
+   "axis": "training",
+   "instance_id": "lars-optimizer-large-batch",
+   "params": {
+    "optimizer": "LARS",
+    "learning_rate": "0.3 * BatchSize / 256",
+    "weight_decay": 0.0001,
+    "scaling": "linear LR scaling for larger batches"
+   },
+   "why": "LARS stabilizes training with large batch sizes; standard SGD/Momentum with linear scaling becomes unstable.",
+   "quote": "Training with large batch size may be unstable when using standard SGD/Momentum with linear learning rate scaling (Goyal et al., 2017). To stabilize the training, we use the LARS optimizer (You et al., 2017).",
+   "delta": {}
+  },
+  {
+   "axis": "training",
+   "instance_id": "long-training-epochs",
+   "params": {
+    "default_epochs": 100,
+    "best_result_epochs": 1000,
+    "convergence_epochs": ">= 300"
+   },
+   "why": "Figure 9 and B.1 show longer training improves performance; larger batches amplify benefits of longer training.",
+   "quote": "Training longer also provides more negative examples, improving the results.",
+   "delta": {
+    "before": "Supervised learning converges in ~90 epochs on ImageNet; longer training shows no benefit",
+    "after": "Contrastive learning continues improving with longer training; 1000 epochs achieves best results"
+   }
+  },
+  {
+   "axis": "training",
+   "instance_id": "linear-warmup-schedule",
+   "params": {
+    "warmup_epochs": 10,
+    "type": "linear"
+   },
+   "why": "Part of default training recipe; standard practice for large learning rate initialization in large batch training.",
+   "quote": "We train at batch size 4096 for 100 epochs. Furthermore, we use linear warmup for the first 10 epochs, and decay the learning rate with the cosine decay schedule without restarts.",
+   "delta": {}
+  },
+  {
+   "axis": "training",
+   "instance_id": "cosine-learning-rate-decay",
+   "params": {
+    "schedule": "cosine decay",
+    "restarts": false
+   },
+   "why": "Specified in default training recipe; enables smooth learning rate reduction over training.",
+   "quote": "We decay the learning rate with the cosine decay schedule without restarts",
+   "delta": {}
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "linear-eval-imagenet",
+   "params": {
+    "dataset": "ImageNet ILSVRC-2012",
+    "protocol": "linear evaluation (frozen base encoder)",
+    "metric": "top-1 accuracy"
+   },
+   "why": "Primary evaluation metric following standard protocol for self-supervised learning; shows quality of learned representations.",
+   "quote": "We follow the widely used linear evaluation protocol (Zhang et al., 2016; Oord et al., 2018; Bachman et al., 2019), where a linear classifier is trained on top of the frozen base network, and test accuracy is used as a proxy for representation quality.",
+   "delta": {},
+   "final": true
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "linear-eval-simclr-resnet50-76point5",
+   "params": {
+    "model": "ResNet-50 (4x)",
+    "accuracy_top1": 0.765,
+    "prior_sota": 0.714,
+    "improvement": "7% relative"
+   },
+   "why": "Main result: matches supervised ResNet-50 performance; 7% relative improvement over prior self-supervised SOTA.",
+   "quote": "By combining these findings, we achieve a new state-of-the-art in self-supervised and semi-supervised learning on ImageNet ILSVRC-2012 (Russakovsky et al., 2015). Under the linear evaluation protocol, SimCLR achieves 76.5% top-1 accuracy, which is a 7% relative improvement over previous state-of-the-art",
+   "delta": {}
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "semi-supervised-1percent-labels",
+   "params": {
+    "label_fraction": 0.01,
+    "dataset": "ImageNet class-balanced 1% subset",
+    "metric": "top-5 accuracy",
+    "accuracy": 0.858
+   },
+   "why": "Shows pretraining benefit in semi-supervised regime; 10% relative improvement over prior SOTA.",
+   "quote": "When fined-tuned on only 1% of the labels, we achieve 85.8% top-5 accuracy, outperforming AlexNet with 100x fewer labels.",
+   "delta": {}
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "color-histogram-shortcut-hypothesis",
+   "params": {
+    "phenomenon": "color distribution correlates across patches",
+    "consequence": "nets exploit shortcut without learning generalizable features"
+   },
+   "why": "Figure 6 shows color histograms alone distinguish images; paper uses this to justify color distortion necessity.",
+   "quote": "We conjecture that one serious issue when using only random cropping as data augmentation is that most patches from an image share a similar color distribution. Figure 6 shows that color histograms alone suffice to distinguish images. Neural nets may exploit this shortcut to solve the predictive task.",
+   "delta": {},
+   "final": true
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "information-loss-in-contrastive-projection",
+   "params": {
+    "observation": "z = g(h) loses information compared to h",
+    "evidence": "Table 3 shows h predicts transformations better than g(h)"
+   },
+   "why": "Table 3 experiments show representation h before projection preserves transformation information lost during contrastive training.",
+   "quote": "We conjecture that the importance of using the representation before the nonlinear projection is due to loss of information induced by the contrastive loss. In particular, z = g(h) is trained to be invariant to data transformation. Thus, g can remove information that may be useful for the downstream task, such as the color or orientation of objects.",
+   "delta": {
+    "before": "Projection head output z is best representation (standard practice in supervised learning)",
+    "after": "Pre-projection representation h better preserves downstream-task-relevant information despite invariance training"
+   }
+  }
+ ],
+ "symbols": {
+  "h_i": "representation vector from base encoder after average pooling",
+  "z_i": "projected representation, output of projection head g(h_i)",
+  "tau": "temperature parameter in NT-Xent loss, tuned per batch size",
+  "N": "number of examples in minibatch",
+  "t, t_prime": "stochastic augmentation functions sampled from family T",
+  "sim": "cosine similarity, computed as L2 normalized dot product"
+ }
+}

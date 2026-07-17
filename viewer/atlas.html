@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Атлас поля — одна конструкция</title>
+<style>
+ :root{--bg:#fdfcf9;--txt:#20222a;--dim:#7a7466;--red:#c9403f;--blue:#3d6bb0;--border:#e2dcc9}
+ body{margin:0 auto;max-width:900px;font:15px/1.6 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--txt);padding:28px 20px 80px}
+ h1{font-size:21px;margin:0 0 4px} .k{color:var(--dim);font-size:13px}
+ .problem{margin:26px 0 0;border:1px solid var(--border);border-radius:14px;background:#fff;overflow:hidden}
+ .problem>header{padding:12px 18px;background:#faf6ec;border-bottom:1px solid var(--border)}
+ .problem h2{margin:0;font-size:16px;color:#8a4b1f}
+ .problem .pdef{margin:4px 0 0;font-size:13.5px;color:#5e5a4e}
+ .sol{padding:12px 18px;border-bottom:1px solid #f0ece0;display:grid;grid-template-columns:230px 1fr;gap:14px}
+ .sol:last-child{border-bottom:none}
+ .sol .name{font-weight:600;font-size:14px}
+ .sol .name .fam{color:#7a4fa3;font-size:11px;font-weight:400}
+ .papers{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
+ .chip{font-size:11px;background:#e9eef6;color:#2c4a75;border-radius:6px;padding:1px 7px}
+ .sol .def{font-size:13.5px}
+ .delta{margin-top:6px;font-size:13px}
+ .delta .b{color:#a05b32}.delta .a{color:#1d7a4f}
+ .ops{background:#f4f1e8;border-radius:8px;padding:6px 10px;margin-top:6px;font:11.5px/1.5 ui-monospace,monospace;white-space:pre-wrap;color:#4a4636}
+ details{margin-top:6px} summary{cursor:pointer;font-size:12px;color:var(--dim)}
+ #err{color:#a33332;font:13px monospace;white-space:pre-wrap}
+ @media(max-width:700px){.sol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Атлас: проблемы поля и кто их чем решил</h1>
+<div id="err"></div>
+<div id="atlas"></div>
+<script>
+const ROOT = (typeof location!=='undefined' && String(location.protocol).startsWith('http')) ? '..' : 'http://localhost:8787';
+async function boot(){
+ try{
+  const fac = await (await fetch(ROOT+'/data/facets.json?'+Date.now(),{cache:'no-store'})).json();
+  const I = fac.instances;
+  const slugs = [...new Set(Object.values(I).flatMap(i=>i.papers||[]))];
+  const cards = {};
+  for(const s of slugs){
+    try{ cards[s] = await (await fetch(`${ROOT}/data/cards/${s}.json?`+Date.now(),{cache:'no-store'})).json(); }catch(e){}
+  }
+  const deltaOf = (iid) => {
+    for(const c of Object.values(cards))
+      for(const ch of c.choices||[])
+        if(ch.instance_id===iid && ch.delta && (ch.delta.after||ch.delta.before)) return ch.delta;
+    return null;
+  };
+  // problems worth showing: solved by >=2 distinct solutions OR by shared solutions
+  const solversOf = {};
+  for(const [id,inst] of Object.entries(I))
+    if(inst.solves && I[inst.solves]){ (solversOf[inst.solves] = solversOf[inst.solves]||[]).push(inst); }
+  const blocks = [];
+  for(const [pid, sols] of Object.entries(solversOf)){
+    const papers = new Set(sols.flatMap(s=>s.papers||[]));
+    if(sols.length < 2 && papers.size < 2) continue;
+    blocks.push([pid, sols, papers.size]);
+  }
+  blocks.sort((a,b)=> b[2]-a[2] || b[1].length-a[1].length);
+  let h = '';
+  for(const [pid, sols] of blocks){
+    const P = I[pid];
+    h += `<section class="problem"><header><h2>${P.label}</h2><div class="pdef">${P.definition||''}</div></header>`;
+    // collapse family children under their family node when family itself is in sols? show each solution row
+    const real = sols.filter(s=>!s.auto_family);
+    real.sort((a,b)=>(b.papers||[]).length-(a.papers||[]).length);
+    for(const s of real){
+      const d = deltaOf(s.id);
+      const fam = s.parent && I[s.parent] && I[s.parent].auto_family ? I[s.parent].label : null;
+      h += `<div class="sol"><div>
+        <div class="name">${s.label}${fam?`<br><span class="fam">${fam}</span>`:''}</div>
+        <div class="papers">${(s.papers||[]).map(p=>`<span class="chip">${p.replace(/-20\d\d.*/,'')}</span>`).join('')}</div>
+      </div><div>
+        <div class="def">${s.definition||''}</div>
+        ${d?`<div class="delta"><span class="b">было: ${d.before||'—'}</span><br><span class="a">стало: ${d.after||'—'}</span></div>`:''}
+        ${(s.ops||[]).length?`<details><summary>операции</summary><div class="ops">${s.ops.join('\n')}</div></details>`:''}
+      </div></div>`;
+    }
+    h += `</section>`;
+  }
+  if(!h) h = '<p class="k">Пока нет проблем с ≥2 решениями — разбери больше статей.</p>';
+  document.getElementById('atlas').innerHTML = h;
+ }catch(e){ document.getElementById('err').textContent='Ошибка: '+e; }
+}
+boot();
+</script>
+</body>
+</html>

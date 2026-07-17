@@ -1,0 +1,68 @@
+{
+ "paper": {
+  "id": "compositional-interpretability",
+  "title": "From Mechanistic to Compositional Interpretability",
+  "one_liner": "Категорный каркас для мехинтерпа: интерпретация = пара отображений (синтаксис→объяснения, семантика→объяснения), обязанных коммутировать; качество = faithfulness + complexity по MDL; поиск объяснений = compressive refinement.",
+  "field_path": ["machine-learning", "interpretability", "mechanistic-interpretability", "theory"],
+  "A_backbone": ["none/theory (применимо к любому)"],
+  "B_objective": ["не генеративная цель — формализация интерпретаций"],
+  "C_paradigm": ["theory"],
+  "D_losses": ["L(M,I_S) = L_rep(M) + L_int(M,I_C) — description length как оптимизируемый скаляр", "distortion metric d (L2/KL) с порогом ε для faithfulness"],
+  "E_data": ["без экспериментов; faithfulness определяется относительно распределения данных D"],
+  "problem_addressed": "У мехинтерпа нет формального критерия: объяснения нельзя объективно верифицировать, сравнивать и композировать. Декомпозиция по архитектурным границам (нейроны/слои) может быть некомпозициональной — локально верные описания частей не складываются в глобальное объяснение.",
+  "assumptions": [
+   "Компзициональность (Фреге): смысл целого выводим из смыслов частей и их структуры",
+   "Weak principle of explanatory optimism (гипотеза, не доказана): важное поведение хорошо обученной модели человеко-понимаемо; формально кодируется как comonotonic coding distribution",
+   "Compositional sparsity (Danhofer et al.): функции, эффективно вычислимые по Тьюрингу, допускают разреженную декомпозицию — граф растёт полиномиально",
+   "Семантика модели фиксирована и известна в closed form (нет алеаторной неопределённости) — поэтому MDL можно решать как rate-distortion, а не как soft trade-off",
+   "Faithfulness относительна: задаётся метрикой d, распределением данных и порогом ε"
+  ],
+  "measurements": [
+   "Работа теоретическая: вместо экспериментов — теоремы. Th 3.3: composional description length ограничивает сверху минимальную длину описания объяснения",
+   "Prop 4.2 (parsimony criterion): refinement улучшает объяснение ⟺ выигрыш в representation complexity ≥ рост interpretation complexity",
+   "Cor 4.4: при comonotonic coding любой compressive refinement гарантированно улучшает полную description length"
+  ],
+  "lineage": ["Tull et al. 2024 (compositional interpretability для QNLP)", "Ayonrinde & Jaburi 2025 (explanatory faithfulness, MDL-SAE)", "Sharkey et al. 2025 (decompose-describe-validate workflow)", "Grünwald MDL", "Coecke & Kissinger (string diagrams)", "Bricken et al. 2023 (SAE)", "Geiger et al. (causal abstraction)"]
+ },
+ "nodes": [
+  {"id": "machine-learning", "label": "Machine Learning", "kind": "field"},
+  {"id": "interpretability", "label": "Interpretability", "kind": "field"},
+  {"id": "mechanistic-interpretability", "label": "Mechanistic Interpretability", "kind": "field"},
+  {"id": "no-formal-framework-mi", "label": "Нет формального критерия качества объяснений", "kind": "problem"},
+  {"id": "non-compositional-decomposition", "label": "Архитектурная декомпозиция ≠ функциональные атомы", "kind": "problem"},
+  {"id": "category-theory", "label": "Category Theory", "kind": "concept"},
+  {"id": "string-diagrams", "label": "String Diagrams", "kind": "concept"},
+  {"id": "mdl", "label": "Minimum Description Length", "kind": "concept"},
+  {"id": "rate-distortion", "label": "Rate-Distortion Theory", "kind": "concept"},
+  {"id": "sparse-autoencoder", "label": "Sparse Autoencoders (SAE)", "kind": "method"},
+  {"id": "transcoders", "label": "Transcoders", "kind": "method"},
+  {"id": "crosscoders", "label": "Crosscoders", "kind": "method"},
+  {"id": "causal-abstraction", "label": "Causal Abstraction", "kind": "method"},
+  {"id": "compositional-interpretation", "label": "Compositional Interpretation (I_S, I_C коммутируют)", "kind": "method"},
+  {"id": "compressive-refinement", "label": "Compressive Refinement", "kind": "method"},
+  {"id": "explanatory-optimism", "label": "Explanatory Optimism (гипотеза)", "kind": "assumption"},
+  {"id": "compositional-sparsity", "label": "Compositional Sparsity", "kind": "assumption"},
+  {"id": "compositional-interpretability", "label": "From Mechanistic to Compositional Interpretability (2026)", "kind": "paper"}
+ ],
+ "edges": [
+  {"src": "machine-learning", "dst": "interpretability", "rel": "part_of"},
+  {"src": "interpretability", "dst": "mechanistic-interpretability", "rel": "part_of"},
+  {"src": "mechanistic-interpretability", "dst": "no-formal-framework-mi", "rel": "part_of"},
+  {"src": "mechanistic-interpretability", "dst": "non-compositional-decomposition", "rel": "part_of"},
+  {"src": "category-theory", "dst": "string-diagrams", "rel": "prerequisite_of"},
+  {"src": "string-diagrams", "dst": "compositional-interpretation", "rel": "prerequisite_of"},
+  {"src": "mdl", "dst": "compressive-refinement", "rel": "prerequisite_of"},
+  {"src": "rate-distortion", "dst": "compressive-refinement", "rel": "prerequisite_of"},
+  {"src": "compositional-interpretation", "dst": "compositional-interpretability", "rel": "part_of"},
+  {"src": "compressive-refinement", "dst": "compositional-interpretability", "rel": "part_of"},
+  {"src": "compositional-interpretability", "dst": "no-formal-framework-mi", "rel": "addresses"},
+  {"src": "compositional-interpretability", "dst": "non-compositional-decomposition", "rel": "addresses"},
+  {"src": "compositional-interpretability", "dst": "explanatory-optimism", "rel": "assumes"},
+  {"src": "compositional-interpretability", "dst": "compositional-sparsity", "rel": "assumes"},
+  {"src": "sparse-autoencoder", "dst": "compressive-refinement", "rel": "instance_of"},
+  {"src": "transcoders", "dst": "compressive-refinement", "rel": "instance_of"},
+  {"src": "crosscoders", "dst": "compressive-refinement", "rel": "instance_of"},
+  {"src": "compositional-interpretability", "dst": "causal-abstraction", "rel": "builds_on"},
+  {"src": "sparse-autoencoder", "dst": "mechanistic-interpretability", "rel": "part_of"}
+ ]
+}

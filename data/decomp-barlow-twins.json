@@ -1,0 +1,621 @@
+{
+  "card": {
+    "slug": "barlow-twins-2021",
+    "title": "Barlow Twins: Self-Supervised Learning via Redundancy Reduction",
+    "year": 2021,
+    "one_liner": "Avoids collapse in self-supervised learning by making the cross-correlation matrix between twin networks' embeddings close to identity, eliminating the need for asymmetry or large batches.",
+    "choices": [
+      {
+        "axis": "problem",
+        "instance_id": "trivial-solution-collapse",
+        "params": {},
+        "why": "Addressed in prior SSL methods via various mechanisms, but often at implementation cost; this paper proposes a principled objective that avoids it by construction.",
+        "quote": "A recurring issue with this approach is the existence of trivial constant solutions. Most current methods avoid such solutions by careful implementation details.",
+        "delta": {
+          "before": "All prior SSL methods (SimCLR, MoCo, BYOL, SimSiam) required either contrastive negatives, asymmetric architecture, or momentum updates to prevent collapse.",
+          "after": "Redundancy reduction loss naturally avoids collapse by construction, no architectural asymmetry needed."
+        },
+        "final": true
+      },
+      {
+        "axis": "problem",
+        "instance_id": "ssl-batch-size-dependence",
+        "params": {},
+        "why": "SimCLR and contrastive methods suffer performance drops at small batch sizes; this is a known limitation the paper addresses.",
+        "quote": "The INFONCE loss that draws negative examples from the minibatch suffer performance drops when the batch size is reduced (e.g. SIMCLR).",
+        "delta": {
+          "before": "Contrastive methods degrade significantly when batch size drops below 256.",
+          "after": "Method robust to batch sizes as small as 256 with minimal accuracy drop."
+        }
+      },
+      {
+        "axis": "problem",
+        "instance_id": "embedding-dimensionality-ceiling",
+        "params": {},
+        "why": "Prior methods saturate with increasing embedding dimension; this paper shows benefits from high-dimensional embeddings.",
+        "quote": "Other methods rapidly saturate when the dimensionality of the output increases, but our method keeps improving with all output dimensionality tested.",
+        "delta": {
+          "before": "SimCLR and BYOL performance saturates around 256-512 embedding dimensions.",
+          "after": "Performance continues improving up to 16384 dimensions."
+        }
+      },
+      {
+        "axis": "mechanism",
+        "instance_id": "cross-correlation-identity-loss",
+        "params": {
+          "lambda": "5e-3",
+          "invariance_weight": 1.0,
+          "redundancy_weight": "lambda"
+        },
+        "why": "Principled approach grounded in redundancy reduction principle from neuroscience (Barlow 1961) and Information Bottleneck. Avoids collapse by making diagonal=1 and off-diagonal=0.",
+        "quote": "We propose an objective function which tries to make the cross-correlation matrix computed from twin embeddings as close to the identity matrix as possible.",
+        "delta": {
+          "before": "Prior methods used contrastive loss, cosine similarity, or clustering objectives with various anti-collapse mechanisms.",
+          "after": "Cross-correlation identity loss with invariance and redundancy reduction terms."
+        },
+        "final": true
+      },
+      {
+        "axis": "mechanism",
+        "instance_id": "covariance-decorrelation-off-diagonal",
+        "params": {},
+        "why": "Reduces redundancy between output components; claimed necessary in ablations (removing it leads to collapse).",
+        "quote": "The redundancy reduction term, by trying to equate the off-diagonal elements of the cross-correlation matrix to 0, decorrelates the different vector components of the embedding.",
+        "delta": {
+          "before": "Other methods use negative sampling to enforce diversity.",
+          "after": "Off-diagonal decorrelation via cross-correlation matrix minimization."
+        }
+      },
+      {
+        "axis": "mechanism",
+        "instance_id": "diagonal-alignment-invariance",
+        "params": {},
+        "why": "Enforces similarity between twin embeddings; both terms necessary per ablations.",
+        "quote": "The invariance term of the objective, by trying to equate the diagonal elements of the cross-correlation matrix to 1, makes the embedding invariant to the distortions applied.",
+        "delta": {
+          "before": "Contrastive methods use dot product or cosine similarity.",
+          "after": "Diagonal elements of cross-correlation matrix set to 1."
+        }
+      },
+      {
+        "axis": "formalism",
+        "instance_id": "information-bottleneck-principle",
+        "params": {
+          "objective": "I(Z, Y) - beta * I(Z, X)",
+          "approximation": "Gaussian parametrization of entropy"
+        },
+        "why": "Provides theoretical grounding; connects loss function to information-theoretic principles and enables understanding of trade-offs.",
+        "quote": "BARLOW TWINS's objective function can be understood through the lens of information theory, and specifically as an instanciation of the Information Bottleneck (IB) objective.",
+        "delta": {
+          "before": "Prior SSL papers lacked principled information-theoretic justification for their loss functions.",
+          "after": "Loss function derived from Information Bottleneck principle with explicit trade-off parameter lambda."
+        },
+        "final": true
+      },
+      {
+        "axis": "architecture",
+        "instance_id": "resnet50-encoder",
+        "params": {
+          "backbone": "ResNet-50",
+          "remove_final_layer": true,
+          "output_dim": 2048
+        },
+        "why": "Standard backbone used in SSL benchmarks for fair comparison; final classification layer removed to get representation layer.",
+        "quote": "The encoder consists of a ResNet-50 network (without the final classification layer)",
+        "delta": {}
+      },
+      {
+        "axis": "architecture",
+        "instance_id": "projector-network-mlp",
+        "params": {
+          "layers": 3,
+          "hidden_dims": [8192, 8192, 8192],
+          "activation": "relu",
+          "batch_normalization": true
+        },
+        "why": "Ablations show 3-layer projector saturates performance; high dimensionality (8192) is key advantage of method (improves unlike other methods).",
+        "quote": "The projector network has three linear layers, each with 8192 output units. The first two layers of the projector are followed by a batch normalization layer and rectiﬁed linear units.",
+        "delta": {
+          "before": "BYOL and SimCLR use projector to reduce dimensionality (256-512).",
+          "after": "3-layer MLP with 8192-dim output; performance improves with higher dimensions."
+        },
+        "final": true
+      },
+      {
+        "axis": "training",
+        "instance_id": "lars-optimizer-ssl",
+        "params": {
+          "optimizer": "LARS",
+          "learning_rate_weights": 0.2,
+          "learning_rate_biases": 0.0048,
+          "lr_scaling": "scale by batch size, divide by 256",
+          "warmup_epochs": 10,
+          "schedule": "cosine decay after warmup, decay factor 1000"
+        },
+        "why": "Enables training on large batches; paper follows BYOL protocol for fair comparison.",
+        "quote": "We use the LARS optimizer and train for 1000 epochs with a batch size of 2048. We use a learning rate warm-up period of 10 epochs, after which we reduce the learning rate by a factor of 1000 using a cosine decay schedule.",
+        "delta": {
+          "before": "Standard SGD with momentum used in older SSL papers.",
+          "after": "LARS with layer-wise adaptive learning rates and cosine warmup schedule."
+        }
+      },
+      {
+        "axis": "training",
+        "instance_id": "batch-normalization-batch-dimension",
+        "params": {
+          "normalization_dimension": "batch",
+          "mean_subtraction": true,
+          "no_normalization_in_projector_hidden": false
+        },
+        "why": "Critical for method: normalizing along batch dimension (not feature) and measuring cross-correlation is necessary. Ablations show feature-dim normalization reduces performance.",
+        "quote": "To simplify notations, Z^A and Z^B are assumed to be mean-centered along the batch dimension, such that each unit has mean output 0 over the batch.",
+        "delta": {
+          "before": "Feature-dimension normalization (unit sphere projection) standard in contrastive methods.",
+          "after": "Batch-dimension normalization required for cross-correlation matrix computation."
+        }
+      },
+      {
+        "axis": "training",
+        "instance_id": "image-augmentation-pipeline",
+        "params": {
+          "always_applied": ["random cropping", "resizing to 224x224"],
+          "randomly_applied": ["horizontal flipping", "color jittering", "grayscale", "gaussian blurring", "solarization"],
+          "different_probs_for_twins": true
+        },
+        "why": "Same augmentation pipeline as BYOL for consistency; paper shows dependence on specific augmentations (unlike BYOL).",
+        "quote": "The image augmentation pipeline consists of the following transformations: random cropping, resizing to 224 × 224, horizontal flipping, color jittering, converting to grayscale, Gaussian blurring, and solarization.",
+        "delta": {
+          "before": "BYOL and SimCLR used various augmentations; paper uses same pipeline as BYOL.",
+          "after": "Identical augmentation pipeline to BYOL but with different probability for last two transforms on twins."
+        }
+      },
+      {
+        "axis": "training",
+        "instance_id": "high-dimensional-embedding-scaling",
+        "params": {
+          "embedding_dimensionality": 8192,
+          "bottleneck_dimensionality": 2048,
+          "ratio": 4.0
+        },
+        "why": "Unique property: method benefits from very high-dimensional embeddings, unlike other SSL methods. Ablations show steady improvement up to 16384.",
+        "quote": "Intriguingly, BARLOW TWINS strongly benefits from the use of very high-dimensional embeddings.",
+        "delta": {
+          "before": "SimCLR and BYOL performance saturates with high embedding dimensions.",
+          "after": "Method shows monotonic improvement with embedding dimension (tested up to 16384)."
+        },
+        "final": true
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "imagenet-linear-evaluation",
+        "params": {
+          "metric": "top-1 accuracy on ImageNet validation",
+          "model": "linear classifier on frozen ResNet-50 representations",
+          "result": "73.2%"
+        },
+        "why": "Standard benchmark for SSL; competitive with state-of-the-art.",
+        "quote": "The top-1 and top-5 accuracies obtained on the ImageNet validation set are reported in Table 1. Our method obtains a top-1 accuracy of 73.2%.",
+        "delta": {}
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "imagenet-semi-supervised-1pct",
+        "params": {
+          "metric": "top-1 accuracy on ImageNet with 1% labels",
+          "result": "55.0%"
+        },
+        "why": "Demonstrates strong performance in low-data regime, outperforming BYOL (53.2%) and competitive methods.",
+        "quote": "Our method is either on par (when using 10% of the data) or slightly better (when using 1% of the data) than competing methods.",
+        "delta": {}
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "transfer-learning-places205",
+        "params": {
+          "metric": "top-1 accuracy on Places-205 scene classification",
+          "result": "54.1%"
+        },
+        "why": "Evaluates transfer to different domain; competitive performance.",
+        "quote": "BARLOW TWINS performs competitively against prior work",
+        "delta": {}
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "ablation-invariance-term",
+        "params": {
+          "variant": "Only invariance term (on-diagonal)",
+          "result": "57.3% top-1 accuracy"
+        },
+        "why": "Proves both terms necessary; removing invariance causes significant drop.",
+        "quote": "First we find that removing the invariance term (on-diagonal term) or the redundancy reduction term (off-diagonal term) of our loss function leads to worse/collapsed solutions.",
+        "delta": {}
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "ablation-redundancy-term",
+        "params": {
+          "variant": "Only redundancy reduction term (off-diagonal)",
+          "result": "0.1% top-1 accuracy"
+        },
+        "why": "Removing redundancy term causes complete collapse of the method.",
+        "quote": "First we find that removing the invariance term (on-diagonal term) or the redundancy reduction term (off-diagonal term) of our loss function leads to worse/collapsed solutions.",
+        "delta": {}
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "batch-size-robustness-256",
+        "params": {
+          "metric": "accuracy drop at batch size 256 vs 1024",
+          "result": "0.1 percentage points"
+        },
+        "why": "Demonstrates method's robustness to small batches compared to SimCLR (4 p.p. drop).",
+        "quote": "Unlike SIMCLR, our model is robust to small batch sizes, with a performance almost unaffected for a batch as small as 256.",
+        "delta": {}
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "projector-dimensionality-ablation",
+        "params": {
+          "max_dimension_tested": 16384,
+          "performance_trend": "monotonically increasing"
+        },
+        "why": "Unique finding: unlike other methods, performance improves consistently with embedding dimension.",
+        "quote": "Other methods rapidly saturate when the dimensionality of the output increases, but our method keeps improving with all output dimensionality tested.",
+        "delta": {},
+        "final": true
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "lambda-sensitivity",
+        "params": {
+          "parameter": "lambda (trade-off between invariance and redundancy)",
+          "range_tested": [0.002, 0.005, 0.007, 0.01, 0.015, 0.02],
+          "accuracy_range": "70.8-71.6%"
+        },
+        "why": "Shows method is not very sensitive to hyperparameter choice.",
+        "quote": "We find that BARLOW TWINS is not very sensitive to this hyperparameter",
+        "delta": {}
+      },
+      {
+        "axis": "assumption",
+        "instance_id": "gaussian-entropy-approximation",
+        "params": {
+          "assumption": "Representation Z is distributed as Gaussian",
+          "justification": "Simplifies entropy computation from determinant of covariance"
+        },
+        "why": "Theoretical simplification enabling practical optimization; allows entropy estimation from batch statistics.",
+        "quote": "In order to circumvent this difﬁculty, we make the simplifying assumption that the representation Z is distributed as a Gaussian.",
+        "delta": {},
+        "final": true
+      },
+      {
+        "axis": "assumption",
+        "instance_id": "batch-statistics-sufficiency",
+        "params": {
+          "assumption": "Batch statistics sufficient for entropy estimation"
+        },
+        "why": "Justified by Gaussian parametrization; differs from contrastive methods needing non-parametric estimators.",
+        "quote": "Thanks to this simplified parametrization, the variability of the embedding can be estimated from much fewer samples.",
+        "delta": {}
+      },
+      {
+        "axis": "problem",
+        "instance_id": "asymmetry-mechanism-necessity-open",
+        "params": {},
+        "why": "Left open by the paper: whether asymmetry (predictor, stop-gradient) is fundamentally necessary for SSL.",
+        "quote": "In another recent line of work, BYOL and SIMSIAM both use asymmetric learning updates and architecture modifications... but this paper questions whether this asymmetry is necessary.",
+        "delta": {}
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "trivial-solution-collapse",
+      "axis": "problem",
+      "label": "Embedding collapse in SSL",
+      "definition": "Constant or near-constant representation vectors that minimize loss trivially without learning meaningful features.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["constant solution", "degenerate solution", "trivial solutions"],
+      "lenses": ["optimization", "information-theory"]
+    },
+    {
+      "id": "ssl-batch-size-dependence",
+      "axis": "problem",
+      "label": "Batch size sensitivity in contrastive SSL",
+      "definition": "Performance degradation when batch size decreases, because contrastive methods require large negative samples.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["batch-size limitation", "NCE curse of large batch"],
+      "lenses": ["optimization", "statistics"]
+    },
+    {
+      "id": "embedding-dimensionality-ceiling",
+      "axis": "problem",
+      "label": "Saturation of SSL with embedding dimension",
+      "definition": "Performance plateau when projection dimensionality increases, due to non-parametric entropy estimation limitations.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["dimensionality curse", "high-d embedding limitation"],
+      "lenses": ["information-theory", "statistics"]
+    },
+    {
+      "id": "cross-correlation-identity-loss",
+      "axis": "mechanism",
+      "label": "Cross-correlation identity loss",
+      "definition": "Loss function minimizing squared differences between cross-correlation matrix of twin embeddings and identity matrix: sum_i (1-C_ii)^2 + lambda * sum_ij!=i C_ij^2.",
+      "parent": null,
+      "solves": "trivial-solution-collapse",
+      "aliases": ["BT loss", "barlow twins loss", "correlation alignment loss"],
+      "lenses": ["optimization", "information-theory", "geometry"],
+      "ops": [
+        "x_a = augment(x)",
+        "x_b = augment(x)",
+        "z_a = encoder(x_a)",
+        "z_b = encoder(x_b)",
+        "z_a_norm = (z_a - mean(z_a, dim=batch)) / std(z_a, dim=batch)",
+        "z_b_norm = (z_b - mean(z_b, dim=batch)) / std(z_b, dim=batch)",
+        "C = matmul(z_a_norm.T, z_b_norm) / batch_size",
+        "C_off_diag = C with diagonal zeroed",
+        "C_diag_diff = (diag(C) - 1)^2",
+        "loss = sum(C_diag_diff) + lambda * sum(C_off_diag^2)",
+        "gradient(loss).backward()"
+      ]
+    },
+    {
+      "id": "covariance-decorrelation-off-diagonal",
+      "axis": "mechanism",
+      "label": "Off-diagonal decorrelation",
+      "definition": "Penalizing non-zero off-diagonal elements of cross-correlation matrix to minimize redundancy between representation components.",
+      "parent": "cross-correlation-identity-loss",
+      "solves": "trivial-solution-collapse",
+      "aliases": ["redundancy reduction term", "whitening constraint", "independence penalty"],
+      "lenses": ["optimization", "information-theory", "statistics"],
+      "ops": [
+        "C_off_diag = C with diagonal set to zero",
+        "loss_redundancy = lambda * sum(C_off_diag^2)",
+        "loss = loss_redundancy"
+      ]
+    },
+    {
+      "id": "diagonal-alignment-invariance",
+      "axis": "mechanism",
+      "label": "Diagonal alignment to identity",
+      "definition": "Penalizing squared deviations of diagonal elements of cross-correlation matrix from 1, enforcing similarity between twin embeddings.",
+      "parent": "cross-correlation-identity-loss",
+      "solves": "trivial-solution-collapse",
+      "aliases": ["invariance term", "correlation preservation", "alignment loss"],
+      "lenses": ["optimization", "geometry"],
+      "ops": [
+        "C_diag = diag(C)",
+        "loss_invariance = sum((1 - C_diag)^2)",
+        "loss = loss_invariance"
+      ]
+    },
+    {
+      "id": "information-bottleneck-principle",
+      "axis": "formalism",
+      "label": "Information Bottleneck applied to SSL",
+      "definition": "Theoretical framework maximizing information I(Z,Y) about sample Y while minimizing information I(Z,T) about distortion T, with trade-off parameter beta.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["IB principle", "information bottleneck", "information-theoretic SSL"],
+      "lenses": ["information-theory", "optimization"]
+    },
+    {
+      "id": "resnet50-encoder",
+      "axis": "architecture",
+      "label": "ResNet-50 visual encoder",
+      "definition": "Residual neural network backbone with 50 layers, processing images to 2048-dimensional representations.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["ResNet-50", "ResNet backbone"],
+      "lenses": []
+    },
+    {
+      "id": "projector-network-mlp",
+      "axis": "architecture",
+      "label": "Three-layer projection MLP",
+      "definition": "Three linear layers each with 8192 units, with batch normalization and ReLU between layers, mapping 2048-dim representations to high-dimensional embeddings.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["projector", "projection head", "MLP head"],
+      "lenses": ["architecture"]
+    },
+    {
+      "id": "lars-optimizer-ssl",
+      "axis": "training",
+      "label": "LARS layer-wise adaptive learning rates",
+      "definition": "Layer-wise Adaptive Rate Scaling optimizer adapting per-layer learning rates by ratio of weight and gradient norms.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["LARS", "layer-wise adaptive", "layer-adaptive optimization"],
+      "lenses": ["optimization"],
+      "ops": [
+        "gradient = gradient(loss, weights)",
+        "for each layer: scale_factor = norm(weight) / (norm(gradient) + weight_decay)",
+        "lr_adapted = learning_rate * scale_factor",
+        "weights = weights - lr_adapted * gradient"
+      ]
+    },
+    {
+      "id": "batch-normalization-batch-dimension",
+      "axis": "training",
+      "label": "Batch-dimension normalization",
+      "definition": "Mean-centering and standardization of embeddings along batch dimension (not feature dimension) before computing correlation matrix.",
+      "parent": null,
+      "solves": "embedding-dimensionality-ceiling",
+      "aliases": ["batch normalization", "batch standardization"],
+      "lenses": ["statistics", "optimization"],
+      "ops": [
+        "z_a_centered = z_a - mean(z_a, dim=batch)",
+        "z_a_norm = z_a_centered / std(z_a_centered, dim=batch)",
+        "z_b_centered = z_b - mean(z_b, dim=batch)",
+        "z_b_norm = z_b_centered / std(z_b_centered, dim=batch)"
+      ]
+    },
+    {
+      "id": "image-augmentation-pipeline",
+      "axis": "training",
+      "label": "Aggressive image augmentation",
+      "definition": "Sequence of transformations: mandatory cropping and resizing, random flipping, color jittering, grayscale, blurring, solarization.",
+      "parent": null,
+      "solves": "trivial-solution-collapse",
+      "aliases": ["data augmentation", "BYOL augmentation protocol"],
+      "lenses": ["inductive-bias"],
+      "ops": [
+        "x_cropped = random_crop(x)",
+        "x_resized = resize(x_cropped, 224, 224)",
+        "x_aug = x_resized",
+        "if random() < 0.5: x_aug = horizontal_flip(x_aug)",
+        "if random() < 0.8: x_aug = color_jitter(x_aug)",
+        "if random() < 0.2: x_aug = grayscale(x_aug)",
+        "if random() < 0.5: x_aug = gaussian_blur(x_aug)",
+        "if random() < 0.2: x_aug = solarize(x_aug)"
+      ]
+    },
+    {
+      "id": "high-dimensional-embedding-scaling",
+      "axis": "training",
+      "label": "High-dimensional embedding advantage",
+      "definition": "Scaling embedding dimensionality to 8192 while keeping bottleneck at 2048, achieving monotonic performance improvement.",
+      "parent": null,
+      "solves": "embedding-dimensionality-ceiling",
+      "aliases": ["high-dimensional projection", "embedding scaling"],
+      "lenses": ["optimization", "information-theory"],
+      "ops": [
+        "z_bottleneck = encoder(x)",
+        "z_embed = projector(z_bottleneck)",
+        "D_embed = 8192",
+        "C = cross_correlation(z_embed_a, z_embed_b, dim=D_embed)"
+      ]
+    },
+    {
+      "id": "imagenet-linear-evaluation",
+      "axis": "evidence",
+      "label": "ImageNet linear evaluation benchmark",
+      "definition": "Training linear classifier on frozen pretrained representations; measures 73.2% top-1 accuracy on ImageNet validation.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["linear probe", "linear evaluation protocol"],
+      "lenses": []
+    },
+    {
+      "id": "imagenet-semi-supervised-1pct",
+      "axis": "evidence",
+      "label": "Semi-supervised ImageNet 1% evaluation",
+      "definition": "Fine-tuning pretrained model on 1% of ImageNet labels; measures 55.0% top-1 accuracy.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["semi-supervised evaluation", "low-data regime"],
+      "lenses": []
+    },
+    {
+      "id": "transfer-learning-places205",
+      "axis": "evidence",
+      "label": "Transfer to Places-205 scene classification",
+      "definition": "Training linear classifier on frozen features from Places-205 dataset; measures 54.1% top-1 accuracy.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["scene classification", "domain transfer"],
+      "lenses": []
+    },
+    {
+      "id": "ablation-invariance-term",
+      "axis": "evidence",
+      "label": "Necessity of invariance term ablation",
+      "definition": "Removing diagonal terms from loss yields 57.3% accuracy, proving both loss components necessary.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["on-diagonal ablation"],
+      "lenses": []
+    },
+    {
+      "id": "ablation-redundancy-term",
+      "axis": "evidence",
+      "label": "Necessity of redundancy reduction ablation",
+      "definition": "Removing off-diagonal terms causes complete collapse to 0.1% accuracy, proving redundancy term critical.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["off-diagonal ablation"],
+      "lenses": []
+    },
+    {
+      "id": "batch-size-robustness-256",
+      "axis": "evidence",
+      "label": "Batch size robustness at 256 samples",
+      "definition": "Method maintains 0.1 percentage point accuracy drop from optimal, versus SimCLR's 4 p.p. drop at batch=256.",
+      "parent": null,
+      "solves": "ssl-batch-size-dependence",
+      "aliases": ["small batch robustness"],
+      "lenses": []
+    },
+    {
+      "id": "projector-dimensionality-ablation",
+      "axis": "evidence",
+      "label": "Monotonic improvement with embedding dimension",
+      "definition": "Testing embedding dimensions 32-16384 shows consistent performance improvement, unique versus BYOL and SimCLR saturation.",
+      "parent": null,
+      "solves": "embedding-dimensionality-ceiling",
+      "aliases": ["dimensionality scaling"],
+      "lenses": []
+    },
+    {
+      "id": "lambda-sensitivity",
+      "axis": "evidence",
+      "label": "Robustness to lambda hyperparameter",
+      "definition": "Testing trade-off parameter lambda across 0.002-0.02 shows accuracy variation of only 0.8 p.p., indicating low sensitivity.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["lambda robustness"],
+      "lenses": []
+    },
+    {
+      "id": "gaussian-entropy-approximation",
+      "axis": "assumption",
+      "label": "Gaussian representation distribution",
+      "definition": "Assuming representation Z follows Gaussian distribution to enable entropy estimation via determinant of covariance matrix.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["Gaussian assumption", "parametric entropy"],
+      "lenses": ["information-theory", "statistics"]
+    },
+    {
+      "id": "batch-statistics-sufficiency",
+      "axis": "assumption",
+      "label": "Batch statistics sufficient for estimation",
+      "definition": "Assuming batch statistics provide sufficient signal for cross-correlation and entropy estimation without requiring large sample pools.",
+      "parent": null,
+      "solves": "ssl-batch-size-dependence",
+      "aliases": ["batch sufficiency", "finite-batch estimation"],
+      "lenses": ["statistics"]
+    },
+    {
+      "id": "asymmetry-mechanism-necessity-open",
+      "axis": "problem",
+      "label": "Necessity of asymmetry in SSL (open)",
+      "definition": "Unresolved question whether asymmetric mechanisms (predictor networks, stop-gradient, momentum) are fundamentally necessary or merely sufficient for collapse-prevention.",
+      "parent": null,
+      "solves": null,
+      "aliases": ["open problem: asymmetry"],
+      "lenses": ["optimization"]
+    }
+  ],
+  "symbols": {
+    "C": "Cross-correlation matrix between twin embeddings, D x D where D is embedding dimensionality",
+    "C_ij": "Element i,j of cross-correlation matrix, correlation between component i of embedding_a and component j of embedding_b",
+    "Z_A": "Embeddings from first twin network, batch_size x D",
+    "Z_B": "Embeddings from second twin network, batch_size x D",
+    "lambda": "Trade-off weight for redundancy reduction term in loss function",
+    "L_BT": "Barlow Twins loss function",
+    "D": "Dimensionality of embeddings",
+    "N": "Batch size",
+    "beta": "Trade-off parameter in Information Bottleneck framework",
+    "I(., .)": "Mutual information between random variables",
+    "H(.)": "Entropy",
+    "T": "Data augmentation transformation",
+    "Y_A": "Augmented batch from first transformation",
+    "Y_B": "Augmented batch from second transformation",
+    "f_theta": "Encoder network with learnable parameters theta"
+  }
+}

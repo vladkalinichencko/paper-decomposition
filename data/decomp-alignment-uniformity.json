@@ -1,0 +1,514 @@
+{
+  "card": {
+    "slug": "alignment-uniformity-2020",
+    "title": "Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere",
+    "year": 2020,
+    "authors": [
+      "Tongzhou Wang",
+      "Phillip Isola"
+    ],
+    "one_liner": "Contrastive loss optimizes alignment (positive pairs close) and uniformity (features spread on hypersphere) asymptotically; direct optimization of these metrics outperforms contrastive learning.",
+    "choices": [
+      {
+        "axis": "problem",
+        "instance_id": "contrastive-loss-behavior-opaque",
+        "params": {},
+        "why": "Prior work interprets contrastive loss as mutual information lower bound, but this interpretation fails empirically: tighter MI bounds lead to worse downstream performance.",
+        "quote": "optimizing a tighter bound on MI can lead to worse representations (Tschannen et al., 2019). What the contrastive loss exactly does remains largely a mystery.",
+        "final": true
+      },
+      {
+        "axis": "object",
+        "instance_id": "hypersphere-representations",
+        "params": {
+          "space": "unit L2 hypersphere S^{m-1}",
+          "dimensionality": "m"
+        },
+        "why": "Hypersphere constraints fix feature norm (prevent arbitrary scaling), improve training stability, and provide geometric interpretability: well-clustered classes become linearly separable.",
+        "quote": "features live on the unit hypersphere leads to several desirable traits. Fixed-norm vectors are known to improve training stability",
+        "final": true
+      },
+      {
+        "axis": "mechanism",
+        "instance_id": "alignment-loss",
+        "params": {
+          "alpha": "2 (in experiments, other values tested: alpha in {1,2})"
+        },
+        "why": "Direct metric to measure feature similarity within positive pairs; proposed to make alignment quantifiable and optimizable. Outperforms contrastive-only when optimized directly.",
+        "quote": "Lalign(f; α) ≜ E_(x,y)∼ppos[‖f(x) − f(y)‖^α_2], α > 0"
+      },
+      {
+        "axis": "mechanism",
+        "instance_id": "gaussian-potential-uniformity-loss",
+        "params": {
+          "t": "2 (in experiments, range tested: t in {1,2,...,8})"
+        },
+        "why": "Gaussian kernel (RBF) uniquely minimized by uniform distribution on hypersphere; proposed because simple metrics (dot products, L2 distances) do not guarantee uniformity; avoids costly softmax in contrastive.",
+        "quote": "Luniform(f; t) ≜ log E_x,y~pdata[e^{-t‖f(x)−f(y)‖²_2}], t > 0",
+        "final": true
+      },
+      {
+        "axis": "mechanism",
+        "instance_id": "infonce-contrastive-loss",
+        "params": {
+          "temperature": "tau (typically 0.1-0.5 in experiments)",
+          "num_negatives": "M (varies: 1, 256, 65536 in literature)"
+        },
+        "why": "Widely-used form of contrastive learning across recent representation learning methods (MoCo, SimCLR, etc.); paper proves it optimizes alignment+uniformity asymptotically.",
+        "quote": "L_contrastive(f; τ, M) ≜ E_(x,y)~ppos E_{x^−_i}^M~pdata[−log e^{f(x)^T f(y)/τ} / (e^{f(x)^T f(y)/τ} + Σ_i e^{f(x^−_i)^T f(y)/τ})]"
+      },
+      {
+        "axis": "formalism",
+        "instance_id": "hypersphere-geometry",
+        "params": {},
+        "why": "Geometric framework justifies why aligned clusters on hypersphere become linearly separable and why uniform distribution maximizes information.",
+        "quote": "When classes are well-clustered (forming spherical caps), they are linearly separable. The same does not hold for Euclidean spaces."
+      },
+      {
+        "axis": "formalism",
+        "instance_id": "gaussian-kernel-potential-framework",
+        "params": {
+          "kernel": "G_t(u,v) = e^{-t‖u−v‖²_2}"
+        },
+        "why": "Gaussian kernel is special: it is the unique kernel whose minimized average pairwise potential converges to uniform distribution; relates to universally optimal point configurations.",
+        "quote": "the Gaussian kernel is special in that it is closely related to the universally optimal point configurations",
+        "final": true
+      },
+      {
+        "axis": "formalism",
+        "instance_id": "weak-star-convergence",
+        "params": {},
+        "why": "Rigorous measure-theoretic framework to prove that finite-sample point minimizers of Gaussian potential converge to uniform distribution asymptotically.",
+        "quote": "Proposition 2: normalized counting measures associated with {u*_N} sequence converge weak* to σ_d"
+      },
+      {
+        "axis": "training",
+        "instance_id": "contrastive-learning-recipe",
+        "params": {
+          "positive_pairs": "two independent augmentations of same sample",
+          "negative_sampling": "from minibatch or memory buffer",
+          "optimizer": "SGD or Adam (not specified as distinguished choice in paper)"
+        },
+        "why": "Unsupervised learning setup without labels; positive pairs capture data augmentation invariance; large negative sets improve downstream performance empirically.",
+        "quote": "positive pairs are often obtained by taking two independently randomly augmented versions of the same sample"
+      },
+      {
+        "axis": "training",
+        "instance_id": "direct-alignment-uniformity-optimization",
+        "params": {
+          "weight_align": "variable (tested: 0 to 1 in relative ratio with uniformity)",
+          "weight_uniform": "variable (tested: 0 to 1)",
+          "balance_ratio_stable": "ratio < 4 maintains good representation quality"
+        },
+        "why": "Paper's key finding: directly optimizing Lalign + Luniform (without Lcontrastive) yields comparable or better downstream performance than contrastive-only; simpler and avoids softmax.",
+        "quote": "Directly optimizing these properties can be superior in practice, when we can only have finite negatives.",
+        "final": true
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "theorem-1-asymptotic-alignment-uniformity",
+        "params": {
+          "regime": "M → ∞ (infinite negatives)",
+          "convergence_rate": "O(M^{-1/2})"
+        },
+        "why": "Formal proof that contrastive loss optimizes the two properties in the limit; validates the geometric intuition.",
+        "quote": "Theorem 1: As M→∞, lim L_contrastive(f; τ, M) − log M = −1/τ E[f(x)^T f(y)] + E_x[ log E_x~pdata[e^{f(x')^T f(x)/τ}] ]"
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "empirical-metrics-agreement",
+        "params": {
+          "datasets": [
+            "STL-10",
+            "NYU-DEPTH-V2",
+            "IMAGENET-100",
+            "BOOKCORPUS"
+          ],
+          "downstream_tasks": [
+            "linear classification",
+            "5-NN classification",
+            "depth prediction",
+            "sentiment classification"
+          ],
+          "finding": "strong agreement between low L_align/L_uniform values and downstream task performance"
+        },
+        "why": "Validates that the proposed metrics are good proxies for representation quality across diverse tasks and modalities.",
+        "quote": "Lalign and Luniform strongly agree with downstream task performance...encoders with low Lalign and Luniform are consistently the better performing ones"
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "direct-optimization-outperforms-contrastive",
+        "params": {
+          "STL-10_best_align_uniform": "81.15% (output+linear)",
+          "STL-10_best_contrastive": "80.46%",
+          "NYU_DEPTH_best_align_uniform_mse": "0.7014",
+          "NYU_DEPTH_best_contrastive_mse": "0.7024"
+        },
+        "why": "Empirical validation: direct optimization of alignment+uniformity metrics exceeds contrastive baseline across datasets.",
+        "quote": "Encoders trained with only L_align and L_uniform consistently outperform their L_contrastive-trained counterparts, for both tasks.",
+        "final": true
+      },
+      {
+        "axis": "evidence",
+        "instance_id": "both-alignment-uniformity-necessary",
+        "params": {
+          "stl10_align_only": "performance degrades (degenerate: all inputs mapped to same feature)",
+          "stl10_uniform_only": "performance degrades (exp L_uniform = 1)",
+          "stl10_both_balanced": "inverted-U-shaped curve peaks when both weighted"
+        },
+        "why": "Demonstrates that neither property alone is sufficient; both are necessary and trade off against each other.",
+        "quote": "the trade-off between L_align and L_uniform indicates that perfect alignment and perfect uniformity are likely hard to simultaneously achieve"
+      },
+      {
+        "axis": "assumption",
+        "instance_id": "positive-pair-symmetry",
+        "params": {},
+        "why": "Required for decomposing contrastive loss mathematically; ensures pairwise relationships are symmetric.",
+        "quote": "Symmetry: ∀x, y, p_pos(x, y) = p_pos(y, x)",
+        "final": true
+      },
+      {
+        "axis": "assumption",
+        "instance_id": "matching-marginal-property",
+        "params": {},
+        "why": "Ensures positive pair distribution is consistent with data distribution; necessary for representation learning to preserve data structure.",
+        "quote": "Matching marginal: ∀x, ∫ p_pos(x, y) dy = p_data(x)"
+      },
+      {
+        "axis": "assumption",
+        "instance_id": "realizability-perfect-uniformity",
+        "params": {
+          "condition": "n ≥ m − 1 and p_data has bounded density",
+          "impossibility_case": "finite dataset with augmentations (perfect alignment + perfect uniformity mutually exclusive)"
+        },
+        "why": "Perfect uniformity may not always be achievable; paper identifies conditions under which it is realizable.",
+        "quote": "perfectly uniform encoder functions do exist under the conditions that n ≥ m − 1 and p_data has bounded density"
+      },
+      {
+        "axis": "assumption",
+        "instance_id": "infinite-negatives-asymptotic",
+        "params": {
+          "regime": "M → ∞"
+        },
+        "why": "Theorem 1's regime is infinite negatives; paper acknowledges this is unrealistic but proves finite-sample gap decays as O(M^{-1/2}).",
+        "quote": "We analyze the asymptotics with infinite negative samples...the absolute deviation from the limit decays in O(M^{-1/2})"
+      }
+    ],
+    "symbols": {
+      "S^{m−1}": "unit hypersphere of dimension m",
+      "f": "encoder function mapping data to hypersphere",
+      "p_pos": "distribution of positive pairs",
+      "p_data": "data distribution",
+      "τ": "temperature hyperparameter in contrastive loss",
+      "M": "number of negative samples",
+      "α": "exponent in alignment loss (typically 2)",
+      "t": "temperature in Gaussian kernel (typically 2)",
+      "G_t": "Gaussian potential kernel function",
+      "σ_d": "uniform distribution on hypersphere S^d"
+    }
+  },
+  "instances": [
+    {
+      "id": "contrastive-loss-behavior-opaque",
+      "axis": "problem",
+      "label": "Contrastive loss behavior unexplained",
+      "definition": "Despite empirical success, contrastive loss's actual optimization objective remains unclear; existing MI-bound interpretation contradicts practice.",
+      "parent": null,
+      "solves": null,
+      "aliases": [
+        "contrastive loss mystery",
+        "InfoMax interpretation gap"
+      ],
+      "lenses": []
+    },
+    {
+      "id": "hypersphere-representations",
+      "axis": "object",
+      "label": "Unit L2-normalized feature space",
+      "definition": "Feature vectors restricted to unit hypersphere via L2 normalization, providing geometric structure and training stability.",
+      "parent": null,
+      "solves": null,
+      "aliases": [
+        "normalized representations",
+        "unit hypersphere embeddings"
+      ],
+      "lenses": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "alignment-loss",
+      "axis": "mechanism",
+      "label": "Expected L_α distance in positive pairs",
+      "definition": "Loss function measuring average distance between positive pair features: L_align(f; α) = E[(x,y)~ppos][||f(x) − f(y)||_2^α].",
+      "parent": null,
+      "solves": "contrastive-loss-behavior-opaque",
+      "aliases": [
+        "positive pair distance loss",
+        "closeness loss"
+      ],
+      "ops": [
+        "x = f(positive_sample_1)",
+        "y = f(positive_sample_2)",
+        "distance = ||x - y||_2",
+        "power_distance = distance^α",
+        "align_loss = mean(power_distance)"
+      ],
+      "lenses": [
+        "optimization"
+      ]
+    },
+    {
+      "id": "gaussian-potential-uniformity-loss",
+      "axis": "mechanism",
+      "label": "Log-mean Gaussian kernel pairwise potential",
+      "definition": "Uniformity metric: L_uniform(f; t) = log E_x,y~pdata[e^{-t||f(x)−f(y)||_2^2}], minimized uniquely by uniform distribution on hypersphere.",
+      "parent": null,
+      "solves": "contrastive-loss-behavior-opaque",
+      "aliases": [
+        "Gaussian kernel uniformity",
+        "pairwise potential loss",
+        "RBF potential"
+      ],
+      "ops": [
+        "pairwise_dists = all_pairwise_L2_distances(features)",
+        "squared_dists = pairwise_dists^2",
+        "potentials = exp(-t * squared_dists)",
+        "mean_potential = mean(potentials)",
+        "uniform_loss = log(mean_potential)"
+      ],
+      "lenses": [
+        "geometry",
+        "information-theory"
+      ]
+    },
+    {
+      "id": "infonce-contrastive-loss",
+      "axis": "mechanism",
+      "label": "Negative-log-normalized-dot-product loss",
+      "definition": "Softmax-based contrastive loss: L_contrastive(f; τ, M) = E_(x,y)~ppos[ -log(e^{f(x)^T f(y)/τ} / (e^{f(x)^T f(y)/τ} + Σ_i e^{f(x_i^−)^T f(y)/τ})) ].",
+      "parent": null,
+      "solves": "contrastive-loss-behavior-opaque",
+      "aliases": [
+        "contrastive loss",
+        "InfoNCE loss",
+        "softmax contrastive"
+      ],
+      "ops": [
+        "pos_score = dot(f(anchor), f(positive)) / τ",
+        "neg_scores = [dot(f(anchor), f(neg_i)) / τ for neg_i in negatives]",
+        "all_scores = [pos_score] + neg_scores",
+        "softmax_probs = softmax(all_scores)",
+        "loss = -log(softmax_probs[0])"
+      ],
+      "lenses": [
+        "optimization",
+        "information-theory"
+      ]
+    },
+    {
+      "id": "hypersphere-geometry",
+      "axis": "formalism",
+      "label": "Spherical cap clustering geometry",
+      "definition": "Geometric property: features clustered as spherical caps (regions of hypersphere) become linearly separable, explaining why hypersphere constraints aid classification.",
+      "parent": null,
+      "solves": null,
+      "aliases": [
+        "spherical clustering",
+        "hypersphere linear separability"
+      ],
+      "lenses": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "gaussian-kernel-potential-framework",
+      "axis": "formalism",
+      "label": "Gaussian kernel minimizes to uniform distribution",
+      "definition": "Gaussian potential G_t(u,v) = e^{-t||u−v||_2^2} has unique property: average pairwise potential minimizer is uniform distribution on hypersphere.",
+      "parent": null,
+      "solves": null,
+      "aliases": [
+        "RBF kernel uniformity",
+        "Gaussian potential theory"
+      ],
+      "lenses": [
+        "geometry",
+        "information-theory"
+      ]
+    },
+    {
+      "id": "weak-star-convergence",
+      "axis": "formalism",
+      "label": "Weak-star convergence of point minimizers",
+      "definition": "Measure-theoretic result: as N→∞, N-point minimizers of average Gaussian potential converge weakly to uniform distribution on hypersphere.",
+      "parent": null,
+      "solves": null,
+      "aliases": [
+        "weak convergence to uniformity"
+      ],
+      "lenses": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "contrastive-learning-recipe",
+      "axis": "training",
+      "label": "Unsupervised contrastive learning from augmentations",
+      "definition": "Training procedure: sample positive pairs as independent augmentations of same sample, draw negatives from minibatch/buffer, optimize contrastive loss.",
+      "parent": null,
+      "solves": "contrastive-loss-behavior-opaque",
+      "aliases": [
+        "augmentation-based contrastive learning",
+        "self-supervised contrastive"
+      ],
+      "ops": [
+        "for each sample x:",
+        "  aug1, aug2 = augment(x), augment(x)",
+        "  negatives = [other_samples_in_batch or buffer]",
+        "  loss = contrastive_loss(aug1, aug2, negatives, τ, M)",
+        "  backprop(loss)"
+      ],
+      "lenses": [
+        "optimization"
+      ]
+    },
+    {
+      "id": "direct-alignment-uniformity-optimization",
+      "axis": "training",
+      "label": "Joint alignment and uniformity loss",
+      "definition": "Alternative training: directly optimize λ_a * L_align(α) + λ_u * L_uniform(t) without contrastive loss; paper finds this outperforms contrastive-only with finite negatives.",
+      "parent": null,
+      "solves": "contrastive-loss-behavior-opaque",
+      "aliases": [
+        "alignment-uniformity objective",
+        "direct metric optimization"
+      ],
+      "ops": [
+        "for each batch [x1, x2, ..., xn] (all samples treated as data):",
+        "  for each positive pair (xi, xj):",
+        "    align_term = align_loss(f(xi), f(xj), α)",
+        "  uniform_term = uniform_loss(batch_features, t)",
+        "  total_loss = weight_align * align_term + weight_uniform * uniform_term",
+        "  backprop(total_loss)"
+      ],
+      "lenses": [
+        "optimization",
+        "geometry"
+      ]
+    },
+    {
+      "id": "theorem-1-asymptotic-alignment-uniformity",
+      "axis": "evidence",
+      "label": "Contrastive loss converges to alignment+uniformity",
+      "definition": "Theorem: as M→∞, L_contrastive(f; τ, M) − log M converges to −(1/τ)E[f(x)^T f(y)] + E_x[log E[e^{f(x')^T f(x)/τ}]], minimized iff f is perfectly aligned and uniformly distributed.",
+      "parent": null,
+      "solves": "contrastive-loss-behavior-opaque",
+      "aliases": [
+        "asymptotic contrastive limit",
+        "infinite negatives convergence"
+      ],
+      "lenses": [
+        "mathematics",
+        "information-theory"
+      ]
+    },
+    {
+      "id": "empirical-metrics-agreement",
+      "axis": "evidence",
+      "label": "Alignment/uniformity metrics predict downstream task performance",
+      "definition": "Empirical finding across 4 datasets and multiple downstream tasks: encoders with low L_align and L_uniform consistently achieve higher downstream task accuracy.",
+      "parent": null,
+      "solves": "contrastive-loss-behavior-opaque",
+      "aliases": [
+        "metrics predict performance",
+        "alignment-uniformity validation"
+      ],
+      "lenses": [
+        "statistics"
+      ]
+    },
+    {
+      "id": "direct-optimization-outperforms-contrastive",
+      "axis": "evidence",
+      "label": "Direct L_align+L_uniform beats L_contrastive only",
+      "definition": "Empirical result: training with only L_align and L_uniform exceeds contrastive-only baseline on STL-10 (81.15% vs 80.46%) and NYU-DEPTH (0.7014 vs 0.7024 MSE).",
+      "parent": null,
+      "solves": "contrastive-loss-behavior-opaque",
+      "aliases": [
+        "metric optimization superiority"
+      ],
+      "lenses": [
+        "statistics"
+      ]
+    },
+    {
+      "id": "both-alignment-uniformity-necessary",
+      "axis": "evidence",
+      "label": "Alignment and uniformity trade-off; both necessary",
+      "definition": "Empirical finding: optimizing only alignment or only uniformity degrades performance; inverted-U curve shows both properties must be balanced.",
+      "parent": null,
+      "solves": null,
+      "aliases": [
+        "alignment-uniformity trade-off",
+        "necessity of both"
+      ],
+      "lenses": [
+        "statistics",
+        "optimization"
+      ]
+    },
+    {
+      "id": "positive-pair-symmetry",
+      "axis": "assumption",
+      "label": "Positive pair distribution symmetric",
+      "definition": "Mathematical assumption: p_pos(x, y) = p_pos(y, x) for all x, y; enables symmetric decomposition of contrastive loss.",
+      "parent": null,
+      "solves": null,
+      "aliases": [
+        "symmetry assumption"
+      ],
+      "lenses": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "matching-marginal-property",
+      "axis": "assumption",
+      "label": "Positive pair marginal matches data distribution",
+      "definition": "Mathematical assumption: ∫ p_pos(x, y) dy = p_data(x); ensures positive pairs respect data distribution structure.",
+      "parent": null,
+      "solves": null,
+      "aliases": [
+        "marginal consistency"
+      ],
+      "lenses": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "realizability-perfect-uniformity",
+      "axis": "assumption",
+      "label": "Conditions for realizable perfect uniformity (open)",
+      "definition": "Paper identifies that perfect uniformity requires n ≥ m−1 and p_data bounded density; impossible for finite datasets with augmentations; realizability conditions remain partially open.",
+      "parent": null,
+      "solves": null,
+      "aliases": [
+        "uniformity realizability gap"
+      ],
+      "lenses": []
+    },
+    {
+      "id": "infinite-negatives-asymptotic",
+      "axis": "assumption",
+      "label": "Theorem assumes infinite negative samples (open)",
+      "definition": "Theorem 1 holds for M→∞ regime; practical algorithms use finite M; gap decays O(M^{-1/2}) but no characterization of finite-sample behavior.",
+      "parent": null,
+      "solves": null,
+      "aliases": [
+        "finite negatives gap"
+      ],
+      "lenses": []
+    }
+  ]
+}

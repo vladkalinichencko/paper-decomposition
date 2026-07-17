@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Faceted decomposition</title>
+<style>
+ :root{--bg:#fdfcf9;--panel:#f4f1e8;--txt:#20222a;--dim:#7a7466;--red:#c9403f;--border:#e2dcc9;--anc:#9a917c}
+ body{margin:0;font:14px/1.5 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;height:100vh}
+ #left{flex:1;overflow:auto;padding:16px}
+ #panel{width:380px;border-left:1px solid var(--border);padding:16px;overflow:auto;background:var(--panel)}
+ @media (max-width:900px){body{flex-direction:column}#panel{width:auto;max-height:45vh;border-left:none;border-top:1px solid var(--border)}}
+ select{background:#fff;color:var(--txt);border:1px solid var(--border);border-radius:8px;padding:6px 10px;margin-bottom:12px;max-width:60%}
+ label{color:var(--dim);margin-left:12px;font-size:13px}
+ svg{display:block}
+ .axis-label{fill:var(--dim);font-size:12px}
+ .inst{fill:#8fa3c4;cursor:pointer;stroke:#fff;stroke-width:1.5}
+ .inst.onpath{fill:var(--red)}
+ .inst.dim{fill:var(--anc)}
+ .inst-label{fill:#6b7488;font-size:11px;cursor:pointer}
+ .inst-label.onpath{fill:#a33332;font-weight:600}
+ .inst-label.dim{fill:var(--anc)}
+ .decision-line{stroke:var(--red);stroke-width:2.5;fill:none;opacity:.85}
+ .chainlink{stroke:#b08b8c;stroke-dasharray:4 3;stroke-width:1.4}
+ .hint{fill:#a89f8a;font-size:10px}
+ #panel h3{margin:4px 0 8px} .k{color:var(--dim);font-size:12px}
+ .field{margin:10px 0} .quote{font-style:italic;color:#5e5a4e;border-left:2px solid var(--red);padding-left:8px}
+ .mgap{background:#fbeee6;border-left:3px solid var(--red);padding:6px 10px;border-radius:0 6px 6px 0;margin:8px 0;font-size:13px}
+ code{background:#ece7d8;padding:1px 5px;border-radius:4px;font-size:12.5px}
+ #err{color:#a33332;font:13px monospace;white-space:pre-wrap}
+ .inst.lensed{stroke:#7a4fa3;stroke-width:3}
+ .lensbox{background:#f1eafa;border-left:3px solid #7a4fa3;padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px}
+ .lensbox table{font-size:12.5px;border-collapse:collapse;margin:6px 0} .lensbox td{padding:2px 8px 2px 0;vertical-align:top} .lensbox td:first-child{color:#7a4fa3;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="left">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+    <select id="paperSel" style="margin:0"></select>
+    <select id="lensSel" onchange="rerender()" title="линза" style="margin:0"><option value="">🔍 без линзы</option></select>
+    <label style="margin:0"><input type="checkbox" id="modeAll" onchange="rerender()"> вся решётка</label>
+  </div>
+  <div id="err"></div>
+  <svg id="svg"></svg>
+</div>
+<div id="panel"></div>
+<script>
+const ROOT = (typeof location!=='undefined' && String(location.protocol).startsWith('http')) ? '..' : 'http://localhost:8787';
+let FACETS, CARDS = {}, LENSES = [], expanded = new Set(), curSlug;
+const NOCACHE = {cache:'no-store'};
+async function boot(){
+ try{
+  FACETS = await (await fetch(ROOT+'/data/facets.json?'+Date.now(), NOCACHE)).json();
+  try{ LENSES = (await (await fetch(ROOT+'/data/lenses.json?'+Date.now(), NOCACHE)).json()).lenses; }catch(e){ LENSES = []; }
+  const lensSlugs = new Set(LENSES.flatMap(l=>l.source_slugs||[]));
+  document.getElementById('lensSel').innerHTML = '<option value="">без линзы</option>' +
+    LENSES.map(l=>`<option value="${l.id}">${l.name}</option>`).join('');
+  const slugs = [...new Set(Object.values(FACETS.instances).flatMap(i=>i.papers||[]))].filter(s=>!lensSlugs.has(s));
+  for(const s of slugs) CARDS[s] = await (await fetch(`${ROOT}/data/cards/${s}.json?`+Date.now(), NOCACHE)).json();
+  const sel = document.getElementById('paperSel');
+  sel.innerHTML = slugs.map(s=>`<option value="${s}">${CARDS[s].title}${s.endsWith('-haiku')?' [haiku]':''}</option>`).join('');
+  sel.onchange = ()=>{expanded.clear(); render(sel.value);};
+  render(slugs[0]);
+ }catch(e){ document.getElementById('err').textContent = 'Ошибка загрузки данных: '+e+'\nЗапусти сервер из корня проекта: python3 -m http.server 8787'; }
+}
+function rerender(){ render(curSlug); }
+function activeLens(){ return LENSES.find(l=>l.id===document.getElementById('lensSel').value); }
+function lensRule(inst){
+  const L = activeLens(); if(!L || !inst) return null;
+  return L.rules.find(r=>r.applies_to===inst.id) || L.rules.find(r=>r.applies_to_axis===inst.axis) || null;
+}
+function ancestors(id){
+  const out = [];
+  let p = (FACETS.instances[id]||{}).parent;
+  while(p && FACETS.instances[p] && out.length < 6){ out.push(p); p = FACETS.instances[p].parent; }
+  return out;
+}
+function render(slug){
+ try{
+  curSlug = slug;
+  const all = document.getElementById('modeAll').checked;
+  const card = CARDS[slug];
+  const chosen = new Set(card.choices.map(c=>c.instance_id));
+  const finals = {};
+  for(const c of card.choices) if(c.final) finals[c.axis] = c.instance_id;
+  for(const c of card.choices) if(!(c.axis in finals)) finals[c.axis] = c.instance_id;
+  const axes = FACETS.axes.filter(a => all || finals[a.id]);
+  const byAxis = {};
+  axes.forEach(a=>{
+    if(all){
+      byAxis[a.id] = Object.values(FACETS.instances).filter(i=>i.axis===a.id);
+      byAxis[a.id].sort((x,y)=>(chosen.has(y.id)-chosen.has(x.id))||((y.papers||[]).length-(x.papers||[]).length));
+    } else {
+      const rows = [FACETS.instances[finals[a.id]]];
+      if(expanded.has(a.id)){
+        for(const c of card.choices)
+          if(c.axis===a.id && c.instance_id!==finals[a.id] && FACETS.instances[c.instance_id])
+            rows.push(FACETS.instances[c.instance_id]);
+        for(const anc of ancestors(finals[a.id]))
+          if(!rows.some(r=>r&&r.id===anc)) rows.push({...FACETS.instances[anc], _anc:true});
+      }
+      byAxis[a.id] = rows.filter(Boolean);
+    }
+  });
+  const W = Math.max(1000, axes.length*230), rowH = 56;
+  const maxRows = Math.max(1, ...axes.map(a=>byAxis[a.id].length));
+  const H = 110 + maxRows*rowH;
+  const x = i => 90 + i*(W-180)/Math.max(1,axes.length-1);
+  const y = j => 80 + j*rowH;
+  let s = '';
+  const pos = {};
+  axes.forEach((a,i)=>{
+    s += `<text class="axis-label" x="${x(i)}" y="30" text-anchor="middle">${a.label}</text>`;
+    byAxis[a.id].forEach((inst,j)=>{
+      pos[inst.id] = pos[inst.id] || [x(i), y(j)];
+      let on = chosen.has(inst.id) && !inst._anc ? ' onpath' : (inst._anc ? ' dim' : '');
+      const lr = lensRule(inst); if(lr && lr.applies_to===inst.id) on += ' lensed';
+      const n = (inst.papers||[]).length;
+      const clickExpand = (!all && j===0) ? `toggleAxis('${a.id}');` : '';
+      s += `<circle class="inst${on}" cx="${x(i)}" cy="${y(j)}" r="${j===0&&!all?9:5+Math.min(n,4)}" onclick="${clickExpand}show('${inst.id}','${slug}')"/>`;
+      const lab = inst.label.length>28 ? inst.label.slice(0,27)+'…' : inst.label;
+      s += `<text class="inst-label${on}" x="${x(i)}" y="${y(j)+23}" text-anchor="middle" onclick="show('${inst.id}','${slug}')">${lab}${n>1?' ×'+n:''}</text>`;
+      if(j>0) s += `<line class="chainlink" x1="${x(i)}" y1="${y(j-1)+12}" x2="${x(i)}" y2="${y(j)-12}"/>`;
+    });
+    if(!all && byAxis[a.id].length===1 && (card.choices.filter(c=>c.axis===a.id).length>1 || ancestors(finals[a.id]).length))
+      s += `<text class="hint" x="${x(i)}" y="${y(0)+38}" text-anchor="middle">▾ вглубь</text>`;
+  });
+  if(!all){
+    const pts = axes.map(a=>pos[finals[a.id]]).filter(Boolean);
+    if(pts.length>1) s = `<path class="decision-line" d="M${pts.map(p=>p.join(',')).join(' L')}"/>` + s;
+  }
+  const svg = document.getElementById('svg');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.style.height=H+'px'; svg.style.width=W+'px'; svg.style.minWidth=W+'px';
+  svg.innerHTML = s;
+ }catch(e){ document.getElementById('err').textContent = 'Ошибка рендера: '+e; }
+}
+function toggleAxis(axisId){
+  expanded.has(axisId) ? expanded.delete(axisId) : expanded.add(axisId);
+  render(curSlug);
+}
+function show(id, slug){
+  const inst = FACETS.instances[id];
+  if(!inst) return;
+  const ch = CARDS[slug].choices.find(c=>c.instance_id===id);
+  let h = `<h3>${inst.label}</h3><div class="k">${inst.axis}${inst.parent?` · parent: <a href="#" onclick="show('${inst.parent}','${slug}');return false" style="color:#3d6bb0">${(FACETS.instances[inst.parent]||{}).label||inst.parent}</a>`:''}</div>`;
+  h += `<div class="field">${inst.definition}</div>`;
+  const LR = lensRule(inst), L = activeLens();
+  if(LR){
+    h += `<div class="lensbox"><b>🔍 ${L.name}</b><br>${LR.as||''}`;
+    const m = LR.mapping||{};
+    if(Object.keys(m).length) h += '<table>'+Object.entries(m).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')+'</table>';
+    if(LR.lens_verdict) h += `<div><b>вердикт линзы:</b> ${LR.lens_verdict}</div>`;
+    for(const g of LR.gaps_exposed||[]) h += `<div style="color:#a33332">линза вскрывает: ${g}</div>`;
+    if((L.imposes_assumptions||[]).length) h += `<div class="k" style="margin-top:4px">допущения линзы: ${L.imposes_assumptions.join(' · ')}</div>`;
+    h += `</div>`;
+  }
+  if(inst.solves) h += `<div class="field"><span class="k">solves:</span> ${(FACETS.instances[inst.solves]||{}).label||inst.solves}</div>`;
+  if((inst.ops||[]).length) h += `<div class="field"><span class="k">canonical ops (ключ мёрджа):</span><pre style="background:#ece7d8;border-radius:8px;padding:8px 10px;font-size:11.5px;line-height:1.5;overflow-x:auto;margin:6px 0">${inst.ops.join('\n')}</pre></div>`;
+  for(const g of inst.method_gaps||[]) h += `<div class="mgap">gap метода: ${g}</div>`;
+  if(inst.family_diff){
+    h += `<div class="field"><span class="k">члены семейства — различия по строкам ops:</span><table style="font-size:12.5px;border-collapse:collapse;margin-top:4px">`;
+    const slots = [...new Set(Object.values(inst.family_diff).flatMap(d=>Object.keys(d)))];
+    h += `<tr><td></td>${slots.map(s=>`<td style="padding:2px 8px;color:#7a7466">${s}</td>`).join('')}</tr>`;
+    for(const [kid, d] of Object.entries(inst.family_diff))
+      h += `<tr><td style="padding:2px 8px"><a href="#" onclick="show('${kid}','${slug}');return false" style="color:#3d6bb0">${(FACETS.instances[kid]||{}).label||kid}</a></td>${slots.map(s=>`<td style="padding:2px 8px">${d[s]||'—'}</td>`).join('')}</tr>`;
+    h += `</table></div>`;
+  }
+
+  for(const l of inst.lenses||[]) if(l && typeof l==='object' && l.lens && l.note)
+    h += `<div class="field"><span class="k">lens · ${l.lens}:</span> ${l.note}${l.assumes?`<br><span class="k">assumes: ${l.assumes}</span>`:''}</div>`;
+  if(ch && ch.delta && (ch.delta.before||ch.delta.after))
+    h += `<div class="field" style="font-size:13px"><span style="color:#a05b32">было: ${ch.delta.before||'—'}</span><br><span style="color:#1d7a4f">стало: ${ch.delta.after||'—'}</span></div>`;
+  let extra = '';
+  if((inst.aliases||[]).length) extra += `<div class="field"><span class="k">другие названия:</span> ${inst.aliases.join(' · ')}</div>`;
+  if(ch){
+    if(ch.params) extra += `<div class="field"><span class="k">параметры:</span> <code>${ch.params}</code></div>`;
+    if(ch.why) extra += `<div class="field"><span class="k">почему так:</span> ${ch.why}</div>`;
+    if(ch.quote) extra += `<div class="field quote">${ch.quote}</div>`;
+  }
+  if(extra) h += `<details style="margin-top:8px"><summary class="k" style="cursor:pointer">детали</summary>${extra}</details>`;
+  h += `<div class="field k">${(inst.papers||[]).join(' · ')||''}</div>`;
+  document.getElementById('panel').innerHTML = h;
+}
+boot();
+</script>
+</body>
+</html>

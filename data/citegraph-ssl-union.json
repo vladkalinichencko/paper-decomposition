@@ -1,0 +1,4969 @@
+{
+ "union": true,
+ "seeds": [
+  "SimCLR",
+  "MoCo",
+  "BYOL",
+  "SimSiam",
+  "Barlow Twins",
+  "DINO",
+  "VICReg",
+  "Alignment/Uniformity",
+  "Rethinking Uniformity"
+ ],
+ "built_with": "9 SSL сидов -> OpenAlex (назад: referenced_works, вперёд: cites-фильтр); touched = скольких сидов касается",
+ "nodes": {
+  "W3005680577": {
+   "title": "A Simple Framework for Contrastive Learning of Visual Representations",
+   "year": 2020,
+   "cites": 7340,
+   "oa_id": "W3005680577",
+   "depth": 0,
+   "seed": true,
+   "seed_name": "SimCLR",
+   "touched": 4
+  },
+  "W2163605009": {
+   "title": "ImageNet classification with deep convolutional neural networks",
+   "year": 2017,
+   "cites": 75715,
+   "oa_id": "W2163605009",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2117539524": {
+   "title": "ImageNet Large Scale Visual Recognition Challenge",
+   "year": 2015,
+   "cites": 40326,
+   "oa_id": "W2117539524",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2187089797": {
+   "title": "Visualizing Data using t-SNE",
+   "year": 2008,
+   "cites": 35761,
+   "oa_id": "W2187089797",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2099471712": {
+   "title": "GAN（Generative Adversarial Nets）",
+   "year": 2017,
+   "cites": 21802,
+   "oa_id": "W2099471712",
+   "depth": 1,
+   "touched": 3
+  },
+  "W2031489346": {
+   "title": "The Pascal Visual Object Classes (VOC) Challenge",
+   "year": 2009,
+   "cites": 19625,
+   "oa_id": "W2031489346",
+   "depth": 1,
+   "touched": 6
+  },
+  "W2136922672": {
+   "title": "A Fast Learning Algorithm for Deep Belief Nets",
+   "year": 2006,
+   "cites": 16441,
+   "oa_id": "W2136922672",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2555897561": {
+   "title": "Improved deep metric learning with multi-class N-pair loss objective",
+   "year": 2016,
+   "cites": 1351,
+   "oa_id": "W2555897561",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2063971957": {
+   "title": "Self-organizing neural network that discovers surfaces in random-dot stereograms",
+   "year": 1992,
+   "cites": 508,
+   "oa_id": "W2063971957",
+   "depth": 1,
+   "touched": 3
+  },
+  "W2194775991": {
+   "title": "Deep Residual Learning for Image Recognition",
+   "year": 2016,
+   "cites": 223583,
+   "oa_id": "W2194775991",
+   "depth": 1,
+   "touched": 7
+  },
+  "W1686810756": {
+   "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+   "year": 2014,
+   "cites": 75542,
+   "oa_id": "W1686810756",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2097117768": {
+   "title": "Going deeper with convolutions",
+   "year": 2015,
+   "cites": 46948,
+   "oa_id": "W2097117768",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2949117887": {
+   "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+   "year": 2024,
+   "cites": 15695,
+   "oa_id": "W2949117887",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2950577311": {
+   "title": "Efficient Estimation of Word Representations in Vector Space",
+   "year": 2013,
+   "cites": 11737,
+   "oa_id": "W2950577311",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2138621090": {
+   "title": "Dimensionality Reduction by Learning an Invariant Mapping",
+   "year": 2006,
+   "cites": 5229,
+   "oa_id": "W2138621090",
+   "depth": 1,
+   "touched": 6
+  },
+  "W2842511635": {
+   "title": "Representation Learning with Contrastive Predictive Coding",
+   "year": 2018,
+   "cites": 3770,
+   "oa_id": "W2842511635",
+   "depth": 1,
+   "touched": 6
+  },
+  "W2798991696": {
+   "title": "Unsupervised Feature Learning via Non-parametric Instance Discrimination",
+   "year": 2018,
+   "cites": 3590,
+   "oa_id": "W2798991696",
+   "depth": 1,
+   "touched": 5
+  },
+  "W2155541015": {
+   "title": "DeCAF: A Deep Convolutional Activation Feature for Generic Visual Recognition",
+   "year": 2013,
+   "cites": 3570,
+   "oa_id": "W2155541015",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2326925005": {
+   "title": "Colorful Image Colorization",
+   "year": 2016,
+   "cites": 3343,
+   "oa_id": "W2326925005",
+   "depth": 1,
+   "touched": 3
+  },
+  "W2533598788": {
+   "title": "Automated Flower Classification over a Large Number of Classes",
+   "year": 2008,
+   "cites": 3224,
+   "oa_id": "W2533598788",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2017814585": {
+   "title": "SUN database: Large-scale scene recognition from abbey to zoo",
+   "year": 2010,
+   "cites": 3212,
+   "oa_id": "W2017814585",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2321533354": {
+   "title": "Unsupervised Learning of Visual Representations by Solving Jigsaw Puzzles",
+   "year": 2016,
+   "cites": 2806,
+   "oa_id": "W2321533354",
+   "depth": 1,
+   "touched": 3
+  },
+  "W2949736877": {
+   "title": "AutoAugment: Learning Augmentation Strategies From Data",
+   "year": 2019,
+   "cites": 2751,
+   "oa_id": "W2949736877",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2746314669": {
+   "title": "Improved Regularization of Convolutional Neural Networks with Cutout",
+   "year": 2017,
+   "cites": 2727,
+   "oa_id": "W2746314669",
+   "depth": 1,
+   "touched": 1
+  },
+  "W343636949": {
+   "title": "Unsupervised Visual Representation Learning by Context Prediction",
+   "year": 2015,
+   "cites": 2690,
+   "oa_id": "W343636949",
+   "depth": 1,
+   "touched": 4
+  },
+  "W2622263826": {
+   "title": "Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour",
+   "year": 2017,
+   "cites": 2621,
+   "oa_id": "W2622263826",
+   "depth": 1,
+   "touched": 6
+  },
+  "W2155904486": {
+   "title": "Learning Generative Visual Models from Few Training Examples: An Incremental Bayesian Approach Tested on 101 Object Categories",
+   "year": 2005,
+   "cites": 2488,
+   "oa_id": "W2155904486",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2047643928": {
+   "title": "Describing Textures in the Wild",
+   "year": 2014,
+   "cites": 2258,
+   "oa_id": "W2047643928",
+   "depth": 1,
+   "touched": 2
+  },
+  "W12634471": {
+   "title": "Food-101 – Mining Discriminative Components with Random Forests",
+   "year": 2014,
+   "cites": 1980,
+   "oa_id": "W12634471",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2518108298": {
+   "title": "SGDR: Stochastic Gradient Descent with Warm Restarts",
+   "year": 2016,
+   "cites": 1745,
+   "oa_id": "W2518108298",
+   "depth": 1,
+   "touched": 2
+  },
+  "W1977295328": {
+   "title": "Cats and dogs",
+   "year": 2012,
+   "cites": 1427,
+   "oa_id": "W1977295328",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2804935296": {
+   "title": "Do Better ImageNet Models Transfer Better?",
+   "year": 2019,
+   "cites": 1264,
+   "oa_id": "W2804935296",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1846799578": {
+   "title": "Fine-Grained Visual Classification of Aircraft",
+   "year": 2013,
+   "cites": 1170,
+   "oa_id": "W1846799578",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2944828972": {
+   "title": "Data-Efficient Image Recognition with Contrastive Predictive Coding",
+   "year": 2019,
+   "cites": 937,
+   "oa_id": "W2944828972",
+   "depth": 1,
+   "touched": 7
+  },
+  "W2913939497": {
+   "title": "Revisiting Self-Supervised Visual Representation Learning",
+   "year": 2019,
+   "cites": 700,
+   "oa_id": "W2913939497",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2148349024": {
+   "title": "Discriminative Unsupervised Feature Learning with Convolutional Neural Networks",
+   "year": 2014,
+   "cites": 650,
+   "oa_id": "W2148349024",
+   "depth": 1,
+   "touched": 3
+  },
+  "W2949517790": {
+   "title": "Contrastive Multiview Coding",
+   "year": 2019,
+   "cites": 572,
+   "oa_id": "W2949517790",
+   "depth": 1,
+   "touched": 6
+  },
+  "W2951873722": {
+   "title": "Learning deep representations by mutual information estimation and maximization",
+   "year": 2018,
+   "cites": 514,
+   "oa_id": "W2951873722",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2757910899": {
+   "title": "Large Batch Training of Convolutional Networks",
+   "year": 2017,
+   "cites": 510,
+   "oa_id": "W2757910899",
+   "depth": 1,
+   "touched": 4
+  },
+  "W2953327099": {
+   "title": "Self-Supervised GANs via Auxiliary Rotation Loss",
+   "year": 2019,
+   "cites": 334,
+   "oa_id": "W2953327099",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1993309459": {
+   "title": "Birdsnap: Large-Scale Fine-Grained Visual Categorization of Birds",
+   "year": 2014,
+   "cites": 319,
+   "oa_id": "W1993309459",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2640408555": {
+   "title": "On Sampling Strategies for Neural Network-based Collaborative Filtering",
+   "year": 2017,
+   "cites": 211,
+   "oa_id": "W2640408555",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2949194345": {
+   "title": "Some Improvements on Deep Convolutional Neural Network Based Image Classification",
+   "year": 2013,
+   "cites": 207,
+   "oa_id": "W2949194345",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2942203175": {
+   "title": "Unsupervised Data Augmentation",
+   "year": 2019,
+   "cites": 176,
+   "oa_id": "W2942203175",
+   "depth": 1,
+   "touched": 1
+  },
+  "W780950768": {
+   "title": "Collecting a Large-scale Dataset of Fine-grained Cars",
+   "year": 2013,
+   "cites": 96,
+   "oa_id": "W780950768",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3035524453": {
+   "title": "Momentum Contrast for Unsupervised Visual Representation Learning",
+   "year": 2020,
+   "cites": 12125,
+   "oa_id": "W3035524453",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3135367836": {
+   "title": "Learning Transferable Visual Models From Natural Language Supervision",
+   "year": 2021,
+   "cites": 5296,
+   "oa_id": "W3135367836",
+   "depth": 1,
+   "touched": 2
+  },
+  "W3159481202": {
+   "title": "Emerging Properties in Self-Supervised Vision Transformers",
+   "year": 2021,
+   "cites": 5072,
+   "oa_id": "W3159481202",
+   "depth": 1,
+   "touched": 4
+  },
+  "W3035060554": {
+   "title": "Bootstrap your own latent: A new approach to self-supervised Learning",
+   "year": 2020,
+   "cites": 3449,
+   "oa_id": "W3035060554",
+   "depth": 1,
+   "touched": 3,
+   "seed": true,
+   "seed_name": "BYOL"
+  },
+  "W3171007011": {
+   "title": "Exploring Simple Siamese Representation Learning",
+   "year": 2021,
+   "cites": 3323,
+   "oa_id": "W3171007011",
+   "depth": 1,
+   "touched": 3
+  },
+  "W3198377975": {
+   "title": "Learning to Prompt for Vision-Language Models",
+   "year": 2022,
+   "cites": 2764,
+   "oa_id": "W3198377975",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3156636935": {
+   "title": "SimCSE: Simple Contrastive Learning of Sentence Embeddings",
+   "year": 2021,
+   "cites": 2558,
+   "oa_id": "W3156636935",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3036601975": {
+   "title": "In-Kernel Aggregation and Broadcast Acceleration for Distributed Communication",
+   "year": 2020,
+   "cites": 2450,
+   "oa_id": "W3036601975",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3009561768": {
+   "title": "Improved Baselines with Momentum Contrastive Learning",
+   "year": 2020,
+   "cites": 2114,
+   "oa_id": "W3009561768",
+   "depth": 1,
+   "touched": 5
+  },
+  "W3171125843": {
+   "title": "Pre-Trained Image Processing Transformer",
+   "year": 2021,
+   "cites": 2013,
+   "oa_id": "W3171125843",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3023371261": {
+   "title": "Self-Supervised Visual Feature Learning With Deep Neural Networks: A Survey",
+   "year": 2020,
+   "cites": 1950,
+   "oa_id": "W3023371261",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3036224891": {
+   "title": "Unsupervised Learning of Visual Features by Contrasting Cluster Assignments",
+   "year": 2020,
+   "cites": 1911,
+   "oa_id": "W3036224891",
+   "depth": 1,
+   "touched": 3
+  },
+  "W3176923149": {
+   "title": "Text Data Augmentation for Deep Learning",
+   "year": 2021,
+   "cites": 1684,
+   "oa_id": "W3176923149",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4360884927": {
+   "title": "Diffusion Models in Vision: A Survey",
+   "year": 2023,
+   "cites": 1661,
+   "oa_id": "W4360884927",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3114632476": {
+   "title": "A Survey on Contrastive Self-Supervised Learning",
+   "year": 2020,
+   "cites": 1546,
+   "oa_id": "W3114632476",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4312310776": {
+   "title": "Conditional Prompt Learning for Vision-Language Models",
+   "year": 2022,
+   "cites": 1527,
+   "oa_id": "W4312310776",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3145450063": {
+   "title": "An Empirical Study of Training Self-Supervised Vision Transformers",
+   "year": 2021,
+   "cites": 1463,
+   "oa_id": "W3145450063",
+   "depth": 1,
+   "touched": 2
+  },
+  "W3182158470": {
+   "title": "Model-Contrastive Federated Learning",
+   "year": 2021,
+   "cites": 1385,
+   "oa_id": "W3182158470",
+   "depth": 1,
+   "touched": 2
+  },
+  "W3108316907": {
+   "title": "Contrastive Learning for Unpaired Image-to-Image Translation",
+   "year": 2020,
+   "cites": 1325,
+   "oa_id": "W3108316907",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4312804044": {
+   "title": "SimMIM: a Simple Framework for Masked Image Modeling",
+   "year": 2022,
+   "cites": 1151,
+   "oa_id": "W4312804044",
+   "depth": 1,
+   "touched": 2
+  },
+  "W4366208220": {
+   "title": "DINOv2: Learning Robust Visual Features without Supervision",
+   "year": 2023,
+   "cites": 1051,
+   "oa_id": "W4366208220",
+   "depth": 1,
+   "touched": 2
+  },
+  "W3095746859": {
+   "title": "Graph Contrastive Learning with Adaptive Augmentation",
+   "year": 2021,
+   "cites": 1046,
+   "oa_id": "W3095746859",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3135588948": {
+   "title": "Toward Causal Representation Learning",
+   "year": 2021,
+   "cites": 1044,
+   "oa_id": "W3135588948",
+   "depth": 1,
+   "touched": 2
+  },
+  "W3164581645": {
+   "title": "Recent advances and clinical applications of deep learning in medical image analysis",
+   "year": 2022,
+   "cites": 1029,
+   "oa_id": "W3164581645",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2987283559": {
+   "title": "Momentum Contrast for Unsupervised Visual Representation Learning",
+   "year": 2019,
+   "cites": 1013,
+   "oa_id": "W2987283559",
+   "depth": 1,
+   "touched": 3,
+   "seed": true,
+   "seed_name": "MoCo"
+  },
+  "W2147800946": {
+   "title": "Backpropagation Applied to Handwritten Zip Code Recognition",
+   "year": 1989,
+   "cites": 11910,
+   "oa_id": "W2147800946",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2250384498": {
+   "title": "YFCC100M",
+   "year": 2016,
+   "cites": 1544,
+   "oa_id": "W2250384498",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2184852195": {
+   "title": "The Importance of Encoding Versus Training with Sparse Coding and Vector Quantization",
+   "year": 2011,
+   "cites": 527,
+   "oa_id": "W2184852195",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2108598243": {
+   "title": "ImageNet: A large-scale hierarchical image database",
+   "year": 2009,
+   "cites": 62127,
+   "oa_id": "W2108598243",
+   "depth": 1,
+   "touched": 4
+  },
+  "W1861492603": {
+   "title": "Microsoft COCO: Common Objects in Context",
+   "year": 2014,
+   "cites": 42457,
+   "oa_id": "W1861492603",
+   "depth": 1,
+   "touched": 4
+  },
+  "W1903029394": {
+   "title": "Fully convolutional networks for semantic segmentation",
+   "year": 2015,
+   "cites": 37045,
+   "oa_id": "W1903029394",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2102605133": {
+   "title": "Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation",
+   "year": 2014,
+   "cites": 31870,
+   "oa_id": "W2102605133",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2565639579": {
+   "title": "Feature Pyramid Networks for Object Detection",
+   "year": 2017,
+   "cites": 28919,
+   "oa_id": "W2565639579",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1536680647": {
+   "title": "Fast R-CNN",
+   "year": 2015,
+   "cites": 28041,
+   "oa_id": "W1536680647",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1836465849": {
+   "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+   "year": 2015,
+   "cites": 24393,
+   "oa_id": "W1836465849",
+   "depth": 1,
+   "touched": 5
+  },
+  "W2613718673": {
+   "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+   "year": 2015,
+   "cites": 18240,
+   "oa_id": "W2613718673",
+   "depth": 1,
+   "touched": 4
+  },
+  "W2549139847": {
+   "title": "Aggregated Residual Transformations for Deep Neural Networks",
+   "year": 2017,
+   "cites": 11907,
+   "oa_id": "W2549139847",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2302255633": {
+   "title": "Identity Mappings in Deep Residual Networks",
+   "year": 2016,
+   "cites": 10128,
+   "oa_id": "W2302255633",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2025768430": {
+   "title": "Extracting and composing robust features with denoising autoencoders",
+   "year": 2008,
+   "cites": 7360,
+   "oa_id": "W2025768430",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2131846894": {
+   "title": "Video Google: a text retrieval approach to object matching in videos",
+   "year": 2003,
+   "cites": 6437,
+   "oa_id": "W2131846894",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2883725317": {
+   "title": "Deep Clustering for Unsupervised Learning of Visual Features",
+   "year": 2018,
+   "cites": 2479,
+   "oa_id": "W2883725317",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2144794286": {
+   "title": "Semantic contours from inverse detectors",
+   "year": 2011,
+   "cites": 1743,
+   "oa_id": "W2144794286",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2887997457": {
+   "title": "Learning deep representations by mutual information estimation and maximization",
+   "year": 2018,
+   "cites": 1402,
+   "oa_id": "W2887997457",
+   "depth": 1,
+   "touched": 3
+  },
+  "W2152790380": {
+   "title": "Noise-contrastive estimation: A new estimation principle for unnormalized statistical models",
+   "year": 2010,
+   "cites": 1377,
+   "oa_id": "W2152790380",
+   "depth": 1,
+   "touched": 3
+  },
+  "W2948672349": {
+   "title": "LVIS: A Dataset for Large Vocabulary Instance Segmentation",
+   "year": 2019,
+   "cites": 1225,
+   "oa_id": "W2948672349",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2953139137": {
+   "title": "Cityscapes dataset for semantic urban scene understanding",
+   "year": 2016,
+   "cites": 1007,
+   "oa_id": "W2953139137",
+   "depth": 1,
+   "touched": 1
+  },
+  "W219040644": {
+   "title": "Unsupervised Learning of Visual Representations Using Videos",
+   "year": 2015,
+   "cites": 969,
+   "oa_id": "W219040644",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1976921161": {
+   "title": "The devil is in the details: an evaluation of recent feature encoding methods",
+   "year": 2011,
+   "cites": 845,
+   "oa_id": "W1976921161",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2952865063": {
+   "title": "DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs",
+   "year": 2016,
+   "cites": 714,
+   "oa_id": "W2952865063",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2948012107": {
+   "title": "Learning Representations by Maximizing Mutual Information Across Views",
+   "year": 2019,
+   "cites": 678,
+   "oa_id": "W2948012107",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2558661413": {
+   "title": "Split-Brain Autoencoders: Unsupervised Learning by Cross-Channel Prediction",
+   "year": 2017,
+   "cites": 658,
+   "oa_id": "W2558661413",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2342877626": {
+   "title": "Context Encoders: Feature Learning by Inpainting",
+   "year": 2016,
+   "cites": 615,
+   "oa_id": "W2342877626",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2575671312": {
+   "title": "Learning Features by Watching Objects Move",
+   "year": 2017,
+   "cites": 490,
+   "oa_id": "W2575671312",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2785694322": {
+   "title": "DensePose: Dense Human Pose Estimation in the Wild",
+   "year": 2018,
+   "cites": 304,
+   "oa_id": "W2785694322",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2799269579": {
+   "title": "Exploring the Limits of Weakly Supervised Pretraining",
+   "year": 2018,
+   "cites": 204,
+   "oa_id": "W2799269579",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2933502442": {
+   "title": "Unsupervised Embedding Learning via Invariant and Spreading Instance Feature",
+   "year": 2019,
+   "cites": 80,
+   "oa_id": "W2933502442",
+   "depth": 1,
+   "touched": 2
+  },
+  "W3134652006": {
+   "title": "Barlow Twins: Self-Supervised Learning via Redundancy Reduction",
+   "year": 2021,
+   "cites": 779,
+   "oa_id": "W3134652006",
+   "depth": 1,
+   "touched": 3,
+   "seed": true,
+   "seed_name": "Barlow Twins"
+  },
+  "W3014337038": {
+   "title": "COVID-CT-Dataset: A CT Scan Dataset about COVID-19",
+   "year": 2020,
+   "cites": 729,
+   "oa_id": "W3014337038",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3087124270": {
+   "title": "Contrastive Clustering",
+   "year": 2021,
+   "cites": 620,
+   "oa_id": "W3087124270",
+   "depth": 1,
+   "touched": 3
+  },
+  "W3026092005": {
+   "title": "What Makes for Good Views for Contrastive Learning?",
+   "year": 2020,
+   "cites": 527,
+   "oa_id": "W3026092005",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3036982689": {
+   "title": "Big Self-Supervised Models are Strong Semi-Supervised Learners",
+   "year": 2020,
+   "cites": 476,
+   "oa_id": "W3036982689",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3017243633": {
+   "title": "Sample-Efficient Deep Learning for COVID-19 Diagnosis Based on CT Scans",
+   "year": 2020,
+   "cites": 450,
+   "oa_id": "W3017243633",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3080997787": {
+   "title": "GPT-GNN",
+   "year": 2020,
+   "cites": 445,
+   "oa_id": "W3080997787",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3043480203": {
+   "title": "Using satellite imagery to understand and promote sustainable development",
+   "year": 2021,
+   "cites": 427,
+   "oa_id": "W3043480203",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4385403811": {
+   "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "year": 2023,
+   "cites": 420,
+   "oa_id": "W4385403811",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3107668149": {
+   "title": "Exploring Simple Siamese Representation Learning",
+   "year": 2020,
+   "cites": 416,
+   "oa_id": "W3107668149",
+   "depth": 1,
+   "touched": 1,
+   "seed": true,
+   "seed_name": "SimSiam"
+  },
+  "W3118668786": {
+   "title": "Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval",
+   "year": 2021,
+   "cites": 335,
+   "oa_id": "W3118668786",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3119948327": {
+   "title": "Unsupervised neural network models of the ventral visual stream",
+   "year": 2021,
+   "cites": 334,
+   "oa_id": "W3119948327",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4322766928": {
+   "title": "Evidence of a predictive coding hierarchy in the human brain listening to speech",
+   "year": 2023,
+   "cites": 303,
+   "oa_id": "W4322766928",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3119708198": {
+   "title": "Self-Supervised Pretraining of 3D Features on any Point-Cloud",
+   "year": 2021,
+   "cites": 272,
+   "oa_id": "W3119708198",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3101658985": {
+   "title": "Uncovering the structure of clinical EEG signals with self-supervised\\n learning",
+   "year": 2020,
+   "cites": 249,
+   "oa_id": "W3101658985",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3183457194": {
+   "title": "A federated learning system with enhanced feature extraction for human activity recognition",
+   "year": 2021,
+   "cites": 249,
+   "oa_id": "W3183457194",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3081605501": {
+   "title": "A Primer on Motion Capture with Deep Learning: Principles, Pitfalls, and Perspectives",
+   "year": 2020,
+   "cites": 247,
+   "oa_id": "W3081605501",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3034749675": {
+   "title": "An Overview of Deep Semi-Supervised Learning",
+   "year": 2020,
+   "cites": 244,
+   "oa_id": "W3034749675",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2145339207": {
+   "title": "Human-level control through deep reinforcement learning",
+   "year": 2015,
+   "cites": 30268,
+   "oa_id": "W2145339207",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1479807131": {
+   "title": "Semi-Supervised Learning",
+   "year": 2006,
+   "cites": 4323,
+   "oa_id": "W1479807131",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1990334093": {
+   "title": "Introduction to Semi-Supervised Learning",
+   "year": 2009,
+   "cites": 1808,
+   "oa_id": "W1990334093",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2146444479": {
+   "title": "Slow Feature Analysis: Unsupervised Learning of Invariances",
+   "year": 2002,
+   "cites": 1383,
+   "oa_id": "W2146444479",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2183341477": {
+   "title": "Rethinking the Inception Architecture for Computer Vision",
+   "year": 2016,
+   "cites": 31095,
+   "oa_id": "W2183341477",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1677182931": {
+   "title": "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification",
+   "year": 2015,
+   "cites": 18828,
+   "oa_id": "W1677182931",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1665214252": {
+   "title": "Rectified Linear Units Improve Restricted Boltzmann Machines",
+   "year": 2010,
+   "cites": 13249,
+   "oa_id": "W1665214252",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2173248099": {
+   "title": "Continuous control with deep reinforcement learning",
+   "year": 2015,
+   "cites": 5381,
+   "oa_id": "W2173248099",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1815076433": {
+   "title": "On the difficulty of training Recurrent Neural Networks",
+   "year": 2012,
+   "cites": 3804,
+   "oa_id": "W1815076433",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2138011018": {
+   "title": "3D Object Representations for Fine-Grained Categorization",
+   "year": 2013,
+   "cites": 3455,
+   "oa_id": "W2138011018",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2161381512": {
+   "title": "Learning and Transferring Mid-level Image Representations Using Convolutional Neural Networks",
+   "year": 2014,
+   "cites": 3192,
+   "oa_id": "W2161381512",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1909320841": {
+   "title": "Stochastic Backpropagation and Approximate Inference in Deep Generative Models",
+   "year": 2014,
+   "cites": 2665,
+   "oa_id": "W1909320841",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2401231614": {
+   "title": "Wide Residual Networks",
+   "year": 2016,
+   "cites": 1936,
+   "oa_id": "W2401231614",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2108501770": {
+   "title": "Semi-Supervised Learning with Deep Generative Models",
+   "year": 2014,
+   "cites": 1524,
+   "oa_id": "W2108501770",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2308529009": {
+   "title": "Learning Representations for Automatic Colorization",
+   "year": 2016,
+   "cites": 948,
+   "oa_id": "W2308529009",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2412320034": {
+   "title": "Adversarial Feature Learning",
+   "year": 2016,
+   "cites": 723,
+   "oa_id": "W2412320034",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2411541852": {
+   "title": "Adversarially Learned Inference",
+   "year": 2016,
+   "cites": 692,
+   "oa_id": "W2411541852",
+   "depth": 1,
+   "touched": 1
+  },
+  "W830076066": {
+   "title": "Semi-Supervised Learning with Ladder Networks",
+   "year": 2015,
+   "cites": 597,
+   "oa_id": "W830076066",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2129068307": {
+   "title": "Learning with Pseudo-Ensembles",
+   "year": 2014,
+   "cites": 361,
+   "oa_id": "W2129068307",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1844684489": {
+   "title": "Stochastic Back-propagation and Variational Inference in Deep Latent Gaussian Models.",
+   "year": 2014,
+   "cites": 58,
+   "oa_id": "W1844684489",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3195577433": {
+   "title": "On the Opportunities and Risks of Foundation Models",
+   "year": 2021,
+   "cites": 2219,
+   "oa_id": "W3195577433",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3126337491": {
+   "title": "Scaling Up Visual and Vision-Language Representation Learning With Noisy Text Supervision",
+   "year": 2021,
+   "cites": 1196,
+   "oa_id": "W3126337491",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4392947521": {
+   "title": "Towards a general-purpose foundation model for computational pathology",
+   "year": 2024,
+   "cites": 1183,
+   "oa_id": "W4392947521",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4362603432": {
+   "title": "Transformers in medical imaging: A survey",
+   "year": 2023,
+   "cites": 1159,
+   "oa_id": "W4362603432",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4402727359": {
+   "title": "Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data",
+   "year": 2024,
+   "cites": 925,
+   "oa_id": "W4402727359",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3173269149": {
+   "title": "Contrastive Learning for Compact Single Image Dehazing",
+   "year": 2021,
+   "cites": 900,
+   "oa_id": "W3173269149",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3096655658": {
+   "title": "Contrastive Representation Learning: A Framework and Review",
+   "year": 2020,
+   "cites": 829,
+   "oa_id": "W3096655658",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3172942063": {
+   "title": "Scaling Vision Transformers",
+   "year": 2022,
+   "cites": 796,
+   "oa_id": "W3172942063",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3176707157": {
+   "title": "Deep learning for AI",
+   "year": 2021,
+   "cites": 633,
+   "oa_id": "W3176707157",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3168822201": {
+   "title": "Dense Contrastive Learning for Self-Supervised Visual Pre-Training",
+   "year": 2021,
+   "cites": 606,
+   "oa_id": "W3168822201",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4320525814": {
+   "title": "A Comprehensive Survey of Image Augmentation Techniques for Deep Learning",
+   "year": 2023,
+   "cites": 598,
+   "oa_id": "W4320525814",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3190152617": {
+   "title": "Time-Series Representation Learning via Temporal and Contextual Contrasting",
+   "year": 2021,
+   "cites": 572,
+   "oa_id": "W3190152617",
+   "depth": 1,
+   "touched": 2
+  },
+  "W3157286395": {
+   "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+   "year": 2021,
+   "cites": 559,
+   "oa_id": "W3157286395",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4312312750": {
+   "title": "Masked Feature Prediction for Self-Supervised Visual Pre-Training",
+   "year": 2022,
+   "cites": 532,
+   "oa_id": "W4312312750",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3175294391": {
+   "title": "Prototypical Pseudo Label Denoising and Target Structure Learning for Domain Adaptive Semantic Segmentation",
+   "year": 2021,
+   "cites": 516,
+   "oa_id": "W3175294391",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3165924482": {
+   "title": "UP-DETR: Unsupervised Pre-training for Object Detection with Transformers",
+   "year": 2021,
+   "cites": 508,
+   "oa_id": "W3165924482",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3118608800": {
+   "title": "Learning Multiple Layers of Features from Tiny Images",
+   "year": 2024,
+   "cites": 25502,
+   "oa_id": "W3118608800",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2127218421": {
+   "title": "Some methods for classification and analysis of multivariate observations",
+   "year": 1967,
+   "cites": 22828,
+   "oa_id": "W2127218421",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3091905774": {
+   "title": "Siamese Neural Networks for One-shot Image Recognition",
+   "year": 2015,
+   "cites": 3255,
+   "oa_id": "W3091905774",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2127589108": {
+   "title": "SIGNATURE VERIFICATION USING A “SIAMESE” TIME DELAY NEURAL NETWORK",
+   "year": 1994,
+   "cites": 2209,
+   "oa_id": "W2127589108",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2963685250": {
+   "title": "Weight normalization: a simple reparameterization to accelerate training of deep neural networks",
+   "year": 2016,
+   "cites": 715,
+   "oa_id": "W2963685250",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2970971581": {
+   "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+   "year": 2019,
+   "cites": 16191,
+   "oa_id": "W2970971581",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2145287260": {
+   "title": "DeepFace: Closing the Gap to Human-Level Performance in Face Verification",
+   "year": 2014,
+   "cites": 6629,
+   "oa_id": "W2145287260",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2470394683": {
+   "title": "Fully-Convolutional Siamese Networks for Object Tracking",
+   "year": 2016,
+   "cites": 4354,
+   "oa_id": "W2470394683",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2158131535": {
+   "title": "Sinkhorn Distances: Lightspeed Computation of Optimal Transport",
+   "year": 2013,
+   "cites": 2244,
+   "oa_id": "W2158131535",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2994536315": {
+   "title": "Self-Supervised Learning of Pretext-Invariant Representations",
+   "year": 2020,
+   "cites": 117,
+   "oa_id": "W2994536315",
+   "depth": 1,
+   "touched": 2
+  },
+  "W3170863103": {
+   "title": "BEiT: BERT Pre-Training of Image Transformers",
+   "year": 2021,
+   "cites": 928,
+   "oa_id": "W3170863103",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3175362188": {
+   "title": "ConSERT: A Contrastive Framework for Self-Supervised Sentence Representation Transfer",
+   "year": 2021,
+   "cites": 486,
+   "oa_id": "W3175362188",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3133518153": {
+   "title": "Anomaly Detection on Attributed Networks via Contrastive Self-Supervised Learning",
+   "year": 2021,
+   "cites": 454,
+   "oa_id": "W3133518153",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3206127589": {
+   "title": "Contrastive Learning for Representation Degeneration Problem in Sequential Recommendation",
+   "year": 2022,
+   "cites": 422,
+   "oa_id": "W3206127589",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3158714121": {
+   "title": "With a Little Help from My Friends: Nearest-Neighbor Contrastive Learning of Visual Representations",
+   "year": 2021,
+   "cites": 376,
+   "oa_id": "W3158714121",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3204453541": {
+   "title": "Self-Supervised Learning on Graphs: Contrastive, Generative, or Predictive",
+   "year": 2021,
+   "cites": 270,
+   "oa_id": "W3204453541",
+   "depth": 1,
+   "touched": 2
+  },
+  "W3090114880": {
+   "title": "Hard Negative Mixing for Contrastive Learning",
+   "year": 2020,
+   "cites": 270,
+   "oa_id": "W3090114880",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3169320628": {
+   "title": "HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units",
+   "year": 2021,
+   "cites": 269,
+   "oa_id": "W3169320628",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3153511633": {
+   "title": "SelfReg: Self-supervised Contrastive Regularization for Domain Generalization",
+   "year": 2021,
+   "cites": 253,
+   "oa_id": "W3153511633",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3157653192": {
+   "title": "Semi-Supervised Semantic Segmentation with Pixel-Level Contrastive Learning from a Class-wise Memory Bank",
+   "year": 2021,
+   "cites": 251,
+   "oa_id": "W3157653192",
+   "depth": 1,
+   "touched": 2
+  },
+  "W4226219101": {
+   "title": "Deep Graph Clustering via Dual Correlation Reduction",
+   "year": 2022,
+   "cites": 230,
+   "oa_id": "W4226219101",
+   "depth": 1,
+   "touched": 2
+  },
+  "W3145807616": {
+   "title": "HiT: Hierarchical Transformer with Momentum Contrast for Video-Text Retrieval",
+   "year": 2021,
+   "cites": 165,
+   "oa_id": "W3145807616",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3176047188": {
+   "title": "Self-Guided Contrastive Learning for BERT Sentence Representations",
+   "year": 2021,
+   "cites": 165,
+   "oa_id": "W3176047188",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3132401450": {
+   "title": "How to Represent Part-Whole Hierarchies in a Neural Network",
+   "year": 2022,
+   "cites": 150,
+   "oa_id": "W3132401450",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3156245112": {
+   "title": "Contrastive Context-Aware Learning for 3D High-Fidelity Mask Face Presentation Attack Detection",
+   "year": 2022,
+   "cites": 125,
+   "oa_id": "W3156245112",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3170720134": {
+   "title": "SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive Pre-Training",
+   "year": 2021,
+   "cites": 122,
+   "oa_id": "W3170720134",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3166500718": {
+   "title": "AdCo: Adversarial Contrast for Efficient Learning of Unsupervised Representations from Self-Trained Negative Adversaries",
+   "year": 2021,
+   "cites": 117,
+   "oa_id": "W3166500718",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3168925038": {
+   "title": "Graph Barlow Twins: A self-supervised representation learning framework for graphs",
+   "year": 2022,
+   "cites": 116,
+   "oa_id": "W3168925038",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3170615377": {
+   "title": "Cluster-Guided Asymmetric Contrastive Learning for Unsupervised Person Re-Identification",
+   "year": 2022,
+   "cites": 114,
+   "oa_id": "W3170615377",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3160314846": {
+   "title": "When Does Contrastive Visual Representation Learning Work?",
+   "year": 2022,
+   "cites": 98,
+   "oa_id": "W3160314846",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3158278463": {
+   "title": "Semi-Supervised Learning of Visual Features by Non-Parametrically Predicting View Assignments with Support Samples",
+   "year": 2021,
+   "cites": 95,
+   "oa_id": "W3158278463",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3196792593": {
+   "title": "Preservational Learning Improves Self-supervised Medical Image Models by Reconstructing Diverse Contexts",
+   "year": 2021,
+   "cites": 94,
+   "oa_id": "W3196792593",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2122925692": {
+   "title": "Self-organization in a perceptual network",
+   "year": 1988,
+   "cites": 1531,
+   "oa_id": "W2122925692",
+   "depth": 1,
+   "touched": 2
+  },
+  "W81409850": {
+   "title": "Possible Principles Underlying the Transformations of Sensory Messages",
+   "year": 2012,
+   "cites": 1365,
+   "oa_id": "W81409850",
+   "depth": 1,
+   "touched": 1
+  },
+  "W109907426": {
+   "title": "Natural signal statistics and sensory gain control",
+   "year": 2001,
+   "cites": 876,
+   "oa_id": "W109907426",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2130055919": {
+   "title": "Redundancy reduction revisited",
+   "year": 2001,
+   "cites": 606,
+   "oa_id": "W2130055919",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2106884367": {
+   "title": "Forming sparse representations by local anti-Hebbian learning",
+   "year": 1990,
+   "cites": 558,
+   "oa_id": "W2106884367",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2020120128": {
+   "title": "Law of log determinant of sample covariance matrix and optimal estimation of differential entropy for high-dimensional Gaussian distributions",
+   "year": 2015,
+   "cites": 67,
+   "oa_id": "W2020120128",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1971074050": {
+   "title": "Redundancy Reduction as a Strategy for Unsupervised Learning",
+   "year": 1993,
+   "cites": 152,
+   "oa_id": "W1971074050",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2041455057": {
+   "title": "Semilinear Predictability Minimization Produces Well-Known Feature Detectors",
+   "year": 1996,
+   "cites": 48,
+   "oa_id": "W2041455057",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1995790947": {
+   "title": "Non-linear Feature Extraction by Redundancy Reduction in an Unsupervised Stochastic Neural Network",
+   "year": 1997,
+   "cites": 30,
+   "oa_id": "W1995790947",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2066426992": {
+   "title": "Supervised Factorial Learning",
+   "year": 1993,
+   "cites": 32,
+   "oa_id": "W2066426992",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2142150270": {
+   "title": "Discovering Viewpoint-Invariant Relationships That Characterize Objects",
+   "year": 1990,
+   "cites": 30,
+   "oa_id": "W2142150270",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2134670479": {
+   "title": "Learning Deep Features for Scene Recognition using Places Database",
+   "year": 2014,
+   "cites": 2589,
+   "oa_id": "W2134670479",
+   "depth": 1,
+   "touched": 2
+  },
+  "W1686946872": {
+   "title": "The information bottleneck method",
+   "year": 2000,
+   "cites": 1870,
+   "oa_id": "W1686946872",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2599765304": {
+   "title": "Mask R-CNN",
+   "year": 2017,
+   "cites": 1518,
+   "oa_id": "W2599765304",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2962676454": {
+   "title": "End-to-end Optimized Image Compression",
+   "year": 2016,
+   "cites": 852,
+   "oa_id": "W2962676454",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2950180292": {
+   "title": "Deep Clustering for Unsupervised Learning of Visual Features",
+   "year": 2018,
+   "cites": 484,
+   "oa_id": "W2950180292",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2096516049": {
+   "title": "Deep learning and the information bottleneck principle",
+   "year": 2015,
+   "cites": 269,
+   "oa_id": "W2096516049",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3027758526": {
+   "title": "Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere",
+   "year": 2020,
+   "cites": 170,
+   "oa_id": "W3027758526",
+   "depth": 1,
+   "touched": 1,
+   "seed": true,
+   "seed_name": "Alignment/Uniformity"
+  },
+  "W3095121901": {
+   "title": "Unsupervised Learning of Visual Features by Contrasting Cluster Assignments",
+   "year": 2020,
+   "cites": 155,
+   "oa_id": "W3095121901",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2963495051": {
+   "title": "Unsupervised learning by predicting Noise",
+   "year": 2017,
+   "cites": 132,
+   "oa_id": "W2963495051",
+   "depth": 1,
+   "touched": 2
+  },
+  "W3041919418": {
+   "title": "Whitening for Self-Supervised Representation Learning",
+   "year": 2020,
+   "cites": 43,
+   "oa_id": "W3041919418",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3089824566": {
+   "title": "Understanding Self-supervised Learning with Dual Deep Networks",
+   "year": 2020,
+   "cites": 35,
+   "oa_id": "W3089824566",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2891927626": {
+   "title": "The emergence of multiple retinal cell types through efficient coding of natural movies",
+   "year": 2018,
+   "cites": 22,
+   "oa_id": "W2891927626",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3093929102": {
+   "title": "BYOL works even without batch statistics",
+   "year": 2020,
+   "cites": 20,
+   "oa_id": "W3093929102",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3134210100": {
+   "title": "Graph Self-Supervised Learning: A Survey",
+   "year": 2022,
+   "cites": 498,
+   "oa_id": "W3134210100",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3207924272": {
+   "title": "Self-Supervised Representation Learning: Introduction, advances, and challenges",
+   "year": 2022,
+   "cites": 410,
+   "oa_id": "W3207924272",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4283697304": {
+   "title": "Self-Supervised Learning in Remote Sensing: A review",
+   "year": 2022,
+   "cites": 320,
+   "oa_id": "W4283697304",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4386076428": {
+   "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+   "year": 2023,
+   "cites": 303,
+   "oa_id": "W4386076428",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4312699393": {
+   "title": "Learn from Others and Be Yourself in Heterogeneous Federated Learning",
+   "year": 2022,
+   "cites": 261,
+   "oa_id": "W4312699393",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4312365002": {
+   "title": "Contrastive Test-Time Adaptation",
+   "year": 2022,
+   "cites": 238,
+   "oa_id": "W4312365002",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3216270236": {
+   "title": "BEVT: BERT Pretraining of Video Transformers",
+   "year": 2022,
+   "cites": 203,
+   "oa_id": "W3216270236",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4283702870": {
+   "title": "Towards Representation Alignment and Uniformity in Collaborative Filtering",
+   "year": 2022,
+   "cites": 188,
+   "oa_id": "W4283702870",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4283796586": {
+   "title": "Augmentation-Free Self-Supervised Learning on Graphs",
+   "year": 2022,
+   "cites": 183,
+   "oa_id": "W4283796586",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4386076121": {
+   "title": "Temporal Attention Unit: Towards Efficient Spatiotemporal Predictive Learning",
+   "year": 2023,
+   "cites": 178,
+   "oa_id": "W4386076121",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4382203265": {
+   "title": "Simple Contrastive Graph Clustering",
+   "year": 2023,
+   "cites": 177,
+   "oa_id": "W4382203265",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4386076317": {
+   "title": "Benchmarking Self-Supervised Learning on Diverse Pathology Datasets",
+   "year": 2023,
+   "cites": 163,
+   "oa_id": "W4386076317",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4319777935": {
+   "title": "Video Transformers: A Survey",
+   "year": 2023,
+   "cites": 152,
+   "oa_id": "W4319777935",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3199755688": {
+   "title": "AutoGCL: Automated Graph Contrastive Learning via Learnable View Generators",
+   "year": 2022,
+   "cites": 150,
+   "oa_id": "W3199755688",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4312472072": {
+   "title": "Leveraging Real Talking Faces via Self-Supervision for Robust Forgery Detection",
+   "year": 2022,
+   "cites": 147,
+   "oa_id": "W4312472072",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4223948957": {
+   "title": "Survey on Self-Supervised Learning: Auxiliary Pretext Tasks and Contrastive Learning Methods in Imaging",
+   "year": 2022,
+   "cites": 143,
+   "oa_id": "W4223948957",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4284968770": {
+   "title": "Twin Contrastive Learning for Online Clustering",
+   "year": 2022,
+   "cites": 142,
+   "oa_id": "W4284968770",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4380303532": {
+   "title": "Knowledge Graph Contrastive Learning Based on Relation-Symmetrical Structure",
+   "year": 2023,
+   "cites": 137,
+   "oa_id": "W4380303532",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4225777901": {
+   "title": "Self-Supervised Models are Continual Learners",
+   "year": 2022,
+   "cites": 135,
+   "oa_id": "W4225777901",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4313150877": {
+   "title": "Deep Spectral Methods: A Surprisingly Strong Baseline for Unsupervised Semantic Segmentation and Localization",
+   "year": 2022,
+   "cites": 135,
+   "oa_id": "W4313150877",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4385285835": {
+   "title": "Scaling Self-Supervised Learning for Histopathology with Masked Image Modeling",
+   "year": 2023,
+   "cites": 133,
+   "oa_id": "W4385285835",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3163602117": {
+   "title": "VICReg: Variance-Invariance-Covariance Regularization for\\n Self-Supervised Learning",
+   "year": 2021,
+   "cites": 88,
+   "oa_id": "W3163602117",
+   "depth": 0,
+   "seed": true,
+   "seed_name": "VICReg"
+  },
+  "W2118585731": {
+   "title": "LIBLINEAR: A Library for Large Linear Classification",
+   "year": 2008,
+   "cites": 6628,
+   "oa_id": "W2118585731",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2971155163": {
+   "title": "Learning Representations by Maximizing Mutual Information Across Views",
+   "year": 2019,
+   "cites": 424,
+   "oa_id": "W2971155163",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2962877362": {
+   "title": "CliqueCNN: Deep Unsupervised Exemplar Learning",
+   "year": 2016,
+   "cites": 68,
+   "oa_id": "W2962877362",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1821462560": {
+   "title": "Distilling the Knowledge in a Neural Network",
+   "year": 2015,
+   "cites": 13986,
+   "oa_id": "W1821462560",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2157364932": {
+   "title": "Learning a Similarity Metric Discriminatively, with Application to Face Verification",
+   "year": 2005,
+   "cites": 3946,
+   "oa_id": "W2157364932",
+   "depth": 1,
+   "touched": 2
+  },
+  "W2952122856": {
+   "title": "Microsoft COCO: Common Objects in Context",
+   "year": 2014,
+   "cites": 2438,
+   "oa_id": "W2952122856",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2797977484": {
+   "title": "The iNaturalist Species Classification and Detection Dataset",
+   "year": 2018,
+   "cites": 1424,
+   "oa_id": "W2797977484",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2052666245": {
+   "title": "ESC",
+   "year": 2015,
+   "cites": 1360,
+   "oa_id": "W2052666245",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2962852342": {
+   "title": "Joint Unsupervised Learning of Deep Representations and Image Clusters",
+   "year": 2016,
+   "cites": 796,
+   "oa_id": "W2962852342",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2979579363": {
+   "title": "Unsupervised Embedding Learning via Invariant and Spreading Instance Feature",
+   "year": 2019,
+   "cites": 612,
+   "oa_id": "W2979579363",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3022061250": {
+   "title": "Prototypical Contrastive Learning of Unsupervised Representations",
+   "year": 2020,
+   "cites": 484,
+   "oa_id": "W3022061250",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2998388430": {
+   "title": "Local Aggregation for Unsupervised Learning of Visual Embeddings",
+   "year": 2019,
+   "cites": 416,
+   "oa_id": "W2998388430",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3035058308": {
+   "title": "Data-Efficient Image Recognition with Contrastive Predictive Coding",
+   "year": 2020,
+   "cites": 177,
+   "oa_id": "W3035058308",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3034345981": {
+   "title": "ClusterFit: Improving Generalization of Visual Representations",
+   "year": 2020,
+   "cites": 99,
+   "oa_id": "W3034345981",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2941964676": {
+   "title": "Unsupervised Deep Learning by Neighbourhood Discovery",
+   "year": 2019,
+   "cites": 68,
+   "oa_id": "W2941964676",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2516580127": {
+   "title": "CliqueCNN: Deep Unsupervised Exemplar Learning",
+   "year": 2016,
+   "cites": 49,
+   "oa_id": "W2516580127",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2807205843": {
+   "title": "Whitening and Coloring transform for GANs.",
+   "year": 2018,
+   "cites": 14,
+   "oa_id": "W2807205843",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3205809313": {
+   "title": "Decoupled Contrastive Learning",
+   "year": 2022,
+   "cites": 150,
+   "oa_id": "W3205809313",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3205065023": {
+   "title": "Understanding Dimensional Collapse in Contrastive Self-supervised Learning",
+   "year": 2021,
+   "cites": 90,
+   "oa_id": "W3205065023",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3205158828": {
+   "title": "3D Infomax improves GNNs for Molecular Property Prediction",
+   "year": 2021,
+   "cites": 85,
+   "oa_id": "W3205158828",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3188717957": {
+   "title": "Solo-learn: A Library of Self-supervised Methods for Visual Representation Learning",
+   "year": 2021,
+   "cites": 42,
+   "oa_id": "W3188717957",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3170097025": {
+   "title": "Provable Guarantees for Self-Supervised Deep Learning with Spectral Contrastive Loss",
+   "year": 2021,
+   "cites": 36,
+   "oa_id": "W3170097025",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4391345087": {
+   "title": "Enhancing Human Activity Recognition in Smart Homes with Self-Supervised Learning and Self-Attention",
+   "year": 2024,
+   "cites": 34,
+   "oa_id": "W4391345087",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4393154084": {
+   "title": "Understanding the Role of the Projector in Knowledge Distillation",
+   "year": 2024,
+   "cites": 28,
+   "oa_id": "W4393154084",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4391292937": {
+   "title": "Self-supervised learning for medical image analysis: Discriminative, restorative, or adversarial?",
+   "year": 2024,
+   "cites": 27,
+   "oa_id": "W4391292937",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4412382425": {
+   "title": "Masked Image Modeling: A Survey",
+   "year": 2025,
+   "cites": 22,
+   "oa_id": "W4412382425",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4391994048": {
+   "title": "Semi-supervised medical image classification via distance correlation minimization and graph attention regularization",
+   "year": 2024,
+   "cites": 17,
+   "oa_id": "W4391994048",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4408126702": {
+   "title": "A survey on self-supervised methods for visual representation learning",
+   "year": 2025,
+   "cites": 17,
+   "oa_id": "W4408126702",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4407835198": {
+   "title": "Large-scale benchmarking and boosting transfer learning for medical image analysis",
+   "year": 2025,
+   "cites": 16,
+   "oa_id": "W4407835198",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4401863902": {
+   "title": "EEG2Rep: Enhancing Self-supervised EEG Representation Through Informative Masked Inputs",
+   "year": 2024,
+   "cites": 15,
+   "oa_id": "W4401863902",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3173806377": {
+   "title": "Can contrastive learning avoid shortcut solutions?",
+   "year": 2021,
+   "cites": 14,
+   "oa_id": "W3173806377",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3177143648": {
+   "title": "Efficient Training of Visual Transformers with Small-Size Datasets",
+   "year": 2021,
+   "cites": 12,
+   "oa_id": "W3177143648",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4393150296": {
+   "title": "Fewer Steps, Better Performance: Efficient Cross-Modal Clip Trimming for Video Moment Retrieval Using Language",
+   "year": 2024,
+   "cites": 12,
+   "oa_id": "W4393150296",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4393147787": {
+   "title": "Dual-View Whitening on Pre-trained Text Embeddings for Sequential Recommendation",
+   "year": 2024,
+   "cites": 11,
+   "oa_id": "W4393147787",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4224284596": {
+   "title": "EHR Foundation Models Improve Robustness in the Presence of Temporal Distribution Shift",
+   "year": 2022,
+   "cites": 11,
+   "oa_id": "W4224284596",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4393147232": {
+   "title": "Scaling Up Semi-supervised Learning with Unconstrained Unlabelled Data",
+   "year": 2024,
+   "cites": 7,
+   "oa_id": "W4393147232",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4410875568": {
+   "title": "About Time: Advances, Challenges, and Outlooks of Action Understanding",
+   "year": 2025,
+   "cites": 6,
+   "oa_id": "W4410875568",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4393154875": {
+   "title": "Self-Supervised Representation Learning with Meta Comprehensive Regularization",
+   "year": 2024,
+   "cites": 6,
+   "oa_id": "W4393154875",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3207631527": {
+   "title": "Self-Supervised Learning by Estimating Twin Class Distributions",
+   "year": 2021,
+   "cites": 6,
+   "oa_id": "W3207631527",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4406278606": {
+   "title": "Self-supervised learning with ensemble representations",
+   "year": 2025,
+   "cites": 6,
+   "oa_id": "W4406278606",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4386121264": {
+   "title": "Approaches to Improve the Quality of Person Re-Identification for Practical Use",
+   "year": 2023,
+   "cites": 6,
+   "oa_id": "W4386121264",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4409838812": {
+   "title": "Gen-JEMA: enhanced explainability using generative joint embedding multimodal alignment for monitoring directed energy deposition",
+   "year": 2025,
+   "cites": 5,
+   "oa_id": "W4409838812",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1522301498": {
+   "title": "Adam: A Method for Stochastic Optimization",
+   "year": 2014,
+   "cites": 84793,
+   "oa_id": "W1522301498",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2118858186": {
+   "title": "An analysis of single-layer networks in unsupervised feature learning",
+   "year": 2011,
+   "cites": 2469,
+   "oa_id": "W2118858186",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2145607950": {
+   "title": "80 Million Tiny Images: A Large Data Set for Nonparametric Object and Scene Recognition",
+   "year": 2008,
+   "cites": 1997,
+   "oa_id": "W2145607950",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2073313121": {
+   "title": "XXIV. <i>On the structure of the atom: an investigation of the stability and periods of oscillation of a number of corpuscles arranged at equal intervals around the circumference of a circle; with application of the results to the theory of atomic structure</i>",
+   "year": 1904,
+   "cites": 723,
+   "oa_id": "W2073313121",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1991200719": {
+   "title": "Monotone Funktionen, Stieltjessche Integrale und harmonische Analyse",
+   "year": 1933,
+   "cites": 312,
+   "oa_id": "W1991200719",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2130853073": {
+   "title": "Minimal Riesz energy point configurations for rectifiable <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" altimg=\"si1.gif\" display=\"inline\" overflow=\"scroll\"><mml:mi>d</mml:mi></mml:math>-dimensional manifolds",
+   "year": 2004,
+   "cites": 143,
+   "oa_id": "W2130853073",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2086839920": {
+   "title": "A nonparametric estimation of the entropy for absolutely continuous distributions (Corresp.)",
+   "year": 1976,
+   "cites": 203,
+   "oa_id": "W2086839920",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1989408439": {
+   "title": "Positive definite functions and generalizations, an historical survey",
+   "year": 1976,
+   "cites": 175,
+   "oa_id": "W1989408439",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2157331557": {
+   "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+   "year": 2014,
+   "cites": 24614,
+   "oa_id": "W2157331557",
+   "depth": 1,
+   "touched": 1
+  },
+  "W125693051": {
+   "title": "Indoor Segmentation and Support Inference from RGBD Images",
+   "year": 2012,
+   "cites": 5628,
+   "oa_id": "W125693051",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2325939864": {
+   "title": "Deep Face Recognition",
+   "year": 2015,
+   "cites": 5091,
+   "oa_id": "W2325939864",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2963466847": {
+   "title": "SphereFace: Deep Hypersphere Embedding for Face Recognition",
+   "year": 2017,
+   "cites": 2981,
+   "oa_id": "W2963466847",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2163455955": {
+   "title": "Seeing stars",
+   "year": 2005,
+   "cites": 2153,
+   "oa_id": "W2163455955",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2948734064": {
+   "title": "Learning a Unified Classifier Incrementally via Rebalancing",
+   "year": 2019,
+   "cites": 1122,
+   "oa_id": "W2948734064",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2949433733": {
+   "title": "Aligning Books and Movies: Towards Story-like Visual Explanations by Watching Movies and Reading Books",
+   "year": 2015,
+   "cites": 298,
+   "oa_id": "W2949433733",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2902476877": {
+   "title": "Towards a Definition of Disentangled Representations",
+   "year": 2018,
+   "cites": 297,
+   "oa_id": "W2902476877",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2964420626": {
+   "title": "On Mutual Information Maximization for Representation Learning",
+   "year": 2019,
+   "cites": 220,
+   "oa_id": "W2964420626",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2917551568": {
+   "title": "A Theoretical Analysis of Contrastive Unsupervised Representation Learning",
+   "year": 2019,
+   "cites": 206,
+   "oa_id": "W2917551568",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2963644595": {
+   "title": "An efficient framework for learning sentence representations",
+   "year": 2018,
+   "cites": 205,
+   "oa_id": "W2963644595",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2100714283": {
+   "title": "Classes for fast maximum entropy training",
+   "year": 2002,
+   "cites": 173,
+   "oa_id": "W2100714283",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2963081964": {
+   "title": "Spherical Latent Spaces for Stable Variational Autoencoders",
+   "year": 2018,
+   "cites": 164,
+   "oa_id": "W2963081964",
+   "depth": 1,
+   "touched": 1
+  },
+  "W1558797106": {
+   "title": "Quick Training of Probabilistic Neural Nets by Importance Sampling",
+   "year": 2003,
+   "cites": 150,
+   "oa_id": "W1558797106",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2478639227": {
+   "title": "On the origin of number and arrangement of the places of exit on the surface of pollen-grains",
+   "year": 1930,
+   "cites": 142,
+   "oa_id": "W2478639227",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2963034893": {
+   "title": "Efficient softmax approximation for GPUs",
+   "year": 2017,
+   "cites": 108,
+   "oa_id": "W2963034893",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2625715238": {
+   "title": "von Mises-Fisher Mixture Model-based Deep learning: Application to Face Verification",
+   "year": 2017,
+   "cites": 61,
+   "oa_id": "W2625715238",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2970427421": {
+   "title": "Hyperspherical Prototype Networks",
+   "year": 2019,
+   "cites": 28,
+   "oa_id": "W2970427421",
+   "depth": 1,
+   "touched": 1
+  },
+  "W2898744876": {
+   "title": "Learning to Screen for Fast Softmax Inference on Large Vocabulary Neural Networks",
+   "year": 2018,
+   "cites": 10,
+   "oa_id": "W2898744876",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4200635057": {
+   "title": "Dual Contrastive Learning for General Face Forgery Detection",
+   "year": 2022,
+   "cites": 186,
+   "oa_id": "W4200635057",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3128099838": {
+   "title": "Training Vision Transformers for Image Retrieval",
+   "year": 2021,
+   "cites": 122,
+   "oa_id": "W3128099838",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4226025958": {
+   "title": "Contrast and Generation Make BART a Good Dialogue Emotion Recognizer",
+   "year": 2022,
+   "cites": 117,
+   "oa_id": "W4226025958",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3018378048": {
+   "title": "Supervised Contrastive Learning",
+   "year": 2020,
+   "cites": 117,
+   "oa_id": "W3018378048",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4224940316": {
+   "title": "CORE: Simple and Effective Session-based Recommendation within Consistent Representation Space",
+   "year": 2022,
+   "cites": 109,
+   "oa_id": "W4224940316",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3097652626": {
+   "title": "Learning and Evaluating Representations for Deep One-class Classification",
+   "year": 2020,
+   "cites": 93,
+   "oa_id": "W3097652626",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3093331990": {
+   "title": "Federated unsupervised representation learning",
+   "year": 2023,
+   "cites": 87,
+   "oa_id": "W3093331990",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4382982095": {
+   "title": "Recent Advances in Deep Learning for Protein-Protein Interaction Analysis: A Comprehensive Review",
+   "year": 2023,
+   "cites": 87,
+   "oa_id": "W4382982095",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3168175245": {
+   "title": "Mean-Shifted Contrastive Loss for Anomaly Detection",
+   "year": 2023,
+   "cites": 83,
+   "oa_id": "W3168175245",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4382318032": {
+   "title": "Spectral Feature Augmentation for Graph Contrastive Learning and Beyond",
+   "year": 2023,
+   "cites": 78,
+   "oa_id": "W4382318032",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3083386021": {
+   "title": "Self-Supervised Contrastive Learning of Protein Representations By Mutual Information Maximization",
+   "year": 2020,
+   "cites": 78,
+   "oa_id": "W3083386021",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3121052760": {
+   "title": "SEED: Self-supervised Distillation For Visual Representation",
+   "year": 2021,
+   "cites": 74,
+   "oa_id": "W3121052760",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4382239590": {
+   "title": "MA-GCL: Model Augmentation Tricks for Graph Contrastive Learning",
+   "year": 2023,
+   "cites": 72,
+   "oa_id": "W4382239590",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4392752752": {
+   "title": "To Compress or Not to Compress—Self-Supervised Learning and Information Theory: A Review",
+   "year": 2024,
+   "cites": 70,
+   "oa_id": "W4392752752",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4382239710": {
+   "title": "Untargeted Attack against Federated Recommendation Systems via Poisonous Item Embeddings and the Defense",
+   "year": 2023,
+   "cites": 67,
+   "oa_id": "W4382239710",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3096804376": {
+   "title": "Intriguing Properties of Contrastive Losses",
+   "year": 2020,
+   "cites": 62,
+   "oa_id": "W3096804376",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4327703566": {
+   "title": "Matching contrastive learning: An effective and intelligent method for wind turbine fault diagnosis with imbalanced SCADA data",
+   "year": 2023,
+   "cites": 55,
+   "oa_id": "W4327703566",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4283797513": {
+   "title": "Unsupervised Sentence Representation via Contrastive Learning with Mixing Negatives",
+   "year": 2022,
+   "cites": 53,
+   "oa_id": "W4283797513",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3161438416": {
+   "title": "Divide and Contrast: Self-supervised Learning from Uncurated Data",
+   "year": 2021,
+   "cites": 53,
+   "oa_id": "W3161438416",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3046882683": {
+   "title": "Predicting What You Already Know Helps: Provable Self-Supervised Learning",
+   "year": 2020,
+   "cites": 51,
+   "oa_id": "W3046882683",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4283815156": {
+   "title": "TVT: Three-Way Vision Transformer through Multi-Modal Hypersphere Learning for Zero-Shot Sketch-Based Image Retrieval",
+   "year": 2022,
+   "cites": 51,
+   "oa_id": "W4283815156",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3080420240": {
+   "title": "Delving into Inter-Image Invariance for Unsupervised Visual Representations",
+   "year": 2022,
+   "cites": 49,
+   "oa_id": "W3080420240",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3185459701": {
+   "title": "ReSSL: Relational Self-Supervised Learning with Weak Augmentation",
+   "year": 2021,
+   "cites": 41,
+   "oa_id": "W3185459701",
+   "depth": 1,
+   "touched": 1
+  },
+  "W3149106692": {
+   "title": "Seed the Views: Hierarchical Semantic Alignment for Contrastive Representation Learning",
+   "year": 2022,
+   "cites": 37,
+   "oa_id": "W3149106692",
+   "depth": 1,
+   "touched": 1
+  },
+  "W4392428088": {
+   "title": "Rethinking The Uniformity Metric in Self-Supervised Learning",
+   "year": 2024,
+   "cites": 0,
+   "oa_id": "W4392428088",
+   "depth": 0,
+   "seed": true,
+   "seed_name": "Rethinking Uniformity"
+  }
+ },
+ "edges": [
+  {
+   "src": "W3005680577",
+   "dst": "W12634471",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W343636949",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W780950768",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W1686810756",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W1846799578",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W1977295328",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W1993309459",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2017814585",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2031489346",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2047643928",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2063971957",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2097117768",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2099471712",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2117539524",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2136922672",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2138621090",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2148349024",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2155541015",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2155904486",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2163605009",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2187089797",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2194775991",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2321533354",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2326925005",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2518108298",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2533598788",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2555897561",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2622263826",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2640408555",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2746314669",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2757910899",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2798991696",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2804935296",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2842511635",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2913939497",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2942203175",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2944828972",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2949117887",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2949194345",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2949517790",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2949736877",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2950577311",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2951873722",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2953327099",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035524453",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3135367836",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3159481202",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3171007011",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3198377975",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3156636935",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3036601975",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3009561768",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3171125843",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3023371261",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3036224891",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3176923149",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W4360884927",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3114632476",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W4312310776",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3145450063",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3182158470",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3108316907",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W4312804044",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W4366208220",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3095746859",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3135588948",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3164581645",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W219040644",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W343636949",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W1536680647",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W1836465849",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W1861492603",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W1903029394",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W1976921161",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2025768430",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2031489346",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2099471712",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2102605133",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2108598243",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2131846894",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2138621090",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2144794286",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2147800946",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2148349024",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2152790380",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2184852195",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2194775991",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2250384498",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2302255633",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2321533354",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2326925005",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2342877626",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2549139847",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2558661413",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2565639579",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2575671312",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2613718673",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2622263826",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2785694322",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2798991696",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2799269579",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2842511635",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2883725317",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2887997457",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2913939497",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2933502442",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2944828972",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2948012107",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2948672349",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2949517790",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2952865063",
+   "rel": "cites"
+  },
+  {
+   "src": "W2987283559",
+   "dst": "W2953139137",
+   "rel": "cites"
+  },
+  {
+   "src": "W3005680577",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3171007011",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3009561768",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3036224891",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W2944828972",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3014337038",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3087124270",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W2949517790",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3026092005",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3036982689",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3017243633",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3080997787",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3043480203",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W4385403811",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3118668786",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3119948327",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W4322766928",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3119708198",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3101658985",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3183457194",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3081605501",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3034749675",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W12634471",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W343636949",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W830076066",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1479807131",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1665214252",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1677182931",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1686810756",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1815076433",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1836465849",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1844684489",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1846799578",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1903029394",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1909320841",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1977295328",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1990334093",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W1993309459",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2017814585",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2025768430",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2031489346",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2047643928",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2063971957",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2099471712",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2102605133",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2108501770",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2117539524",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2129068307",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2136922672",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2138011018",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2145339207",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2146444479",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2148349024",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2155541015",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2155904486",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2161381512",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2173248099",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2183341477",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2194775991",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2308529009",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2321533354",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2326925005",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2401231614",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2411541852",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2412320034",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035060554",
+   "dst": "W2533598788",
+   "rel": "cites"
+  },
+  {
+   "src": "W3135367836",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3159481202",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3171007011",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3195577433",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3145450063",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3182158470",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3126337491",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W4392947521",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W4362603432",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W4312804044",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W4366208220",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3135588948",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W4402727359",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3173269149",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3096655658",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3172942063",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3176707157",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3087124270",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3168822201",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W4320525814",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3190152617",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3157286395",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W4312312750",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3175294391",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3165924482",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W1836465849",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W1861492603",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2031489346",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2108598243",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2127218421",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2127589108",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2138621090",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2145287260",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2147800946",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2158131535",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2194775991",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2470394683",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2613718673",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2622263826",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2757910899",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2798991696",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2842511635",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2883725317",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2887997457",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2933502442",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2944828972",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2948012107",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2949517790",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2963685250",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2970971581",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W2994536315",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W3009561768",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W3035060554",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W3036224891",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W3091905774",
+   "rel": "cites"
+  },
+  {
+   "src": "W3107668149",
+   "dst": "W3118608800",
+   "rel": "cites"
+  },
+  {
+   "src": "W3159481202",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3170863103",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3190152617",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3175362188",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3133518153",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3206127589",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3158714121",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3204453541",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3090114880",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3169320628",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3153511633",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3157653192",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W4226219101",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3145807616",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3176047188",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3132401450",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3156245112",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3170720134",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3166500718",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3168925038",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3170615377",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3160314846",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3158278463",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3196792593",
+   "dst": "W3107668149",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W81409850",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W109907426",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W1686946872",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W1861492603",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W1971074050",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W1995790947",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2020120128",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2031489346",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2041455057",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2063971957",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2066426992",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2096516049",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2106884367",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2108598243",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2122925692",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2130055919",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2134670479",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2138621090",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2142150270",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2152790380",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2194775991",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2518108298",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2599765304",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2613718673",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2622263826",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2757910899",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2842511635",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2891927626",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2944828972",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2950180292",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2962676454",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2963495051",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2987283559",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W2994536315",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W3009561768",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W3041919418",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W3087124270",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W3089824566",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W3093929102",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W3095121901",
+   "rel": "cites"
+  },
+  {
+   "src": "W3159481202",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134210100",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W3207924272",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4283697304",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4386076428",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W3204453541",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4312699393",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W3157653192",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4312365002",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4226219101",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W3216270236",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4283702870",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4283796586",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4386076121",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4382203265",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4386076317",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4319777935",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W3199755688",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4312472072",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4223948957",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4284968770",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4380303532",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4225777901",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4313150877",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W4385285835",
+   "dst": "W3134652006",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W343636949",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W1836465849",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W1861492603",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2031489346",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2052666245",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2108598243",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2118585731",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2127589108",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2134670479",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2138621090",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2157364932",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2158131535",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2194775991",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2401231614",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2516580127",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2549139847",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2613718673",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2622263826",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2757910899",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2797977484",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2798991696",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2807205843",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2842511635",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2887997457",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2941964676",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2944828972",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2949517790",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2952122856",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2962852342",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2962877362",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2971155163",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2979579363",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W2998388430",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W3005680577",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W3009561768",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W3022061250",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W3034345981",
+   "rel": "cites"
+  },
+  {
+   "src": "W3163602117",
+   "dst": "W3035058308",
+   "rel": "cites"
+  },
+  {
+   "src": "W3205809313",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W3205065023",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W3205158828",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W3188717957",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W3170097025",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4391345087",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4393154084",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4391292937",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4412382425",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4391994048",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4408126702",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4407835198",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4401863902",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W3173806377",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W3177143648",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4393150296",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4393147787",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4224284596",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4393147232",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4410875568",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4393154875",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W3207631527",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4406278606",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4386121264",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W4409838812",
+   "dst": "W3163602117",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W125693051",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W1522301498",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W1558797106",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W1836465849",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W1989408439",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W1991200719",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2073313121",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2086839920",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2100714283",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2118858186",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2122925692",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2130853073",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2138621090",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2145607950",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2152790380",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2157331557",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2157364932",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2163455955",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2163605009",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2194775991",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2325939864",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2478639227",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2622263826",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2625715238",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2798991696",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2842511635",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2898744876",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2902476877",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2917551568",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2944828972",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2948734064",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2949433733",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2949517790",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2951873722",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2963034893",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2963081964",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2963466847",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2963495051",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2963644595",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2964420626",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2970427421",
+   "rel": "cites"
+  },
+  {
+   "src": "W3027758526",
+   "dst": "W2970971581",
+   "rel": "cites"
+  },
+  {
+   "src": "W3134652006",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W4200635057",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3128099838",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W4226025958",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3018378048",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W4224940316",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3097652626",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3093331990",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W4382982095",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3168175245",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W4382318032",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3083386021",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3121052760",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W4382239590",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W4392752752",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W4382239710",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3096804376",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W4327703566",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W4283797513",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3161438416",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3046882683",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W4283815156",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3080420240",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3185459701",
+   "dst": "W3027758526",
+   "rel": "cites"
+  },
+  {
+   "src": "W3149106692",
+   "dst": "W3027758526",
+   "rel": "cites"
+  }
+ ]
+}

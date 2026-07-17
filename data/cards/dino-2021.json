@@ -1,0 +1,357 @@
+{
+ "slug": "dino-2021",
+ "title": "Emerging Properties in Self-Supervised Vision Transformers",
+ "year": 2021,
+ "one_liner": "Self-distillation with no labels for self-supervised Vision Transformers, achieving strong results without contrastive losses or advanced collapse-prevention schemes.",
+ "params": {
+  "batch_size": 1024,
+  "num_gpus": 16,
+  "lr_base": 0.0005,
+  "warmup_epochs": 10,
+  "total_epochs": 300,
+  "student_temperature": 0.1,
+  "teacher_temperature": "linear warmup 0.04 to 0.07 in first 30 epochs",
+  "momentum_lambda": "cosine schedule 0.996 to 1.0",
+  "center_momentum": 0.9,
+  "global_crop_res": 224,
+  "local_crop_res": 96,
+  "patch_variants": "8, 16"
+ },
+ "symbols": {
+  "P_s": "student output probability distribution over K dimensions",
+  "P_t": "teacher output probability distribution over K dimensions",
+  "tau_s": "student temperature parameter for softmax sharpness",
+  "tau_t": "teacher temperature parameter",
+  "lambda": "momentum coefficient for EMA teacher update, cosine scheduled",
+  "m": "center update momentum coefficient",
+  "C": "batch-wise centering vector of dimension K",
+  "H": "cross-entropy loss function",
+  "K": "output dimension (feature dimension)",
+  "B": "batch size",
+  "sg": "stop-gradient operator"
+ },
+ "choices": [
+  {
+   "axis": "problem",
+   "instance_id": "vit-lacks-unique-properties",
+   "params": {},
+   "why": "paper addresses this as motivation: supervised ViT have not shown unique properties over convnets",
+   "quote": "they have not yet delivered clear benefits over them: they are computationally more demanding, require more training data, and their features do not exhibit unique properties"
+  },
+  {
+   "axis": "problem",
+   "instance_id": "ssl-vit-feature-scarcity",
+   "params": {},
+   "why": "core motivation: self-supervised methods exist for convnets but are not well-studied on ViT architectures",
+   "quote": "we study the impact of self-supervised pretraining on ViT features",
+   "final": true
+  },
+  {
+   "axis": "problem",
+   "instance_id": "collapse-prevention-complexity",
+   "params": {},
+   "why": "paper identifies that prior SSL methods require multiple collapse-prevention mechanisms and claims to simplify this",
+   "quote": "other popular components such as predictor, advanced normalization or contrastive loss add little benefits in terms of stability or performance"
+  },
+  {
+   "axis": "object",
+   "instance_id": "image-features-ssl",
+   "params": {},
+   "why": "the paper operates on learned image features without labels",
+   "quote": "we implement our findings into a simple self-supervised method, called DINO",
+   "final": true
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "self-distillation-no-labels",
+   "params": {
+    "student_teacher_architecture_identical": true,
+    "teacher_update_rule": "exponential moving average"
+   },
+   "why": "core contribution and novel formulation: interprets SSL as knowledge distillation without fixed teacher or labels",
+   "quote": "a simple self-supervised approach that can be interpreted as a form of knowledge distillation with no labels. The resulting framework, DINO, simplifies self-supervised training by directly predicting the output of a teacher network—built with a momentum encoder—by using a standard cross-entropy loss",
+   "final": true
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "multi-crop-views",
+   "params": {
+    "num_global_crops": 2,
+    "global_resolution": 224,
+    "num_local_crops": "variable (2, 6, or 10 tested)",
+    "local_resolution": 96,
+    "global_coverage_min": 0.5,
+    "local_coverage_max": 0.5,
+    "student_sees_all": true,
+    "teacher_sees_global_only": true
+   },
+   "why": "paper shows this is crucial for performance and works with momentum encoder to enable good k-NN features",
+   "quote": "multi-crop training and the cross-entropy loss in DINO are important components to obtain good features",
+   "solves": "ssl-vit-feature-scarcity"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "centering-sharpening-anticollapse",
+   "params": {
+    "centering_target": "teacher output",
+    "centering_method": "subtract batch-wise mean C",
+    "center_update_rule": "exponential moving average with momentum m",
+    "sharpening_method": "low temperature in teacher softmax",
+    "temperature_schedule": "cosine 0.04 to 0.07 over first 30 epochs"
+   },
+   "why": "paper demonstrates these two operations are complementary and sufficient to prevent collapse without contrastive loss or advanced normalization",
+   "quote": "centering prevents one dimension to dominate but encourages collapse to the uniform distribution, while the sharpening has the opposite effect. Applying both operations balances their effects which is sufficient to avoid collapse",
+   "solves": "collapse-prevention-complexity",
+   "delta": {
+    "before": "prior SSL methods used contrastive loss, clustering constraints, predictor networks, or batch normalization for collapse prevention",
+    "after": "centering and sharpening alone suffice to prevent collapse in a momentum-based framework"
+   }
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "momentum-encoder-ema",
+   "params": {
+    "update_rule": "exponential moving average",
+    "schedule": "cosine from 0.996 to 1.0 over training",
+    "interpretation": "Polyak-Ruppert averaging for model ensembling"
+   },
+   "why": "critical component: paper shows momentum encoder is necessary and outperforms direct student copy or previous-epoch teachers",
+   "quote": "using an exponential moving average (EMA) on the student weights, i.e., a momentum encoder, is particularly well suited for our framework",
+   "solves": "ssl-vit-feature-scarcity",
+   "delta": {
+    "before": "prior work (BYOL, MoCo) used momentum encoder primarily as a substitute for memory banks in contrastive learning",
+    "after": "momentum encoder functions as model ensembling via Polyak-Ruppert averaging to produce higher-quality targets throughout training"
+   }
+  },
+  {
+   "axis": "training",
+   "instance_id": "cross-entropy-loss",
+   "params": {
+    "loss_function": "H(P_t, P_s) = -P_t * log(P_s), averaged over batch and views",
+    "gradient_flow": "student only (stop_grad on teacher)",
+    "symmetry": "bidirectional: H(t1,s2)/2 + H(t2,s1)/2"
+   },
+   "why": "core objective: paper replaces contrastive losses (NCE) with standard cross-entropy between student and centered+sharpened teacher",
+   "quote": "directly predicting the output of a teacher network by using a standard cross-entropy loss",
+   "solves": "ssl-vit-feature-scarcity",
+   "final": true
+  },
+  {
+   "axis": "training",
+   "instance_id": "stop-gradient-teacher",
+   "params": {
+    "applied_to": "teacher network output only",
+    "effect": "gradients backprop only through student"
+   },
+   "why": "necessary to prevent a trivial solution where student and teacher collapse to same point without meaningful learning",
+   "quote": "We apply a stop-gradient (sg) operator on the teacher to propagate gradients only through the student",
+   "solves": "ssl-vit-feature-scarcity"
+  },
+  {
+   "axis": "architecture",
+   "instance_id": "vit-backbone",
+   "parent": "transformer",
+   "params": {
+    "variants_tested": [
+     "ViT-S/16",
+     "ViT-S/8",
+     "ViT-B/16",
+     "ViT-B/8"
+    ],
+    "patch_embedding": "linear layer from N×N non-overlapping patches",
+    "learnable_cls_token": true,
+    "normalization": "pre-norm layer normalization, no batch norm"
+   },
+   "why": "paper identifies ViT as uniquely suited to self-supervised learning and shows smaller patches dramatically improve performance",
+   "quote": "self-supervised ViT features contain explicit information about the semantic segmentation of an image, which does not emerge as clearly with supervised ViTs, nor with convnets",
+   "solves": "vit-lacks-unique-properties",
+   "final": true
+  },
+  {
+   "axis": "architecture",
+   "instance_id": "small-patches",
+   "parent": "vit-backbone",
+   "params": {
+    "patch_size_comparison": [
+     5,
+     8,
+     16
+    ],
+    "best_performing": 8,
+    "tradeoff": "throughput decreases from 180 im/s (8x8) to 44 im/s (5x5) but accuracy improves"
+   },
+   "why": "ablation study shows smaller patches yield substantially better k-NN performance despite no parameter increase",
+   "quote": "reducing the size of the patches ('/8' variants) has a bigger impact on the performance. While reducing the patch size do not add parameters, it still leads to a significant reduction of running time, and larger memory usage",
+   "solves": "ssl-vit-feature-scarcity",
+   "delta": {
+    "before": "ViT commonly use 16×16 patches following DeiT and prior vision transformer work",
+    "after": "for self-supervised ViT, 8×8 patches are preferred for better feature quality despite higher compute"
+   }
+  },
+  {
+   "axis": "architecture",
+   "instance_id": "projection-head-dino",
+   "params": {
+    "structure": "3-layer MLP + L2 normalization + weight-normalized fully connected",
+    "hidden_dimension": 2048,
+    "output_dimension": "K (variable, typically 65536)",
+    "batch_norm_in_head": false,
+    "predictor_network": false
+   },
+   "why": "paper tests multiple head designs and selects this particular design as working best for DINO",
+   "quote": "a 3-layer multi-layer perceptron (MLP) with hidden dimension 2048 followed by l2 normalization and a weight normalized fully connected layer with K dimensions, which is similar to the design from SwAV. We have tested other projection heads and this particular design appears to work best for DINO",
+   "solves": "ssl-vit-feature-scarcity"
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "temperature-softmax",
+   "params": {
+    "student_temperature": 0.1,
+    "teacher_temperature_schedule": "warmup 0.04 to 0.07 over 30 epochs",
+    "effect": "controls sharpness of output distribution"
+   },
+   "why": "temperature parameter controls output distribution sharpness; different values for student and teacher encode asymmetry in distillation",
+   "quote": "the probability P is obtained by normalizing the output of the network g with a softmax function... with tau > 0 a temperature parameter that controls the sharpness of the output distribution",
+   "final": true
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "cross-entropy-decomposition",
+   "params": {
+    "entropy_term": "h(P_t) measures uniformity of teacher",
+    "kl_divergence_term": "D_KL(P_t | P_s) measures alignment",
+    "collapse_condition": "D_KL equals zero"
+   },
+   "why": "paper analytically decomposes cross-entropy into entropy and KL divergence to explain collapse dynamics",
+   "quote": "H(Pt, Ps) = h(Pt) + DKL(Pt|Ps). A KL equal to zero indicates a constant output, and hence a collapse"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "imagenet-linear-eval",
+   "params": {
+    "task": "ImageNet linear evaluation",
+    "metric": "top-1 accuracy",
+    "result_vit_s": 77.0,
+    "result_vit_b_16": 78.2,
+    "result_vit_b_8": 80.1,
+    "baseline_supervised_vit_s": 79.8,
+    "improvement_over_byol_mococv2_swav": "+3.5%"
+   },
+   "why": "primary evaluation: frozen features from DINO pretraining used to train linear classifier on ImageNet",
+   "quote": "We show the synergy between DINO and ViT by achieving 80.1% top-1 on ImageNet in linear evaluation with ViT-Base",
+   "final": true
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "knn-evaluation",
+   "params": {
+    "task": "k-nearest neighbor classification on ImageNet",
+    "k": 20,
+    "metric": "top-1 accuracy",
+    "result_vit_s": 74.5,
+    "result_vit_b_8": 77.4,
+    "improvement_over_supervised": "surprising k-NN performance nearly matches linear eval",
+    "requires_no_hyperparameter_tuning": true
+   },
+   "why": "unexpected finding: self-supervised ViT features with DINO enable strong k-NN classification unlike supervised ViT or other SSL methods",
+   "quote": "self-supervised ViT features are also excellent k-NN classifiers, reaching 78.3% top-1 on ImageNet with a small ViT... a simple weighted nearest neighbor classifier works the best"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "self-attention-segmentation",
+   "params": {
+    "task": "semantic segmentation via attention maps",
+    "measurement": "Jaccard similarity between self-attention [CLS] token output and ground-truth segmentation",
+    "threshold": "keep 60% of attention mass",
+    "result_dino_vit": 23.7,
+    "result_supervised_vit": 21.8,
+    "dataset": "PASCAL VOC12"
+   },
+   "why": "novel empirical finding: DINO-trained ViT self-attention maps encode scene segmentation without any dense prediction training",
+   "quote": "Self-supervised ViT features explicitly contain the scene layout and, in particular, object boundaries, as shown in Figure 1. This information is directly accessible in the self-attention modules of the last block"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "video-object-segmentation",
+   "params": {
+    "task": "DAVIS 2017 video instance tracking",
+    "metric": "mean region similarity (J&F)m",
+    "result_dino_vit_s_8": 69.9,
+    "result_dino_vit_b_8": 71.4,
+    "protocol": "nearest neighbor between consecutive frames, no finetuning"
+   },
+   "why": "demonstrates transfer of learned spatial features to dense video segmentation without task-specific training",
+   "quote": "we do not train any model on top of the features, nor finetune any weights for the task... the output of the model must have retained some spatial information"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "image-retrieval",
+   "params": {
+    "tasks": [
+     "Oxford retrieval",
+     "Paris retrieval",
+     "Copy detection Copydays"
+    ],
+    "metric": "mAP (mean average precision)",
+    "result_dino_vit_gldv2": 75.3,
+    "outperforms": "supervised pretraining, previous SSL methods"
+   },
+   "why": "DINO features excel at nearest-neighbor-based retrieval, validating feature quality across visual domains",
+   "quote": "DINO ViT features trained on GLDv2 are remarkably good, outperforming previously published methods"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "transfer-learning-finetuning",
+   "params": {
+    "downstream_tasks": [
+     "CIFAR-10",
+     "CIFAR-100",
+     "iNaturalist-18",
+     "iNaturalist-19",
+     "Flowers",
+     "Cars",
+     "ImageNet"
+    ],
+    "metric": "top-1 accuracy after finetuning",
+    "result_vit_s_cifar100": 90.5,
+    "improvement_over_supervised": "+1% average across tasks"
+   },
+   "why": "self-supervised DINO pretraining transfers better to downstream tasks than supervised pretraining, showing general feature quality",
+   "quote": "self-supervised pretraining with DINO transfers better than supervised pretraining"
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "batch-statistics-center-update",
+   "params": {},
+   "why": "paper uses first-order batch statistics for centering and studies robustness across batch sizes",
+   "quote": "the centering operation only depends on first-order batch statistics and can be interpreted as adding a bias term c to the teacher",
+   "final": true
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "imagenet-pretraining-only",
+   "params": {
+    "dataset": "ImageNet",
+    "unlabeled": true
+   },
+   "why": "all main experiments use ImageNet; paper does not extensively validate on other large-scale image datasets",
+   "quote": "We pretrain the models on the ImageNet dataset without labels"
+  },
+  {
+   "axis": "problem",
+   "instance_id": "batch-size-dependency-ssl",
+   "params": {},
+   "why": "paper identifies that prior SSL methods (especially contrastive) depend heavily on large batch size; addresses via centering",
+   "quote": "memory banks and large batches are required in contrastive methods... our approach works well across different batch sizes",
+   "origin": "prior"
+  },
+  {
+   "axis": "problem",
+   "instance_id": "predictor-necessity-byol",
+   "params": {},
+   "why": "BYOL required a predictor to prevent collapse; DINO shows this is unnecessary with proper centering+sharpening",
+   "quote": "adding a predictor to the student network has little impact while it is critical in BYOL to prevent collapse",
+   "origin": "prior"
+  }
+ ]
+}

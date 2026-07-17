@@ -1,0 +1,375 @@
+{
+ "slug": "moco-2019",
+ "title": "Momentum Contrast for Unsupervised Visual Representation Learning",
+ "year": 2019,
+ "one_liner": "A mechanism for building large, consistent dictionaries for contrastive visual representation learning via queue-based sampling and momentum encoder updates",
+ "symbols": {
+  "q": "query representation (encoded sample)",
+  "k": "key representation (encoded sample from dictionary)",
+  "τ": "temperature hyperparameter for softmax scaling",
+  "m": "momentum coefficient (update weight)",
+  "K": "dictionary size (number of negative samples)",
+  "N": "mini-batch size",
+  "C": "feature dimension",
+  "θ_q": "parameters of query encoder",
+  "θ_k": "parameters of key encoder",
+  "L_pos": "positive logits (query-key similarity)",
+  "L_neg": "negative logits (query-negatives similarity)"
+ },
+ "choices": [
+  {
+   "axis": "problem",
+   "instance_id": "unsupervised-vision-representation-gap",
+   "params": {},
+   "why": "Core motivation for the entire approach — paper opens with: 'unsupervised representation learning is highly successful in NLP but supervised pre-training is still dominant in vision'",
+   "quote": "Unsupervised representation learning is highly successful in natural language processing... But supervised pre-training is still dominant in computer vision, where unsupervised methods generally lag behind.",
+   "delta": {
+    "before": "Unsupervised methods significantly lag supervised pre-training in vision tasks",
+    "after": "MoCo closes this gap in multiple detection/segmentation tasks"
+   },
+   "final": true
+  },
+  {
+   "axis": "problem",
+   "instance_id": "dictionary-size-consistency-tradeoff",
+   "params": {},
+   "why": "Driving motivation for MoCo's design: hypothesis that prior methods cannot achieve both large and consistent dictionaries simultaneously",
+   "quote": "We hypothesize that it is desirable to build dictionaries that are: (i) large and (ii) consistent as they evolve during training... However, existing methods that use contrastive losses can be limited in one of these two aspects",
+   "delta": {
+    "before": "Prior contrastive methods trade off dictionary size against encoder consistency",
+    "after": "Queue + momentum-update enables both large and consistent dictionaries"
+   },
+   "final": false
+  },
+  {
+   "axis": "object",
+   "instance_id": "visual-image-representations",
+   "params": {},
+   "why": "The object being learned — paper explicitly states the encoder operates on images to produce feature vectors",
+   "quote": "The encoder can be any convolutional neural network. [...] This output vector is normalized by its L2-norm. This is the representation of the query or key.",
+   "delta": {
+    "before": "Prior vision methods use supervised labels or hand-crafted pretext tasks for representation learning",
+    "after": "MoCo learns representations via contrastive instance discrimination without labels"
+   },
+   "final": true
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "infonce-contrastive-loss",
+   "params": {
+    "temperature": 0.07,
+    "loss_form": "log-softmax of positive / sum of all exponentials"
+   },
+   "why": "Core loss function — paper explicitly adopts InfoNCE from prior work and applies it systematically, details in Eq.(1)",
+   "quote": "A form of a contrastive loss function, called InfoNCE [46], is considered in this paper: L_q = −log exp(q·k+/τ) / Σ_i exp(q·k_i/τ)",
+   "delta": {},
+   "origin": "prior"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "queue-dictionary-memory",
+   "params": {
+    "K": 65536,
+    "queue_replacement": "FIFO (oldest batch dequeued)",
+    "coupling": "decoupled from mini-batch size N"
+   },
+   "why": "Core MoCo contribution: maintains dictionary as a FIFO queue to enable large K independent of memory constraints; presented as solution to dictionary size limitation",
+   "quote": "At the core of our approach is maintaining the dictionary as a queue of data samples. This allows us to reuse the encoded keys from the immediate preceding mini-batches. The introduction of a queue decouples the dictionary size from the mini-batch size.",
+   "delta": {
+    "before": "Prior end-to-end methods limited K ≤ mini-batch size; memory bank fixed sample encodings",
+    "after": "Queue allows K >> N with flexible, independent sizing; oldest batch naturally removed"
+   },
+   "final": false
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "momentum-encoder-ema",
+   "params": {
+    "momentum_coefficient": 0.999,
+    "update_rule": "θ_k ← m·θ_k + (1−m)·θ_q"
+   },
+   "why": "Core MoCo contribution: addresses the intractability of backprop through queue and maintains consistency; ablated in Section 4.1 (momentum table shows m=0.999 critical)",
+   "quote": "We propose a momentum update to address this issue. Formally... θ_k ← m·θ_k + (1−m)·θ_q. Here m ∈ [0,1) is a momentum coefficient. [...] a relatively large momentum (e.g., m = 0.999, our default) works much better than a smaller value (e.g., m = 0.9)",
+   "delta": {
+    "before": "Using queue makes backprop through keys intractable; naive copy (m=1.0) fails; rapidly changing encoder breaks consistency",
+    "after": "Slow momentum update (m≈0.999) keeps key encoder consistent across old and new queue samples"
+   },
+   "final": true
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "shuffled-batch-norm",
+   "params": {
+    "shuffle_scope": "per-GPU during key encoding",
+    "purpose": "prevent information leakage"
+   },
+   "why": "Technical fix: discovered during development that standard BN allows model to 'cheat' the pretext task by exploiting intra-batch communication; ablated implicitly in comparisons",
+   "quote": "In experiments, we found that using BN prevents the model from learning good representations... We resolve this problem by shufﬂing BN. [...] This effectively tackles the cheating issue and allows training to beneﬁt from BN.",
+   "delta": {
+    "before": "Standard BN with intra-batch communication allows model to trivially solve pretext task without learning invariant features",
+    "after": "Shuffled BN ensures query and key have batch statistics from different sample subsets"
+   }
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "instance-discrimination-pretext",
+   "params": {
+    "positive_pair_rule": "different random augmented views of same image",
+    "negative_sources": "other images in queue"
+   },
+   "why": "Pretext task chosen for simplicity; paper focuses on MoCo mechanism not new pretext tasks; explicitly stated as 'main following the instance discrimination task in [61]'",
+   "quote": "Following [61], we consider a query and a key as a positive pair if they originate from the same image, and otherwise as a negative sample pair. Following [63, 2], we take two random 'views' of the same image under random data augmentation to form a positive pair.",
+   "delta": {},
+   "origin": "prior"
+  },
+  {
+   "axis": "training",
+   "instance_id": "sgd-momentum-optimizer",
+   "params": {
+    "optimizer": "SGD",
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "batch_size_imagenet": 256,
+    "batch_size_instagram": 1024,
+    "learning_rate_imagenet": 0.03,
+    "learning_rate_instagram": 0.12,
+    "epochs_imagenet": 200,
+    "decay_schedule": "0.1x at epochs 120, 160 (ImageNet); exponential 0.9x per 62.5k iterations (Instagram)"
+   },
+   "why": "Standard choices for contrastive learning; paper motivated by scale (Sec 4: '53 hours for R50 on IN-1M') and dataset size effects",
+   "quote": "We use SGD as our optimizer. The SGD weight decay is 0.0001 and the SGD momentum is 0.9. For IN-1M, we use a mini-batch size of 256 (N in Algorithm 1) in 8 GPUs, and an initial learning rate of 0.03. We train for 200 epochs with the learning rate multiplied by 0.1 at 120 and 160 epochs",
+   "delta": {},
+   "final": true
+  },
+  {
+   "axis": "training",
+   "instance_id": "random-crop-augmentation",
+   "params": {
+    "crop_size": "224×224 from randomly resized image",
+    "augmentations": [
+     "random color jittering",
+     "random horizontal flip",
+     "random grayscale conversion"
+    ]
+   },
+   "why": "Data augmentation applied to both query and key samples independently; standard choices from prior work [61, 64]; necessary for instance discrimination",
+   "quote": "The data augmentation setting follows [61]: a 224×224-pixel crop is taken from a randomly resized image, and then undergoes random color jittering, random horizontal ﬂip, and random grayscale conversion, all available in PyTorch's torchvision package.",
+   "delta": {}
+  },
+  {
+   "axis": "architecture",
+   "instance_id": "resnet-backbone",
+   "params": {
+    "base": "ResNet-50",
+    "variants": [
+     "R50 (24M params, baseline)",
+     "R50w2x (94M params)",
+     "R50w4x (375M params)"
+    ]
+   },
+   "why": "Standard backbone for representation learning; paper emphasizes that MoCo requires no special architecture (e.g., no patchifying [46] or custom receptive fields [2])",
+   "quote": "We adopt a ResNet [33] as the encoder [...] By using an architecture that is not customized for the pretext task, it is easier to transfer features to a variety of visual tasks",
+   "delta": {},
+   "final": true
+  },
+  {
+   "axis": "architecture",
+   "instance_id": "l2-normalized-representation",
+   "params": {
+    "norm_type": "L2 normalization",
+    "output_dim": 128,
+    "position": "after global average pooling"
+   },
+   "why": "Normalization of representation vectors; enables dot-product similarity to equal cosine similarity; necessary for stable contrastive training",
+   "quote": "whose last fully-connected layer (after global average pooling) has a ﬁxed-dimensional output (128-D [61]). This output vector is normalized by its L2-norm [61].",
+   "delta": {}
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "infonce-loss-formulation",
+   "params": {
+    "equation": "L_q = −log( exp(q·k+ / τ) / Σ_i=0^K exp(q·k_i / τ) )",
+    "symmetry": "computed over all N queries in batch; symmetric over positive/negative"
+   },
+   "why": "Mathematical formalization of the learning signal; grounded in information-theoretic principles (mutual information lower bound); Eq.(1) in paper",
+   "quote": "With similarity measured by dot product, a form of a contrastive loss function, called InfoNCE [46], is considered in this paper: L_q = −log exp(q·k+/τ) / Σ_i=0^K exp(q·k_i/τ), where τ is a temperature hyper-parameter per [61]. The sum is over one positive and K negative samples. Intuitively, this loss is the log loss of a (K+1)-way softmax-based classifier",
+   "delta": {},
+   "final": true
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "momentum-encoder-dynamics",
+   "params": {
+    "recurrence": "θ_k(t+1) = m·θ_k(t) + (1−m)·θ_q(t)",
+    "stationarity": "θ_q updated by SGD gradient; θ_k evolves as exponential moving average"
+   },
+   "why": "Characterizes consistency: slow evolution of θ_k ensures encoder at queue samples remains similar to current θ_q despite queue age",
+   "quote": "θ_k ← m·θ_k + (1−m)·θ_q. Here m ∈ [0,1) is a momentum coefficient. Only the parameters θ_q are updated by back-propagation. The momentum update in Eqn.(2) makes θ_k evolve more smoothly than θ_q.",
+   "delta": {}
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "linear-classification-imagenet",
+   "params": {
+    "protocol": "frozen features + linear layer + softmax",
+    "dataset": "ImageNet validation set (1M images, 1000 classes)",
+    "metric": "top-1 accuracy (1-crop)",
+    "moco_r50_result": "60.6%",
+    "moco_r50w4x_result": "68.6%"
+   },
+   "why": "Standard evaluation protocol for unsupervised representation learning; demonstrates that MoCo learns transferable features; presented in Sec 4.1 Table 1",
+   "quote": "We ﬁrst verify our method by linear classiﬁcation on frozen features, following a common protocol. [...] MoCo with R50 performs competitively and achieves 60.6% accuracy, better than all competitors of similar model sizes (∼24M). MoCo beneﬁts from larger models and achieves 68.6% accuracy with R50w4×.",
+   "delta": {
+    "before": "Prior unsupervised methods (InstDisc 54.0%, CMC 64.1%) showed varying gains depending on model size",
+    "after": "MoCo achieves 60.6% (R50) and 68.6% (R50w4x), competitive or better than prior work"
+   },
+   "final": false
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "object-detection-voc-pascal",
+   "params": {
+    "detector": "Faster R-CNN (R50-C4 backbone)",
+    "dataset": "PASCAL VOC (trainval07+12 → test2007)",
+    "metrics": [
+     "AP50",
+     "AP (COCO-style)",
+     "AP75"
+    ],
+    "moco_in1m_result": {
+     "AP50": 81.5,
+     "AP": 55.9,
+     "AP75": 62.6
+    },
+    "supervised_baseline": {
+     "AP50": 81.3,
+     "AP": 53.5,
+     "AP75": 58.8
+    },
+    "gap": {
+     "AP50": 0.2,
+     "AP": 2.4,
+     "AP75": 3.8
+    }
+   },
+   "why": "Key transfer learning result: demonstrates MoCo outperforms supervised pre-training on downstream task; core claim in paper motivation; Sec 4.2.1 Table 2b",
+   "quote": "For R50-C4 (Table 2b), MoCo with IN-1M or IG-1B is better than the supervised counterpart: up to +0.9 AP50, +3.7 AP, and +4.9 AP75.",
+   "delta": {
+    "before": "Supervised ImageNet pre-training is standard baseline for detection",
+    "after": "MoCo unsupervised pre-training can match or exceed supervised on detection (e.g., AP=55.9 vs 53.5)"
+   },
+   "final": false
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "momentum-ablation-effect",
+   "params": {
+    "momentum_values": [
+     0,
+     0.9,
+     0.99,
+     0.999,
+     0.9999
+    ],
+    "accuracies": [
+     "fail",
+     55.2,
+     57.8,
+     59.0,
+     58.9
+    ],
+    "optimal_range": "0.99 ~ 0.9999",
+    "default_m": 0.999
+   },
+   "why": "Ablation study validating hypothesis: slow encoder update is essential; presented in Sec 4.1 after Figure 3",
+   "quote": "When m is too small (e.g., 0.9), the accuracy drops considerably; at the extreme of no momentum (m is 0), the training loss oscillates and fails to converge. These results support our motivation of building a consistent dictionary.",
+   "delta": {}
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "dictionary-size-tradeoff-k",
+   "params": {
+    "K_values": [
+     256,
+     512,
+     1024,
+     4096,
+     16384,
+     65536
+    ],
+    "moco_accuracies": [
+     50.0,
+     52.0,
+     54.1,
+     56.5,
+     57.8,
+     58.0
+    ],
+    "mechanism": "all three mechanisms (end-to-end, memory bank, MoCo) benefit from larger K"
+   },
+   "why": "Empirical validation of dictionary size hypothesis; all methods show accuracy increases with K, but MoCo uniquely enables large K; Figure 3",
+   "quote": "Overall, all three mechanisms beneﬁt from a larger K. [...] These results support our motivation of building a large dictionary.",
+   "delta": {}
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "downstream-transfer-multiple-tasks",
+   "params": {
+    "tasks_outperformed": [
+     "COCO object detection (2x schedule)",
+     "COCO instance segmentation (2x schedule)",
+     "COCO keypoint detection",
+     "COCO dense pose estimation",
+     "Cityscapes semantic segmentation"
+    ],
+    "moco_source": "IN-1M or IG-1B pre-training",
+    "gap_to_supervised": "positive (up to 3.3 AP in dense pose)"
+   },
+   "why": "Core claim: MoCo closes gap between unsupervised and supervised learning; summarized in Sec 4.2 (Table 6)",
+   "quote": "In sum, MoCo can outperform its ImageNet supervised pre-training counterpart in 7 detection or segmentation tasks. [...] Overall, MoCo has largely closed the gap between unsupervised and supervised representation learning in multiple vision tasks.",
+   "delta": {
+    "before": "Unsupervised learning typically underperforms supervised pre-training in downstream detection/segmentation",
+    "after": "MoCo exceeds supervised in 7/9 downstream tasks tested; shows unsupervised-supervised gap is largely closed"
+   },
+   "final": true
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "large-consistent-dictionary-hypothesis",
+   "params": {},
+   "why": "Core assumption driving design: paper opens Sec 3.2 with explicit hypothesis motivating queue + momentum",
+   "quote": "We hypothesize that good features can be learned by a large dictionary that covers a rich set of negative samples, while the encoder for the dictionary keys is kept as consistent as possible despite its evolution.",
+   "delta": {},
+   "final": true
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "continuous-high-dim-space-requires-large-dictionary",
+   "params": {},
+   "why": "Frames the problem: vision differs from NLP because continuous high-dim space requires sampling many negatives",
+   "quote": "Language tasks have discrete signal spaces (words, sub-word units, etc.) for building tokenized dictionaries... Computer vision, in contrast, further concerns dictionary building [54, 9, 5], as the raw signal is in a continuous, high-dimensional space",
+   "delta": {}
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "voc-semantic-segmentation-negative-case",
+   "params": {
+    "task": "VOC semantic segmentation",
+    "moco_result": 72.5,
+    "supervised_result": 74.4,
+    "gap": -1.9
+   },
+   "why": "Paper explicitly identifies this as an open failure case; shows MoCo does not universally outperform supervised",
+   "quote": "But on VOC semantic segmentation, MoCo is worse by at least 0.8 point, a negative case we have observed.",
+   "delta": {}
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "pretext-task-room-for-improvement-open",
+   "params": {},
+   "why": "Paper acknowledges gap between IN-1M and IG-1B is 'relatively small' suggesting larger-scale data not fully exploited; left open for future work",
+   "quote": "MoCo's improvement from IN-1M to IG-1B is consistently noticeable but relatively small, suggesting that the larger-scale data may not be fully exploited. We hope an advanced pretext task will improve this.",
+   "delta": {}
+  }
+ ]
+}

@@ -1,0 +1,1328 @@
+From Mechanistic to Compositional Interpretability
+Ward Gauderis * 1 Thomas Dooms * 2 Steven T. Homer 2 Kola Ayonrinde 3 Geraint A. Wiggins 1
+Abstract
+Mechanistic interpretability aims to explain neu-
+ral model behaviour by reverse-engineering
+learned computational structure into human-
+understandable components. Without a formal
+framework, however, mechanistic explanations
+cannot be objectively verified, compared, or com-
+posed. We introduce compositional interpretabil-
+ity, a category-theoretic framework grounded in
+the principles of compositionality and minimum
+description length. Compositional interpretations
+are pairs of syntactic and semantic mappings that
+must commute to enforce consistency between
+a model’s decomposition and its observed be-
+haviour. We deconstruct explanation quality into
+measures of faithfulness and complexity to cast
+interpretability as a constrained optimisation prob-
+lem, and introduce compressive refinement to sys-
+tematically restructure models into simpler parts
+without altering their function. Finally, we derive
+a parsimony criterion under which syntactic com-
+pression theoretically guarantees more concise,
+human-aligned explanations. Our framework situ-
+ates prominent mechanistic methods as subclasses
+of refinement, and clarifies why their compress-
+ibility heuristics tend to align with human inter-
+pretability. Our work provides a measurable, op-
+timisable blueprint for automating the discovery
+and evaluation of mechanistic explanations.
+1. Introduction
+Neural models derive their capabilities from emergent com-
+plexity rather than explicit design. While they learn so-
+phisticated and meaningful functions, their behaviour is
+difficult to understand because their internal representations
+are opaque to humans (Ayonrinde & Jaburi, 2025). Yet inter-
+preting them could yield new scientific insights (Brixi et al.,
+*Equal contribution
+1Vrije Universiteit Brussel,
+Brus-
+sels,
+Belgium
+2Independent
+3UK
+AI
+Security
+Institute,
+London,
+United Kingdom.
+Correspondence to:
+Ward
+Gauderis <ward.gauderis@vub.be>, Thomas Dooms <doom-
+sthomas@gmail.com>.
+Accepted to the 2nd Workshop on Compositional Learning at
+ICML 2026, Seoul, South Korea. Copyright 2026 by the author(s).
+2025; Nainani et al., 2025; Pearce et al., 2026) and give us
+greater control over their behaviour (Templeton et al., 2024).
+Doing so requires a measurable definition of interpretation
+quality that can be tested and optimised (Barbiero et al.,
+2025; Madsen et al., 2024). Without it, the resulting expla-
+nations cannot systematically be compared or composed.
+Interpretability approaches can be seen as spanning a spec-
+trum from intrinsically interpretable models to post-hoc
+explanations. Post-hoc methods such as saliency and attri-
+bution (Binder et al., 2016) explain individual predictions
+through surface-level heuristics, but provide little insight
+into the model’s internal mechanisms (Ayonrinde & Jaburi,
+2025; Adebayo et al., 2020; Kim et al., 2018). Conversely,
+intrinsically interpretable models aim to make the struc-
+ture of the computation transparent by design but require
+changes to architecture or training (Madsen et al., 2024).
+Mechanistic interpretability sits between these endpoints
+by seeking to relate observed behaviour to internal fea-
+tures (Alain & Bengio, 2018) or to mechanisms discovered
+through compressibility heuristics such as sparsity (Ayon-
+rinde et al., 2024b; Bricken et al., 2023; Gao et al., 2024).
+While the goal is sound, current mechanistic methods ap-
+proximate faithfulness rather than enforce it structurally.
+The standard reverse-engineering view constructs interpre-
+tations in three stages: decomposition, description, and
+validation (Sharkey et al., 2025). These correspond to break-
+ing a model into simpler functional parts, assigning them
+explanatory hypotheses, and testing their correctness, re-
+spectively. Decomposition fixes the structural foundation,
+or syntax, on which the latter two stages operate. If that ba-
+sis is non-compositional, then description and validation can
+be locally correct while remaining globally uninformative.
+With a flawed syntax, even perfectly described parts will not
+add up to a complete explanation of global behaviour.
+To avoid the above shortcomings, we argue that interpre-
+tations should be compositional, made of individually de-
+scribable parts whose composition equals the whole; faith-
+ful, approximating the model’s internal computation rather
+than merely its input-output behaviour; and concise, having
+low description length for a human interpreter. Composi-
+tionality enables bidirectional tracing between local parts
+and global behaviour, while faithfulness prevents explana-
+tions from becoming just-so stories. Together, these criteria
+cast interpretability as constrained optimisation: among all
+1
+arXiv:2605.08934v2  [cs.LG]  16 Jun 2026
+
+From Mechanistic to Compositional Interpretability
+Figure 1. A commutative diagram illustrating compositional interpretability through compressive refinement for a model that classifies
+animals and their colour. In the original decomposition, a string diagram in S, the mechanisms appear structurally entangled even though
+their learned representations [[ · ]] in C are not. Through a compressive refinement R, a new model decomposition S′ is discovered that
+clearly separates the two mechanisms, while the new implementation [[ · ]]′ remains faithful to the model’s input-output behaviour in C.
+Based on this new syntax, a compositional interpretation IS can assign much simpler explanations in E to the disentangled mechanisms.
+Because all paths commute, the resulting explanation coincides with the post-hoc observed behaviour IC of the original model.
+faithful compositional explanations, prefer the most concise.
+This paper formalises interpretability through the notion of
+a compositional interpretation (Section 2), which requires
+grounding a model in both its structure (syntax) and be-
+haviour (semantics). We characterise the quality of such an
+interpretation by its faithfulness and complexity (Section 3),
+and upper-bound complexity by a tractable measure that can
+be directly optimised. The optimisation takes the form of
+compressive refinement (Section 4), restructuring the model
+into simpler parts while preserving its semantics. We show
+how compressive refinement aligns interpretability under
+the principles of explanatory optimism and compositional
+sparsity. Finally, we situate compositional interpretability
+relative to other prominent formalisms (Section 5). A sum-
+mary of the formal notation and colour-coding is provided
+in Section E.
+2. Defining Compositional Interpretations
+The objective of interpreting neural models is rarely speci-
+fied, leading to ambiguity about what constitutes a valid ex-
+planation. We build on an explanatory view of interpretabil-
+ity, which holds that explaining model behaviour requires
+examining internal mechanisms, not just input-output pairs.
+This perspective distinguishes between two forms of faithful-
+ness (Ayonrinde & Jaburi, 2025). Behavioural faithfulness
+means that the explanation and the model produce the same
+outputs. Post-hoc interpretability methods typically aim
+for this, describing what a model computes by generating
+explanations that correlate with its data-local surface be-
+haviour, thereby answering questions like “Why did the
+model make this particular decision?” In contrast, explana-
+tory faithfulness means the internal steps of the step-by-step
+explanation match the model’s own mechanisms, not just its
+input-output behaviour. Mechanistic interpretations pursue
+this by examining how a model operates and elucidating the
+mechanisms by which it reaches conclusions. The mecha-
+nistic approach addresses broader questions such as “How
+did the model solve this general class of problems?”, aiming
+to explain the model’s generalisation capabilities rather than
+just individual decisions (Sharkey et al., 2025).
+Definition 2.1 (Explanatory faithfulness). An explanation
+E is explanatorily faithful to a model M over a data distri-
+bution D, to the extent that intermediate activations si at
+each layer i that are given by an algorithmic explanation E
+2
+
+From Mechanistic to Compositional Interpretability
+closely match the intermediate activations xi of the model
+M for input data in D (Ayonrinde & Jaburi, 2025).
+Two aspects deserve emphasis. First, explanation quality
+depends on the interpreter’s goals and abilities. Second,
+faithfulness is relative to a data distribution and may be
+approximate. This motivates a non-binary notion of faithful-
+ness, which we develop in Section 4. For now, we discuss
+the structural implications of explanatory faithfulness.
+Compositionality
+Neural networks expose a limitation
+of naive reductionism: despite complete knowledge of
+their low-level components, their emergent behaviour re-
+mains opaque, posing a fundamental challenge for inter-
+pretability (Ayonrinde & Jaburi, 2025). Achieving explana-
+tory faithfulness—matching an explanation’s structure to a
+model’s computational mechanisms—requires decompos-
+ing the model into meaningful components. While a model’s
+layers offer a natural starting point for such a decomposition
+(Theorem 2.1), there is no guarantee that these architectural
+boundaries align with intelligible atoms of computation. In-
+deed, because multi-layer computations can be flattened or
+vice versa (Lin et al., 2017; Danhofer et al., 2025), archi-
+tectural depth is an implementation choice. Coupled with
+the discovery of cross-layer circuits (Olsson et al., 2022;
+Lindsey et al., 2024), this suggests the fundamental units of
+computation are functional, not architectural. These obser-
+vations motivate the need for a more general, functionally
+grounded principle for explanatory faithfulness: composi-
+tionality, commonly attributed to Frege (Coecke, 2021).
+Definition 2.2 (Compositionality). The meaning of the
+whole can be derived from the meanings of its parts and
+how these parts are structured together.
+Compositionality describes the relationship between a sys-
+tem’s global properties and those of its components (Puca
+et al., 2023; Montague, 1970). For interpretability, this en-
+ables a divide-and-conquer approach: a model’s behaviour
+should emerge from the local understanding of its parts
+(composition), while behaviour must also be traceable back
+to the contributions of those parts (decomposition) (Puca
+et al., 2023).
+However, compositionality is not theory-
+neutral; it requires a formal theory of both syntax (the parts
+and their structure) and semantics (their meaning) (Hupkes
+et al., 2020). The central challenge, therefore, is to identify a
+formal syntax and semantics for a model that is both faithful
+to its mechanisms and useful for human understanding.
+Category theory provides the mathematical language to for-
+malise this distinction between syntax and semantics and
+to reason about compositional structures (Fong & Spivak,
+2018; Dudzik et al., 2022). Compositional methods in AI
+are largely inspired by fields like quantum mechanics, which
+shift the focus of study from isolated components to their
+structured interactions (Coecke & Kissinger, 2018). These
+methods combine explicit structure with distributed repre-
+sentations, helping overcome the curse of dimensionality in
+model generalisation and interpretation (Tull et al., 2024;
+Coecke, 2021; Hitzler & Sarker, 2021). The application of
+category theory in AI has already produced unifying frame-
+works for organising insights across the field (Shiebler et al.,
+2021; Dudzik et al., 2022), whose utility has been demon-
+strated in model design (Gavranovi´c et al., 2024; Khatri
+et al., 2024; Rodatz et al., 2025) and conceptual, causal
+and generative modelling (Tull et al., 2023b; Gauderis &
+Wiggins, 2023; Lorenz & Tull, 2023; Tull et al., 2023a).
+Compositional interpretability
+String diagrams (Coecke
+& Kissinger, 2018) provide the syntactic skeleton needed to
+separate a model’s wiring from its computational behaviour.
+They describe the flow of information as pure structure (see
+Figure 1 and Section A). By endowing this bare syntax with
+a semantic representation, we form a compositional model
+(Tull et al., 2024).
+Definition 2.3 (Compositional model). A compositional
+model M = (D, S, C, [[ · ]]) consists of:
+• a string diagram D : I →O in the monoidal category S,
+representing the syntax S of M;
+• a monoidal category C, providing the semantics of M;
+• a monoidal representation functor [[ · ]] : S →C, which
+assigns a semantic instantiation in C to each syntactic
+component in S, preserving the diagrammatic structure.
+The diagram D is built from a finite collection of com-
+ponents. Its signature SD consists of the set of all indi-
+vidual wire types (objects ob(SD)) and boxes (generators
+mor(SD)) occurring in D1. The image of SD under [[ · ]]
+is denoted as CD, the minimal set of semantic elements
+required to implement the representation of the diagram D.
+Within this framework, the syntax S, described by the string
+diagram D, defines the model’s abstract internal structure,
+such as neurons, layers, or attention heads in neural mod-
+els. The diagram provides a high-level structure that can
+be inspected or reasoned about. The semantics C provides
+the model’s concrete instantiation or implementation, en-
+abling practical computation and evaluation. The represen-
+tation [[ · ]] : S →C links syntax to semantics, assign-
+ing (learned) functions, distributions, or matrices to these
+syntactic components (Figure 1). For interpretability, this
+distinction between syntax and semantics offers a useful
+lens for decomposing model behaviour into understandable
+parts. It elucidates how global model behaviour arises from
+learned semantic representations composed by syntax. Both
+features and mechanisms (Olah et al., 2020) can be viewed
+as syntactic components, differing primarily in the degree
+1The syntactic category S = Free(SD) is the free monoidal
+category generated by SD, comprising all valid diagrams formed
+from ob(SD) and mor(SD). The signature SD may also admit
+equations eq(SD) specifying equivalence between diagrams.
+3
+
+From Mechanistic to Compositional Interpretability
+to which they can further be decomposed into subdiagrams.
+We can understand how different syntactic constructions
+are (approximately, within known bounds) equivalent by
+relating them to their concrete semantic instantiations.
+While any model can be framed compositionally, this is only
+useful when oriented toward a specific goal (Duneau, 2025).
+To this end, we identify compositional interpretations (Tull
+et al., 2024): human-understandable explanations tied to
+both a model’s syntax and semantics.
+Definition 2.4 (Compositional Interpretation). Given a com-
+positional model M = (D, S, C, [[ · ]]) and a signature of
+human-interpretable terms H, a compositional interpreta-
+tion consists of two compatible mappings:
+• A syntax-based, compositional interpretation IS : S →
+H, which provides syntactic grounding by assigning ex-
+planations to the structural components of M.
+• A semantics-based, post-hoc interpretation IC : C →
+H, which provides semantic grounding by producing
+explanations based on the behaviour implemented by M.
+For consistent groundings, this diagram must commute2:
+The commutativity condition, IS = IC ◦[[ · ]], is the corner-
+stone of this definition. It enforces consistency between two
+forms of interpretation (Figure 1). The compositional inter-
+pretation IS ties the explanation to the model’s structure,
+while the post-hoc interpretation IC ties it to the model’s
+input-output behaviour. Without this condition, interpreta-
+tions risk becoming disconnected from the mechanisms they
+claim to describe. An interpretation defined solely in terms
+of semantics, without factoring through a valid syntax, re-
+mains causally disconnected from the model’s mechanisms:
+it describes what the model does, not how it is done. Conse-
+quently, components with distinct implementations might be
+given identical explanations despite structural differences.
+Conversely, an interpretation that is defined solely in terms
+of syntax labels internal components without verification
+against their semantics: these labels may not reflect their
+actual function. Components with identical semantics might
+be given different, misleading explanations based on su-
+perficial structural distinctions. By requiring syntax and
+semantics to agree, a compositional interpretation connects
+mechanism to behaviour.
+2Categorically, both mappings would ideally be complete
+monoidal functors. In practice, these constraints are relaxed to
+partial maps to account for (as yet) unexplained components.
+In practice, interpretations are partial, meaning they may not
+account for every component of a model. A compositionally-
+interpretable model admits a complete compositional inter-
+pretation IS, where every syntactic component receives a
+human-understandable explanation. Tull et al. (2024) show
+that this definition generalises the existing notion of intrinsi-
+cally interpretable models, such as decision trees or linear
+models, which are considered transparent precisely because
+their explicit structure permits direct and complete interpre-
+tation . The central objective of compositional interpretabil-
+ity is therefore the search for compositional interpretations
+that are as complete as possible.
+3. Evaluating Compositional Interpretations
+Compositionality is only a structural constraint: it defines
+the space of valid explanations but does not distinguish the
+good from the bad. When offered multiple valid choices,
+which explanation should be preferred? We take inspiration
+from Kowalski’s (1979) dictum
+Algorithm = Logic + Control.
+In logic programming, the logic component determines the
+meaning of the algorithm, whereas the control component
+only affects its implementation. By separating the two,
+Kowalski argued that computer programs can be improved
+by freely optimising control for computational efficiency,
+while the algorithm’s logic must be held constant. Composi-
+tional interpretability mirrors this separation as3
+Model = Semantics + Syntax.
+We treat the semantics as the fixed logic—the input-output
+behaviour we aim to understand—and the syntax as the
+variable control structure that decomposes it. Our objective
+differs from Kowalski’s only in the target metric: rather than
+optimise syntax for efficiency, we optimise for intelligibility.
+Our constrained optimisation view of interpretability is for-
+malised through the Minimum Description Length (MDL)
+principle (Gr¨unwald, 2007). In model selection, MDL iden-
+tifies the best model M for a dataset D as the one that
+minimises the total description length L( · ) in bits:
+L(D) = L(M) + L(D | M).
+The total description cost is the length of the model L(M)
+plus the length of the data encoded, given that model
+L(D | M). This two-part code operationalises Occam’s
+razor: all else being equal, prefer the more concise ex-
+planation (Gr¨unwald, 2007). We apply this principle at
+a meta-level: interpretability is framed as a constrained
+communication problem where the goal is to communicate
+the model’s semantics [[D]] as efficiently as possible in
+3This also parallels Marr’s (1982) computational and algorith-
+mic levels of analysis, respectively.
+4
+
+From Mechanistic to Compositional Interpretability
+a human-comprehensible language H (Ayonrinde et al.,
+2024a; Braun et al., 2025). We treat the model’s fixed
+semantics [[D]] as the data and the compositional interpre-
+tation IS(D) as the hypothesis. The description length of
+the semantics then decomposes as:
+L([[D]]) = L(IS(D))
+|
+{z
+}
+Complexity
++ L([[D]] | IS(D))
+|
+{z
+}
+Faithfulness
+The first term measures the complexity of the explanation.
+The second quantifies faithfulness in the information lost by
+the explanation. It is the cost of correcting the explanation
+to match the model’s behaviour. Formulating interpretabil-
+ity through MDL presents distinct challenges compared to
+standard machine learning: the hypothesis class potentially
+spans all human-interpretable statements H, making the
+complexity of an explanation subjective and dependent on
+the interpreter’s goals, priors, and computational capabili-
+ties. However, unlike inferring a model from noisy empirical
+data, we have access to the system’s closed-form description.
+Knowing the ground truth without aleatoric uncertainty al-
+lows us to separate the MDL terms. Rather than minimising
+the sum as a soft trade-off, we treat it as a rate-distortion
+problem and minimise the explanation’s complexity subject
+to a strict lower bound on faithfulness.
+We thus refine the central criterion of compositional in-
+terpretability as the search for complete compositional
+interpretations that yield the least complex explanations
+while remaining faithful up to a user-specified threshold.
+In the remainder of this section, we formalise these mea-
+sures for compositional interpretations so their optimisation
+can be automated. Evaluating them naively in the human-
+interpretable category H would require subjective human
+involvement. To bypass this, we instead ground them di-
+rectly in the model’s syntax S and semantics C.
+Faithfulness
+The faithfulness measure L([[D]] | IS(D))
+quantifies the information needed to correct an explanation.
+Rate-distortion theory operationalises this by bounding a se-
+mantic distortion metric d (e.g., L2 norm or KL-divergence)
+between the model’s true semantics and those reconstructed
+from the explanation. However, restricting this bound to
+the global input-output behaviour [[D]] ensures only be-
+havioural faithfulness, lacking the mechanistic insight re-
+quired by Theorem 2.1. While compositional interpretations
+are structurally well-defined (Theorem 2.4), they are not in-
+herently informative: describing a component merely as
+“a mathematical function” is valid but trivial. To ensure
+explanations capture specific structural mechanisms, we im-
+pose the stricter measure of compositional faithfulness: the
+interpretation must be detailed enough to reconstruct the
+semantics of each component that it explains.
+Definition 3.1 (Compositional faithfulness). Given a com-
+positional model M = (D, S, C, [[ · ]]), a compositional
+interpretation IS : S →H is compositionally faithful if
+there exists a reconstruction I∗
+C : H →C such that the
+following diagram commutes:
+This constraint is relaxed up to a tolerance ϵ ∈R to reconcile
+faithfulness and complexity4. Given a metric d on boxes
+(parallel morphisms) in C, we require that ∀f ∈mor(S):
+d([[ f ]], I∗
+C(IS(f))) ≤ϵ
+This condition subsumes explanatory and behavioural faith-
+fulness: reconstructing individual component mechanisms
+necessarily recovers global behaviour upon composition.
+Consequently, the interpreter can understand the global sys-
+tem by combining local component explanations according
+to the diagrammatic structure. The metric d defines the se-
+mantic reconstruction error relevant to the interpreter, mak-
+ing faithfulness relative rather than absolute. By relaxing
+d to a premetric over specific subdistributions, we ensure
+faithfulness where it matters while permitting abstraction
+elsewhere. For example, evaluating d only over naturally
+occurring or task-relevant data captures observational align-
+ment, whereas evaluating it over interventional data ensures
+the explanations are causally faithful (Joshi et al., 2026).
+Complexity
+The complexity measure L(IS(D)) of an ex-
+planation is inherently more elusive than faithfulness since
+it depends on the interpreter’s subjective frame of refer-
+ence. The lack of a universal metric has posed a significant
+obstacle to automated evaluation of interpretations. How-
+ever, the dual nature of compositional interpretations offers
+a tractable surrogate. Just as we operationalised faithful-
+ness in the semantics C instead of H, we bound complex-
+ity by the structural derivation of the explanation rather
+than by the explanation itself. Relying on the factorisation
+IS = IC ◦[[ · ]] and functoriality of [[ · ]], we define the
+compositional description length: the cost of describing the
+model’s compositional representation plus the complexity
+of interpreting its components’ semantics.
+Definition 3.2 (Compositional description length). Let
+M = (D, S, C, [[ · ]]) be a compositional model and
+IS : S →H a compositional interpretation for M. The
+compositional description length L(M, IS) of its explana-
+tion IS(D) is defined as the sum of its representation and
+4Categorically, relaxing strict inversion to an adjunction I∗
+C ⊣
+IC formalises lossy abstraction: IC discards details while I∗
+C re-
+constructs the canonical implementation consistent with the expla-
+nation. However, our analysis does not rely on such assumptions.
+5
+
+From Mechanistic to Compositional Interpretability
+interpretation complexities.
+L(M, IS) := Lrep(M) + Lint(M, IC)
+Where representation complexity Lrep(M) is the syntax-
+based cost of describing the semantics of the individual
+components in SD and their wiring in D separately.
+Lrep(M) := L(D) +
+X
+f∈mor(SD)
+L([[ f ]])
+And interpretation complexity Lint(M, IC) is the cost of
+describing the post-hoc interpretation method for the indi-
+vidual semantic elements in CD.
+Lint(M, IC) := L(IC|CD)
+The decomposition splits the description length of an expla-
+nation into two distinct parts: an objective structural cost
+and a subjective alignment cost. The representation com-
+plexity Lrep(M) depends solely on the model. It captures
+the trade-off between the granularity of the decomposition
+D and the semantic complexity of the atomic units [[f]].
+This makes it a tractable target for automated optimisa-
+tion (Section D). Conversely, the interpretation complexity
+Lint(M, IC) isolates the subjective difficulty of aligning the
+semantics of the atomic units in D with human concepts.
+This cost is inherently variable, scaling with the conceptual
+gap (Ayonrinde, 2025) between the components’ seman-
+tics relative to the interpreter’s mental model (Sutter et al.,
+2025). Optimising L(M, IS) therefore balances syntactic
+parsimony with semantic simplicity: we seek a decomposi-
+tion that is concisely described yet composed of parts that
+are naturally aligned with the interpreter. As L(M, IS) rep-
+resents the information cost of the compositional derivation,
+it upper-bounds the theoretical minimal description length
+L(IS(D)) of the explanation itself.
+Theorem 3.3 (Description length bound). Compositional
+description length L(M, IS) is an upper bound on the mini-
+mal description length L(IS(D)) of a model’s explanation.
+L(IS(D)) ≤L(M, IS)
+The proof is deferred to Section B.
+4. Improving Compositional Interpretations
+Since L(M, IS) corresponds to the length of a realisable
+encoding, it serves as a tractable surrogate to optimise
+L(IS(D)). Optimising this bound formalises the natu-
+ral workflow in mechanistic interpretability: identifying
+a suitable decomposition, interpreting its components, and
+verifying their descriptions causally (Sharkey et al., 2025).
+Since structurally modifying a model is more tractable than
+solving the subjective alignment problem, recent research
+has predominantly been successful in reducing representa-
+tion complexity Lrep(M) (Gao et al., 2025; Dunefsky et al.,
+2024; Bushnaq et al., 2025), while interpretation complex-
+ity Lint(M, IC) remains less explored (Sutter et al., 2025;
+Voita & Titov, 2020; Oldfield et al., 2025). In this work, we
+align with this strategy, focusing on the first step: finding
+decompositions that minimise representational cost. We for-
+malise this process as syntactic refinement (Tull et al., 2024):
+compressing the model’s representation by optimising the
+syntax while keeping the semantics fixed.
+Definition 4.1 (Syntactic refinement). A syntactic refine-
+ment of a compositional model M = (D, S, C, [[ · ]]) into
+a semantically equivalent model M ′ = (D′, S′, C, [[ · ]]′)
+is a functor R : S →S′ such that D′ = R(D)5.
+For unchanged semantics C, this diagram must commute6:
+If Lrep(M ′) ≤Lrep(M), the refinement reduces the repre-
+sentation complexity and is compressive.
+Compressive refinement R operationalises the redistribution
+of information from semantic atoms to syntactic structure,
+subject to [[ · ]] = [[ · ]]′◦R. By unpacking a black box with
+high L([[D]]) into a diagram of simpler sub-components
+(increased L(D) but lower P
+f∈mor(SD) L([[f]])), the
+model’s internal regularities become explicit (Figure 1). An
+efficient refinement seeks the optimal granularity where the
+reduction in component complexity outweighs the cost of
+describing the additional wiring (Section D).
+This gives a formal rationale for the search for “atoms of
+computation” (Olah et al., 2020): primitive components that
+are algebraically simple and structurally explicit. However,
+mathematical simplicity does not guarantee human under-
+standing. As captured by the interpretation complexity term
+in Theorem 3.2, syntactic compression alone is insufficient.
+A refinement might simplify syntax at the cost of introduc-
+ing components that are harder to interpret. For instance,
+a syntactic refinement could decrease representation com-
+plexity Lrep(M) by replacing linearly alignable components
+with nonlinear ones (Elhage et al., 2022), thereby increas-
+ing interpretation complexity Lint(M, IC). Consequently,
+a compressive refinement improves the explanation only if
+the reduction in representation complexity outweighs any
+5The dual functor R′ : S′ →S yields syntactic abstraction.
+By functor composition, one can selectively refine and abstract
+representations while preserving a trace to the original model.
+6In practice, this constraint is relaxed up to a tolerance ϵ ∈R
+to reconcile (global) faithfulness and description length. Given
+a metric d (or generalisation thereof) on HomC([[I]], [[O]]), we
+require d([[ D ]], [[ D′ ]]′) ≤ϵ.
+6
+
+From Mechanistic to Compositional Interpretability
+increase in interpretation complexity. We formalise this
+necessary condition via the parsimony criterion, a decision
+rule that follows from Theorem 3.3.
+Proposition 4.2 (Parsimony criterion for refinement). Let
+M ′ be a compressive refinement of M. Let IS and I′
+S be
+the compositional interpretations of M and M ′ respectively,
+with the same semantic grounding IC : C →H. The
+refined model M ′ yields a more parsimonious explanation
+in terms of compositional description length
+L(M ′, I′
+S) ≤L(M, IS)
+if and only if the gained representation simplicity outweighs
+the interpretation complexity:
+Lrep(M) −Lrep(M ′)
+|
+{z
+}
+Decrease in representation complexity
+≥Lint(M ′, IC) −Lint(M, IC)
+|
+{z
+}
+Increase in interpretation complexity
+The parsimony criterion underscores that a compressive
+refinement is not an end in itself but a means to balance two
+tensions in finding concise compositional explanations:
+1. Representation vs. interpretation complexity: There is an
+external risk that optimising the objective representation
+complexity Lrep(M) comes at the cost of the subjective
+interpretation complexity Lint(M, IC). A concise de-
+scription is not necessarily easy for a human to interpret.
+2. Wiring vs. component complexity: Internal to represen-
+tation complexity, there is a tension between the wiring
+complexity L(D) and the semantic complexity of the
+individual components P
+f∈mor(SD) L([[f]]). Decom-
+posing components reduces their individual cost but in-
+creases the diagram size D. An exponentially large
+diagram undermines behavioural faithfulness, as the in-
+terpreter cannot tractably compose all interactions.
+While these trade-offs suggest that naively optimising
+Lrep(M) alone could potentially lead to uninterpretable
+model decompositions, practical evidence indicates that
+compression often yields interpretable results (Gao et al.,
+2025; Dunefsky et al., 2024; Braun et al., 2025; Hinton
+& Salakhutdinov, 2006). Under compressive refinements,
+the two pressures described above are often aligned rather
+than adversarial. We argue this can be made deliberate,
+addressing the first tension through a comonotonic coding
+distribution and the second through compositional sparsity.
+Representation vs. interpretation complexity
+To resolve
+the first tension between representation and interpretation
+complexity, we draw on the intuition that the regularities
+a model exploits to solve a task often correspond to con-
+cepts humans use to understand that task. This intuition is
+captured by the Weak Principle of Explanatory Optimism, a
+conjecture usually left implicit in interpretability (Ayonrinde
+& Jaburi, 2025).
+Conjecture 4.3 (Weak principle of explanatory optimism).
+Most important behaviour of an intelligence with implicit
+explanatory knowledge within some explanatory complexity
+class is human-understandable (Ayonrinde & Jaburi, 2025).
+Since structure is fundamentally linked to compressibility,
+compressive refinement acts as a filter for these regulari-
+ties. Lossy compression that retains only the most important
+model behaviour (measured by d in Theorem 4.1) strips
+away redundancy to isolate the core mechanisms. The con-
+jecture implies that if the model performs well, these iso-
+lated mechanisms are human-understandable. To ensure
+alignment to human concepts, we encode explanatory op-
+timism in the coding distribution that defines representa-
+tion complexity, Lrep(M) := −log2 P rep(M) (Gr¨unwald,
+2007). By choosing a P rep(M) that encodes our prior be-
+lief in explanatory optimism, assigning higher probability
+to representations we expect to be interpretable (such as
+those exhibiting sparsity, low dimensionality, or hierarchy),
+Lrep(M) measures how well a model satisfies this prior,
+aligning representation complexity with interpretation com-
+plexity.
+Corollary 4.4 (Comonotonic coding). Any compressive
+refinement satisfies the parsimony criterion (Theorem 4.2)
+if its coding distribution P rep(M) is comonotonic with the
+induced interpretation distribution:
+P rep(M) ≤P rep(M ′) =⇒2−Lint(M,IC) ≤2−Lint(M ′,IC)
+Consequently, the closer our chosen coding distribution
+captures actual interpretation complexity, the more reliably
+a compressive refinement improves the full compositional
+description length7. By explicitly adopting a comonotonic
+coding distribution, compressive refinement is guaranteed
+to yield more concise explanations.
+Crucially, none of our formal results assume explanatory
+optimism to be true; a comonotonic code only makes com-
+pressibility explicitly track interpretability. When this belief
+fails for a given model, so does compression with a comono-
+tonic code: if the components’ semantics admit no simpler
+interpretation, the absence of a successful compressive re-
+finement indicates exactly this.
+Wiring vs. component complexity
+To address the second
+tension between wiring and component complexity, ensur-
+ing that the string diagram D remains manageable through
+syntax refinement, we invoke a result from approximation
+theory regarding the nature of the functions neural networks
+can approximate. Compositional sparsity ensures that the
+7Readers reluctant to assert explanatory optimism as a literal
+belief can instead adopt a luckiness function within the Normalised
+Maximum Likelihood framework (Gr¨unwald & Roos, 2019). This
+replaces the subjective Bayesian belief with a pragmatic hope for
+interpretability; if the assumption is wrong, the code is merely
+suboptimal, but worst-case guarantees remain intact.
+7
+
+From Mechanistic to Compositional Interpretability
+search for “atoms of computation” is feasible. The graph
+size L(D) is expected to grow only polynomially because
+the semantics approximated by the model admit a sparse
+decomposition.
+Theorem 4.5 (Compositional sparsity). Deep (neural) net-
+works of polynomial size efficiently approximate compo-
+sitionally sparse functions. A function is compositionally
+sparse if it can be decomposed into polynomially many con-
+stituent functions, each depending on a small, constant num-
+ber of variables. This class includes all efficiently Turing-
+computable functions (Danhofer et al., 2025).
+Together, the operationalised principles of explanatory opti-
+mism and compositional sparsity justify minimising repre-
+sentation complexity as a tractable surrogate for the full de-
+scription length. Compressive refinement distils the model
+into a sparse syntax with concise semantics that are aligned
+with human concepts. Therefore, compressive refinement
+yields better compositionally interpretable models.
+5. Related Work
+Mechanistic interpretability
+Existing methods use var-
+ious syntactic refinements R : S →S′ (Theorem 4.1),
+differing in how tightly S′ must track the given S. Early
+work often used the identity refinement R = idS, treating
+architectural units such as neurons as the atoms of analysis
+(Olah et al., 2017). Contemporary research is systematically
+moving to stronger decomposition classes, ranging from
+piecewise substitution (Bricken et al., 2023), to relying on
+architectural invariants (Lindsey et al., 2024), or disregard-
+ing the original syntax altogether (Gao et al., 2025). Com-
+positional interpretability makes this balance explicit and
+provides a parsimony criterion for decomposition selection.
+A more detailed comparison can be found in Section C.
+Measurable interpretability
+To bridge the traditional in-
+trinsic and post-hoc interpretability paradigms, Madsen et al.
+(2024) propose inherently faithfulness-measurable models.
+Rather than imposing inflexible constraints that directly gen-
+erate explanations, such models allow efficient evaluation of
+explanation faithfulness by design. When a measurable tar-
+get metric exists, one can search directly for metric-optimal
+explanations rather than rely on heuristic proxies like spar-
+sity or low-rankness (Zhou & Shah, 2023). Compositional
+interpretability extends this principle to mechanistic expla-
+nations, but recognises that any metric of faithfulness must
+be balanced against a measure of complexity. Only when
+both criteria are efficiently measurable can the discovery of
+interpretable decompositions be cast as a standard optimisa-
+tion procedure.
+Symmetry-formalised interpretability
+Barbiero et al.
+(2026) propose defining actionable interpretability through
+invariance under four symmetries. These strict constraints
+naturally guide the design of intrinsically interpretable mod-
+els (Barbiero et al., 2025), but are difficult to apply to
+mechanistic or post-hoc interpretations of black-box models,
+where such symmetries are not guaranteed to hold. Com-
+positional interpretability instead builds on two fundamen-
+tal principles: compositionality and MDL for explanation
+grounding and selection, respectively. These two principles
+recover analogous desiderata: inference equivariance is im-
+plied by the functoriality of compositional interpretations,
+information invariance by minimisation of representation
+complexity via compressive refinement, concept-closure in-
+variance by minimisation of interpretation complexity, and
+structural invariance by separation of syntax from seman-
+tics. Replacing symmetries with an MDL objective yields
+a spectrum of compositionally interpretable models that
+also includes non-interpretable models. In this spectrum,
+actionable interpretability is reframed from an architectural
+constraint into a continuous optimisation objective.
+Causal abstraction
+Geiger et al. (2025) frame mechanis-
+tic interpretability as causal alignment between low-level
+model decompositions and high-level explanations. While
+rigorous for top-down hypothesis testing, this approach as-
+sumes the high-level explanation and the decomposition
+search space are known a priori (Geiger et al., 2024). More-
+over, Sutter et al. (2025) note that without assuming linear
+representations, this alignment becomes unidentifiable: any
+arbitrary high-level explanation can be mapped onto any
+low-level decomposition. Compositional interpretability
+focuses instead on the antecedent step of structural decom-
+position. It instead searches bottom-up for simple decompo-
+sitions from which candidate algorithms can be extracted.
+Its formulation is directly compatible with causal abstraction
+and inference (Lorenz & Tull, 2023; 2026): our definition
+of syntactic refinement aligns with the stronger notion of
+strict component-level abstraction, and our formulation of
+compositional faithfulness can incorporate causal validity
+through the semantic distortion measure d. As such, com-
+pressive refinement supplies the candidate decompositions
+and algorithms required for distributed alignment search.
+6. Conclusion
+Summary
+This paper establishes a formal foundation for
+mechanistic interpretability based on the first principles of
+compositionality and minimum description length. We ar-
+gue that interpretability methods should explicitly aim to
+make models compositionally interpretable, and that reduc-
+ing an explanation’s description length provides a quantifi-
+able objective to improve its quality. We show how struc-
+tural measures of faithfulness and complexity can serve as
+tractable surrogates for minimising compositional descrip-
+tion length. Finally, we demonstrate that compressive refine-
+ment generalises current mechanistic approaches to neural
+network decomposition and supply a parsimony criterion
+8
+
+From Mechanistic to Compositional Interpretability
+under which minimising representation complexity is guar-
+anteed to produce better compositional explanations.
+Future work
+We discuss three directions to translate these
+theoretical foundations into practical tools for interpretation.
+• We focus on decomposition; the description and valida-
+tion stages of the reverse-engineering workflow (Sharkey
+et al., 2025) require separate treatment, and integrating
+compressive refinement with causal inference (Joshi et al.,
+2026) is a natural next step.
+• Automated compressive refinement requires faithfulness
+and complexity to be efficiently measurable and optimis-
+able. Tensor networks could meet these requirements,
+and early results suggest they can scale these objectives
+tractably (Dooms et al., 2024; Hamreras et al., 2025).
+• While allowing subjective priors, standard complexity
+assumes unbounded computational capacity, poorly mod-
+elling humans. Epiplexity (Finzi et al., 2026) proposes a
+bounded-observer alternative to capture extractable struc-
+ture better.
+Acknowledgements
+This research received funding from the Research Foun-
+dation Flanders (FWO) grant 11A8R26N (WG) and the
+Flanders AI Research Program (TD).
+Impact Statement
+This paper presents work whose goal is to advance the field
+of Machine Learning. There are many potential societal
+consequences of our work, none of which we feel must be
+specifically highlighted here.
+References
+Adebayo, J., Gilmer, J., Muelly, M., Goodfellow, I., Hardt,
+M., and Kim, B. Sanity checks for saliency maps, 2020.
+URL https://arxiv.org/abs/1810.03292.
+Alain, G. and Bengio, Y. Understanding intermediate layers
+using linear classifier probes, 2018. URL https://
+arxiv.org/abs/1610.01644.
+Ayonrinde, K. Position: Interpretability is a Bidirectional
+Communication Problem. In ICLR 2025 Workshop on
+Bidirectional Human-AI Alignment, April 2025.
+Ayonrinde, K. and Jaburi, L. A Mathematical Philosophy
+of Explanations in Mechanistic Interpretability – The
+Strange Science Part I.i, May 2025.
+Ayonrinde, K., Pearce, M. T., and Sharkey, L.
+Inter-
+pretability as compression: Reconsidering sae explana-
+tions of neural activations with mdl-saes, 2024a. URL
+https://arxiv.org/abs/2410.11179.
+Ayonrinde, K., Pearce, M. T., and Sharkey, L. Interpretabil-
+ity as Compression: Reconsidering SAE Explanations of
+Neural Activations with MDL-SAEs, October 2024b.
+Barbiero, P., Zarlenga, M. E., Termine, A., Jamnik, M., and
+Marra, G. Foundations of Interpretable Models, August
+2025.
+Barbiero, P., Zarlenga, M. E., Giannini, F., Termine, A.,
+Bonchi, F., Jamnik, M., and Marra, G. Actionable In-
+terpretability Must Be Defined in Terms of Symmetries,
+January 2026.
+Binder, A., Montavon, G., Bach, S., M¨uller, K.-R., and
+Samek, W. Layer-wise relevance propagation for neural
+networks with local renormalization layers, 2016. URL
+https://arxiv.org/abs/1604.00825.
+Braun, D., Bushnaq, L., Heimersheim, S., Mendel, J., and
+Sharkey, L. Interpretability in parameter space: Mini-
+mizing mechanistic description length with attribution-
+based parameter decomposition, 2025. URL https:
+//arxiv.org/abs/2501.14926.
+Bricken, T., Templeton, A., Batson, J., Chen, B., Jermyn, A.,
+Conerly, T., Turner, N., Anil, C., Denison, C., Askell, A.,
+Lasenby, R., Wu, Y., Kravec, S., Schiefer, N., Maxwell,
+T., Joseph, N., Hatfield-Dodds, Z., Tamkin, A., Nguyen,
+K., McLean, B., Burke, J. E., Hume, T., Carter, S.,
+Henighan, T., and Olah, C. Towards monosemanticity:
+Decomposing language models with dictionary learning.
+Transformer Circuits Thread, 2023. https://transformer-
+circuits.pub/2023/monosemantic-features/index.html.
+Brixi, G., Durrant, M. G., Ku, J., Poli, M., Brockman, G.,
+Chang, D., Gonzalez, G. A., King, S. H., Li, D. B., Mer-
+chant, A. T., Naghipourfar, M., Nguyen, E., Ricci-Tam,
+C., Romero, D. W., Sun, G., Taghibakshi, A., Vorontsov,
+A., Yang, B., Deng, M., Gorton, L., Nguyen, N., Wang,
+N. K., Adams, E., Baccus, S. A., Dillmann, S., Ermon,
+S., Guo, D., Ilango, R., Janik, K., Lu, A. X., Mehta, R.,
+Mofrad, M. R., Ng, M. Y., Pannu, J., Re, C., Schmok,
+J. C., St. John, J., Sullivan, J., Zhu, K., Zynda, G., Balsam,
+D., Collison, P., Costa, A. B., Hernandez-Boussard, T.,
+Ho, E., Liu, M.-Y., McGrath, T., Powell, K., Burke,
+D. P., Goodarzi, H., Hsu, P. D., and Hie, B. Genome
+modeling and design across all domains of life with
+evo 2. bioRxiv, 2025. doi: 10.1101/2025.02.18.638918.
+URL
+https://www.biorxiv.org/content/
+early/2025/02/21/2025.02.18.638918.
+Bushnaq, L., Braun, D., and Sharkey, L. Stochastic Parame-
+ter Decomposition, September 2025.
+Coecke, B.
+Compositionality as we see it, everywhere
+around us, October 2021.
+9
+
+From Mechanistic to Compositional Interpretability
+Coecke, B. and Kissinger, A. Picturing Quantum Processes.
+In Chapman, P., Stapleton, G., Moktefi, A., Perez-Kriz, S.,
+and Bellucci, F. (eds.), Diagrammatic Representation and
+Inference, Lecture Notes in Computer Science, pp. 28–31,
+Cham, 2018. Springer International Publishing. ISBN
+978-3-319-91376-6. doi: 10.1007/978-3-319-91376-6 6.
+Danhofer, D. A., D’Ascenzo, D., Dubach, R., and Poggio,
+T. Position: A Theory of Deep Learning Must Include
+Compositional Sparsity, July 2025.
+Dooms, T., Gauderis, W., Wiggins, G., and Mogrovejo,
+J. A. O. Compositionality Unlocks Deep Interpretable
+Models. In Connecting Low-Rank Representations in
+AI: At the 39th Annual AAAI Conference on Artificial
+Intelligence, November 2024.
+Dudzik, A., Gavranovi´c, B., Jo˜ao Guilherme Ara´ujo, Petar
+Veliˇckovi´c, and Pim de Haan. Categories for AI, October
+2022.
+Duneau, T. Towards a Comparative Framework for Compo-
+sitional AI Models, June 2025.
+Dunefsky, J., Chlenski, P., and Nanda, N. Transcoders Find
+Interpretable LLM Feature Circuits, November 2024.
+Elhage, N., Hume, T., Olsson, C., Schiefer, N., Henighan,
+T., Kravec, S., Hatfield-Dodds, Z., Lasenby, R., Drain,
+D., Chen, C., Grosse, R., McCandlish, S., Kaplan, J.,
+Amodei, D., Wattenberg, M., and Olah, C. Toy models
+of superposition, 2022. URL https://arxiv.org/
+abs/2209.10652.
+Finzi, M., Qiu, S., Jiang, Y., Izmailov, P., Kolter, J. Z.,
+and Wilson, A. G. From Entropy to Epiplexity: Re-
+thinking Information for Computationally Bounded In-
+telligence, March 2026. URL http://arxiv.org/
+abs/2601.03220. arXiv:2601.03220 [cs].
+Fong, B. and Spivak, D. I. Seven Sketches in Composition-
+ality: An Invitation to Applied Category Theory, October
+2018.
+Gao, L., la Tour, T. D., Tillman, H., Goh, G., Troll, R.,
+Radford, A., Sutskever, I., Leike, J., and Wu, J. Scaling
+and evaluating sparse autoencoders, 2024. URL https:
+//arxiv.org/abs/2406.04093.
+Gao, L., Rajaram, A., Coxon, J., Govande, S. V., Baker,
+B., and Mossing, D. Weight-sparse transformers have
+interpretable circuits, November 2025.
+Gauderis, W. and Wiggins, G. Quantum Theory in Knowl-
+edge Representation: A Novel Approach to Reasoning
+with a Quantum Model of Concepts. PhD thesis, Vrije
+Universiteit Brussel, Brussels, Belgium, August 2023.
+Gavranovi´c, B., Lessard, P., Dudzik, A., von Glehn, T.,
+Ara´ujo, J. G. M., and Veliˇckovi´c, P. Categorical Deep
+Learning: An Algebraic Theory of Architectures, Febru-
+ary 2024.
+Geiger, A., Wu, Z., Potts, C., Icard, T., and Goodman, N. D.
+Finding Alignments Between Interpretable Causal Vari-
+ables and Distributed Neural Representations, February
+2024.
+Geiger, A., Ibeling, D., Zur, A., Chaudhary, M., Chauhan, S.,
+Huang, J., Arora, A., Wu, Z., Goodman, N., Potts, C., and
+Icard, T. Causal Abstraction: A Theoretical Foundation
+for Mechanistic Interpretability, May 2025.
+Gr¨unwald, P. D. The Minimum Description Length Princi-
+ple. Adaptive Computation and Machine Learning. MIT
+Press, Cambridge, MA, 2007. ISBN 978-0-262-07281-6.
+Foreword by Jorma Rissanen.
+Gr¨unwald,
+P. and Roos,
+T.
+Minimum Descrip-
+tion Length Revisited.
+International Journal of
+Mathematics for Industry, 11(01):1930001, December
+2019.
+ISSN 2661-3352, 2661-3344.
+doi: 10.1142/
+S2661335219300018.
+URL http://arxiv.org/
+abs/1908.08484. arXiv:1908.08484 [stat].
+Hamreras, S., Singh, S., and Or´us, R. Tensorization is a
+powerful but underexplored tool for compression and
+interpretability of neural networks, May 2025.
+Hinton, G. E. and Salakhutdinov, R. R.
+Reducing the
+dimensionality of data with neural networks.
+Sci-
+ence, 313(5786):504–507, 2006. doi: 10.1126/science.
+1127647.
+URL https://www.science.org/
+doi/abs/10.1126/science.1127647.
+Hitzler, P. and Sarker, M. K. (eds.). Neuro-Symbolic Ar-
+tificial Intelligence: The State of the Art, volume 342
+of Frontiers in Artificial Intelligence and Applications.
+IOS Press, December 2021. ISBN 978-1-64368-244-0
+978-1-64368-245-7. doi: 10.3233/FAIA342.
+Hupkes, D., Dankers, V., Mul, M., and Bruni, E. Compo-
+sitionality decomposed: How do neural networks gener-
+alise?, February 2020.
+Joshi, S., Mueller, A., Klindt, D., Brendel, W., Reizinger,
+P., and Sridhar, D. Causality is Key for Interpretability
+Claims to Generalise, February 2026. URL http://
+arxiv.org/abs/2602.16698. arXiv:2602.16698
+[cs].
+Khatri, N., Laakkonen, T., Liu, J., and Wang-Ma´scianica, V.
+On the Anatomy of Attention, July 2024.
+Kim, B., Wattenberg, M., Gilmer, J., Cai, C., Wexler, J.,
+Viegas, F., and Sayres, R. Interpretability beyond feature
+attribution: Quantitative testing with concept activation
+10
+
+From Mechanistic to Compositional Interpretability
+vectors (tcav), 2018. URL https://arxiv.org/
+abs/1711.11279.
+Kowalski, R. Algorithm = logic + control. Commun. ACM,
+22(7):424–436, July 1979. ISSN 0001-0782. doi: 10.
+1145/359131.359136.
+Lin, H. W., Tegmark, M., and Rolnick, D. Why does deep
+and cheap learning work so well? J Stat Phys, 168(6):
+1223–1247, September 2017. ISSN 0022-4715, 1572-
+9613. doi: 10.1007/s10955-017-1836-5.
+Lindsey,
+J.,
+Templeton,
+A.,
+Marcus,
+J.,
+Conerly,
+T.,
+Batson,
+J.,
+and
+Olah,
+C.
+Sparse
+cross-
+coders
+for
+cross-layer
+features
+and
+model
+diff-
+ing.
+https://transformer-circuits.pub/
+2024/crosscoders/index.html, October 2024.
+Transformer Circuits (Anthropic Interpretability Team).
+Accessed: 2025-09-26.
+Lorenz, R. and Tull, S. Causal models in string diagrams,
+April 2023.
+Lorenz, R. and Tull, S. Causal and Compositional Abstrac-
+tion, February 2026.
+Madsen, A., Lakkaraju, H., Reddy, S., and Chandar, S.
+Interpretability Needs a New Paradigm, November 2024.
+Marr, D. Vision: A Computational Investigation into the
+Human Representation and Processing of Visual Infor-
+mation. Henry Holt and Co., Inc., New York, NY, USA,
+1982. ISBN 0716715678.
+Montague, R. Universal grammar. Theoria, 36(3):373–398,
+1970. doi: 10.1111/j.1755-2567.1970.tb00434.x.
+Nainani, J., Reimer, B. M., Watts, C., Jensen, D., and Green,
+A. G. Mechanistic evidence that motif-gated domain
+recognition drives contact prediction in protein language
+models. bioRxiv, 2025. doi: 10.1101/2025.08.22.671739.
+URL
+https://www.biorxiv.org/content/
+early/2025/08/28/2025.08.22.671739.
+Olah, C., Mordvintsev, A., and Schubert, L. Feature vi-
+sualization. Distill, 2017. doi: 10.23915/distill.00007.
+https://distill.pub/2017/feature-visualization.
+Olah, C., Cammarata, N., Schubert, L., Goh, G., Petrov,
+M., and Carter, S. Zoom In: An Introduction to Circuits.
+Distill, 5(3):e00024.001, March 2020. ISSN 2476-0757.
+doi: 10.23915/distill.00024.001.
+Oldfield, J., Torr, P., Patras, I., Bibi, A., and Barez, F. Be-
+yond Linear Probes: Dynamic Safety Monitoring for
+Language Models, September 2025.
+Olsson, C., Elhage, N., Nanda, N., Joseph, N., DasSarma,
+N., Henighan, T., Mann, B., Askell, A., Bai, Y., Chen,
+A., Conerly, T., Drain, D., Ganguli, D., Hatfield-Dodds,
+Z., Hernandez, D., Johnston, S., Jones, A., Kernion, J.,
+Lovitt, L., Ndousse, K., Amodei, D., Brown, T., Clark,
+J., Kaplan, J., McCandlish, S., and Olah, C. In-context
+learning and induction heads, 2022. URL https://
+arxiv.org/abs/2209.11895.
+Pearce, M. T., Dooms, T., Yamamoto, R., Meehl, J.,
+Molnar, C., Bissell, M., Hazra, D., Fang, C., Nguyen,
+N., Anderson, M., Osborne, C., Duffy, P., Toomey,
+B., Klee, E., Myasoedova, E., Ryu, A. J., Ayanian,
+S., Korfiatis, P., Redlon, M., Jain, A., Balsam, D.,
+and Wang, N. K.
+Evee: Interpretable variant effect
+prediction from genomic foundation model embeddings.
+bioRxiv, 2026.
+doi:
+10.64898/2026.04.10.717844.
+URL
+https://www.biorxiv.org/content/
+early/2026/04/16/2026.04.10.717844.
+Puca, C., Hadzihasanovic, A., Genovese, F., and Coecke, B.
+Obstructions to Compositionality. Electron. Proc. Theor.
+Comput. Sci., 397:226–245, December 2023. ISSN 2075-
+2180. doi: 10.4204/EPTCS.397.14.
+Rodatz, B., Fan, I., Laakkonen, T., Ortega, N. J., Hoffmann,
+T., and Wang-Mascianica, V. A Pattern Language for
+Machine Learning Tasks, May 2025.
+Sharkey, L., Chughtai, B., Batson, J., Lindsey, J., Wu,
+J., Bushnaq, L., Goldowsky-Dill, N., Heimersheim, S.,
+Ortega, A., Bloom, J., Biderman, S., Garriga-Alonso,
+A., Conmy, A., Nanda, N., Rumbelow, J., Wattenberg,
+M., Schoots, N., Miller, J., Michaud, E. J., Casper, S.,
+Tegmark, M., Saunders, W., Bau, D., Todd, E., Geiger,
+A., Geva, M., Hoogland, J., Murfet, D., and McGrath, T.
+Open Problems in Mechanistic Interpretability, January
+2025.
+Shiebler, D., Gavranovi´c, B., and Wilson, P.
+Category
+Theory in Machine Learning, June 2021.
+Simonyan, K., Vedaldi, A., and Zisserman, A. Deep in-
+side convolutional networks: Visualising image classifi-
+cation models and saliency maps, 2014. URL https:
+//arxiv.org/abs/1312.6034.
+Sutter, D., Minder, J., Hofmann, T., and Pimentel, T. The
+Non-Linear Representation Dilemma: Is Causal Abstrac-
+tion Enough for Mechanistic Interpretability?, November
+2025.
+Templeton, A., Conerly, T., Marcus, J., Lindsey, J., Bricken,
+T., Chen, B., Pearce, A., Citro, C., Ameisen, E., Jones,
+A., Cunningham, H., Turner, N. L., McDougall, C.,
+MacDiarmid, M., Freeman, C. D., Sumers, T. R.,
+Rees, E., Batson, J., Jermyn, A., Carter, S., Olah,
+C., and Henighan, T.
+Scaling monosemanticity: Ex-
+tracting interpretable features from claude 3 sonnet.
+Transformer Circuits Thread, 2024.
+URL https:
+11
+
+From Mechanistic to Compositional Interpretability
+//transformer-circuits.pub/2024/
+scaling-monosemanticity/index.html.
+Tull, S., Kleiner, J., and Smithe, T. S. C. Active Inference
+in String Diagrams: A Categorical Account of Predictive
+Processing and Free Energy, August 2023a.
+Tull, S., Shaikh, R. A., Zemljic, S. S., and Clark, S. From
+Conceptual Spaces to Quantum Concepts: Formalising
+and Learning Structured Conceptual Models, November
+2023b.
+Tull, S., Lorenz, R., Clark, S., Khan, I., and Coecke, B.
+Towards Compositional Interpretability for XAI, June
+2024.
+Voita, E. and Titov, I. Information-Theoretic Probing with
+Minimum Description Length. In Webber, B., Cohn,
+T., He, Y., and Liu, Y. (eds.), Proceedings of the 2020
+Conference on Empirical Methods in Natural Language
+Processing (EMNLP), pp. 183–196, Online, November
+2020. Association for Computational Linguistics. doi:
+10.18653/v1/2020.emnlp-main.14.
+Zhou, Y. and Shah, J. The Solvability of Interpretability
+Evaluation Metrics, February 2023.
+12
+
+From Mechanistic to Compositional Interpretability
+A. String diagrams
+String diagrams (Coecke & Kissinger, 2018) are a category-theoretic tool for visually describing compositional structures
+and formally reasoning about them. They place the composition of processes, representing the flow of information, at the
+centre of analysis. By linking topology to algebra, intuitive visual manipulations directly correspond to formal algebraic
+proofs of behavioural equivalence, with the mathematical details hidden from view. Diagrams can be manipulated via
+equational rules, summarised by the principle: “Only connectivity matters” (Coecke & Kissinger, 2018).
+Definition A.1 (String Diagram). A string diagram D is a graphical representation of a composite process (formally a
+morphism D : I →O in a monoidal category S) characterised by:
+• Wires representing types (objects A, B, C, . . . ∈Obj(S));
+• Boxes representing processes between types (morphisms M : A →B ∈HomS(A, B)).
+Diagrams are composed via:
+• Sequential composition: Connecting output wires of one box to matching input wires of another vertically (composition
+of morphisms M : A →B and N : B →C gives N ◦M : A →C);
+• Parallel composition: Placing boxes side-by-side horizontally (monoidal product of morphisms M : A →C and
+N : B →D gives M ⊗N : A ⊗B →C ⊗D)
+String diagrams further allow defining states as boxes with no inputs, effects as boxes with no outputs, and scalars as boxes
+with neither inputs nor outputs. Figure 1 gives examples of string diagrams; comprehensive introductions are available
+elsewhere (Coecke & Kissinger, 2018; Shiebler et al., 2021; Tull et al., 2024).
+B. Proof of the description length bound
+Proof. Proof of Theorem 3.3 By Theorem 2.4
+L(IS(D)) = L(IC([[ D ]]))
+The description length of a mapping’s output is bounded by the sum of the description length of the mapping and its input
+(information non-increase). Therefore
+L(IC([[ D ]])) ≤L([[ D ]]) + L(IC|CD)
+Because, by Theorem 2.3, [[ · ]] is a structure-preserving (monoidal) functor, the description length of the semantic
+object [[ D ]] is bounded by the sum of the description lengths of its constituent parts and their arrangement (information
+subadditivity)
+L([[ D ]]) ≤L(D) +
+X
+f∈mor(SD)
+L([[ f ]])
+Combining these two inequalities yields
+L(IS(D)) ≤L(D) +
+X
+f∈mor(SD)
+L([[ f ]]) + L(IC|CD) = Lrep(M) + Lint(M, IC)
+The right-hand side matches the definition of L(M, IS) in Theorem 3.2, proving that L(IS(D)) ≤L(M, IS).
+C. Comparison of interpretability methods
+Mechanistic interpretability methods trade off the scope of refinement against traceability to the original model: a broader
+refinement space can expose more natural atoms of computation, but at the cost of losing that trace. Table 1 lists common
+methods along this spectrum, with a representative example for each category.
+D. Worked example of representation complexity
+To illustrate the representation complexity Lrep(M), we compute it for the linear animal-and-colour classifier of Figure 1,
+encoding each parameter with 8 bits and each box or wire with 16 bits. The encoding is naive and not comonotonic
+(Theorem 4.4), and the specific constants matter less than the direction of the inequality. The model maps 64 input features
+to logits over 4 classes (two animals, two colours), split across three wires of 8, 24, and 32 features.
+13
+
+From Mechanistic to Compositional Interpretability
+Level
+Constraint on R
+Limitation on IS
+L0. Post-hoc
+saliency maps
+(Simonyan et al., 2014)
+R is not constructed.
+No syntax-based interpretation IS is created; two models that
+implement the same function by different mechanisms receive
+the same explanation.
+L1. Architectural
+attention heads
+(Olsson et al., 2022)
+R = idS.
+The atoms of analysis are fixed by the architecture. Any func-
+tional unit that crosses architectural boundaries, or lives inside
+one, cannot be captured.
+L2. Piecewise
+transcoders
+(Dunefsky et al., 2024)
+d([[ f ]], [[ R(f) ]]′) ≤ϵ for each
+component f of D.
+Each component is refined in isolation. Regularities that span or
+combine components (cross-layer superposition) are structurally
+excluded — refining them would break the per-component match.
+L3. Global
+attribution graphs
+(Lindsey et al., 2024)
+d([[ D ]], [[ R(D) ]]′) ≤ϵ only.
+Individual components of S need not correspond to anything
+in S′. Localising a claim to a specific component requires an
+additional invariance in C (e.g. linearity of the residual stream).
+L4. Intrinsic
+weight-sparse transformers
+(Gao et al., 2025)
+R is not constrained.
+R is trivial as an interpretation of a pretrained source model; the
+framework analyses M ′ directly rather than explaining a given
+M.
+Table 1. Interpretability methods as subclasses of refinement. Reading down column 2, the constraint on R weakens from per-component
+match, to whole-diagram match, to trivial match against a collapsed source; reading down column 3, what each method cannot see grows
+accordingly. L4 fits only as a limiting case: the framework analyses M ′ directly, not as an interpretation of any pretrained model.
+Naive decomposition
+A naive decomposition treats the classifier as a single dense map [[ W ]] ∈R4×64: one box with an
+input and an output wire (3 elements).
+Lrep = 3 · 16
+| {z }
+L(D)
++ 4 · 64 · 8
+|
+{z
+}
+P
+f L([[ f ]])
+= 48 + 2048 = 2096 bits
+Entangled decomposition S
+The original syntax of Figure 1 routes the first two input wires through a bottleneck
+[[f]] ∈R4×(8+24) that feeds both an animal head [[g]] ∈R2×4 and a colour head [[h]] ∈R2×(4+32) (10 elements). Both
+heads read [[f]], so they are entangled.
+Lrep(M) = 10 · 16
+| {z }
+L(D)
++ (4 · (8 + 24) + 2 · 4 + 2 · (4 + 32)) · 8
+|
+{z
+}
+P
+f L([[ f ]])
+= 160 + 1664 = 1824 bits
+Refined decomposition S′
+The compressive refinement R replaces [[h]] by [[h′]] ∈R2×32, reading only its own input
+wire, while [[f]] and [[g]] are unchanged (9 elements). This severs the wire carrying the hidden representation to the colour
+head, disentangling the two paths.
+Lrep(M ′) = 9 · 16
+| {z }
+L(D′)
++ (4 · (8 + 24) + 2 · 4 + 2 · 32) · 8
+|
+{z
+}
+P
+f L([[ f ]]′)
+= 144 + 1600 = 1744 bits
+Representation complexity decreases at each step, 2096 > 1824 > 1744, so the refinement is compressive. It also
+disentangles the colour head from the animal pathway, which does not raise interpretation complexity, so by the parsimony
+criterion (Theorem 4.2) the refined model gives a more concise compositional explanation.
+E. Notation
+The paper uses colour to distinguish three roles: syntax, semantics, and explanations. A symbol’s colour indicates the
+specific category an object or morphism inhabits, or the target category of a functor. Uncoloured symbols fall outside these
+categories.
+Compositional models
+• M = (D, S, C, [[ · ]]) — a compositional model (Theorem 2.3).
+14
+
+From Mechanistic to Compositional Interpretability
+• S — syntactic monoidal category; SD = (ob(SD), mor(SD)) its signature (objects and generators appearing in D).
+• C — semantic monoidal category; CD the image of SD under the representation.
+• D : I →O — string diagram over S; f ∈mor(SD) a generator of D.
+• [[ · ]] : S →C — monoidal representation functor; [[ f ]] the semantic instantiation of the generator f; [[ D ]] the
+semantics of the full diagram.
+• M ′ = (D′, S′, C, [[ · ]]′) — a refined compositional model sharing semantics C with M (Theorem 4.1).
+Interpretations
+• H — signature of human-interpretable terms.
+• IS : S →H — compositional interpretation (syntactic grounding).
+• IC : C →H — post-hoc interpretation (semantic grounding); IC|CD its restriction to the semantic components
+appearing in D.
+• I∗
+C : H →C — reconstruction map witnessing compositional faithfulness (Theorem 3.1).
+• Commutativity IS = IC ◦[[ · ]] links the two groundings.
+Refinements
+• R : S →S′ — syntactic refinement; a functor with D′ = R(D) and [[ · ]] = [[ · ]]′ ◦R.
+• R = idS — the identity refinement (L1 in Table 1).
+• A refinement is compressive when Lrep(M ′) ≤Lrep(M).
+Description lengths
+• L( · ) — description length (in bits).
+• Lrep(M) = L(D) + P
+f∈mor(SD) L([[ f ]]) — representation complexity; upper-bounds L([[ D ]]) (Section B).
+• Lint(M, IC) = L(IC|CD) — interpretation complexity.
+• L(M, IS) = Lrep(M) + Lint(M, IC) — compositional description length; upper-bounds L(IS(D)) (Theorem 3.3).
+Faithfulness
+• d — semantic distortion metric on parallel morphisms in C (or a generalisation thereof).
+• ϵ ∈R — tolerance for relaxed equalities.
+• d([[ D ]], [[ R(D) ]]′) ≤ϵ — behavioural faithfulness of a refinement R.
+• d([[ f ]], I∗
+C(IS(f))) ≤ϵ for every f ∈mor(S) — compositional faithfulness of an explanation (Theorem 3.1).
+15

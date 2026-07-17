@@ -1,0 +1,294 @@
+{
+ "slug": "simsiam-2020",
+ "title": "Exploring Simple Siamese Representation Learning",
+ "year": 2020,
+ "one_liner": "Stop-gradient operation on a target network, not negative pairs or momentum, prevents collapse in Siamese representation learning",
+ "choices": [
+  {
+   "axis": "problem",
+   "instance_id": "collapse-in-joint-embeddings",
+   "params": {},
+   "why": "A core challenge in Siamese networks: all outputs converge to a constant (collapse), making them useless for learning",
+   "quote": "An undesired trivial solution to Siamese networks is all outputs 'collapsing' to a constant",
+   "delta": {
+    "before": "Collapse was assumed to require contrastive (negative pairs), clustering, or momentum encoders",
+    "after": "Collapse can be prevented by a simple stop-gradient operation on the target branch"
+   },
+   "final": true
+  },
+  {
+   "axis": "problem",
+   "instance_id": "large-batch-requirement-prior",
+   "params": {
+    "method": "SimCLR"
+   },
+   "why": "Prior work assumed large batch sizes were necessary for effective contrastive learning",
+   "quote": "In practice, contrastive learning methods benefit from a large number of negative samples",
+   "delta": {
+    "before": "Large batches thought essential for representation learning",
+    "after": "SimSiam works well with small batches (256) without sacrificing accuracy"
+   }
+  },
+  {
+   "axis": "problem",
+   "instance_id": "momentum-encoder-necessity-prior",
+   "params": {
+    "method": "BYOL"
+   },
+   "why": "BYOL's momentum encoder was hypothesized as critical to prevent collapse; removing it caused failure (0.3% accuracy)",
+   "quote": "It is hypothesized in [15] that the momentum encoder is important for BYOL to avoid collapsing, and it reports failure results if removing the momentum encoder (0.3% accuracy)",
+   "delta": {
+    "before": "Momentum encoder believed necessary to prevent collapse",
+    "after": "Stop-gradient operation alone can prevent collapse without momentum encoder"
+   }
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "stop-gradient-target",
+   "params": {
+    "notation": "z2 = z2.detach()",
+    "application": "applied to target network output before similarity computation"
+   },
+   "why": "Empirically critical: without it the network immediately collapses (0.1% accuracy vs 67.7% with it). Essential to the underlying EM-like optimization hypothesis",
+   "quote": "We discover that the stop-gradient operation is critical... a stop-gradient operation plays an essential role in preventing collapsing",
+   "delta": {
+    "before": "Stop-gradient was not recognized as the key mechanism for preventing collapse",
+    "after": "Stop-gradient is the single most important component; removing it causes complete failure regardless of other design choices"
+   },
+   "final": true
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "predictor-asymmetry",
+   "params": {
+    "structure": "2-layer MLP with hidden dim 512, output dim 2048",
+    "applied_to": "one branch only",
+    "bn_config": "BN on hidden layers, no BN on output"
+   },
+   "why": "Predictor is necessary; model fails completely without it (0.1% accuracy, Table 1). Hypothesis: predictor approximates the expectation over augmentations that theory predicts",
+   "quote": "The model does not work if removing h (Table 1a)... h is helpful for our method",
+   "delta": {
+    "before": "Symmetric Siamese networks treated both branches identically",
+    "after": "Asymmetry via predictor on one branch is essential; symmetric loss then becomes a choice, not a necessity"
+   }
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "symmetric-loss",
+   "params": {
+    "formula": "L = 1/2 D(p1, stopgrad(z2)) + 1/2 D(p2, stopgrad(z1))",
+    "ablation": "asymmetric variant achieves 64.8%, symmetric achieves 68.1%"
+   },
+   "why": "Symmetrization improves accuracy (compare 64.8% asymmetric to 68.1% symmetric), but is NOT required for collapse prevention—ablation shows collapse does not depend on it",
+   "quote": "We observe that SimSiam's behavior of preventing collapsing does not depend on symmetrization",
+   "delta": {
+    "before": "Assumed all parts of architecture contribute to collapse prevention",
+    "after": "Symmetrization improves accuracy only; collapse prevention depends solely on stop-gradient"
+   }
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "cosine-similarity-loss",
+   "params": {
+    "definition": "D(p, z) = -(p/||p||_2) · (z/||z||_2)",
+    "variant_tested": "cross-entropy similarity also works (63.2% vs 68.1%)"
+   },
+   "why": "Natural choice for comparing normalized representations. Paper tests it's not specific to cosine—cross-entropy variant also works—suggesting collapse prevention is general",
+   "quote": "Besides the cosine similarity function (1), our method also works with cross-entropy similarity... The cross-entropy variant can converge to a reasonable result without collapsing",
+   "delta": {
+    "before": "Collapse prevention assumed specific to cosine similarity structure",
+    "after": "Collapse prevention is independent of similarity function choice"
+   }
+  },
+  {
+   "axis": "architecture",
+   "instance_id": "siamese-encoder-shared",
+   "params": {
+    "weight_sharing": "both branches share identical parameters",
+    "backbone": "ResNet-50",
+    "projection": "3-layer MLP with BN on each layer, no ReLU on output"
+   },
+   "why": "Weight sharing is the foundation of the Siamese structure. Paper emphasizes Siamese networks as natural tools for modeling invariance to augmentations",
+   "quote": "Siamese networks can naturally introduce inductive biases for modeling invariance... weight-sharing Siamese networks can model invariance w.r.t. more complicated transformations (e.g., augmentations)",
+   "delta": {
+    "before": "Standard supervised architectures do not inherently enforce invariance to augmentations",
+    "after": "Siamese weight-sharing naturally enforces invariance through the constraint that both branches use identical parameters"
+   },
+   "final": true
+  },
+  {
+   "axis": "architecture",
+   "instance_id": "projection-mlp-output-bn",
+   "params": {
+    "layers": 3,
+    "hidden_dim": 2048,
+    "bn_placement": "hidden and output fc layers",
+    "output_relu": false,
+    "learnable_affine_on_output": "disabled; comparable 68.2% vs 68.1%"
+   },
+   "why": "Batch norm on output increases accuracy to 68.1% (vs 67.4% without). BN helps optimization, not collapse prevention; same BN config fails without stop-grad",
+   "quote": "Further adding BN to the output of the projection MLP (i.e., the output of f) boosts accuracy to 68.1% (Table 3c)",
+   "delta": {
+    "before": "Unclear role of BN in modern representation learning",
+    "after": "BN on projection output helps optimization, but is not related to collapse prevention mechanism"
+   }
+  },
+  {
+   "axis": "architecture",
+   "instance_id": "prediction-mlp-bottleneck",
+   "params": {
+    "layers": 2,
+    "input_output_dim": 2048,
+    "hidden_dim": 512,
+    "bottleneck_ratio": 0.25,
+    "bn_on_output": false
+   },
+   "why": "Bottleneck structure (hidden = 1/4 of output) is more robust and stable than equal dims. May force information compression similar to auto-encoder behavior",
+   "quote": "The dimension of h's input and output (z and p) is d = 2048, and h's hidden layer's dimension is 512, making h a bottleneck structure",
+   "delta": null
+  },
+  {
+   "axis": "training",
+   "instance_id": "sgd-small-batch",
+   "params": {
+    "optimizer": "SGD",
+    "batch_size": 512,
+    "base_lr": 0.05,
+    "lr_scaling": "lr × BatchSize / 256",
+    "weight_decay": 0.0001,
+    "momentum": 0.9,
+    "no_lars": true
+   },
+   "why": "Standard SGD (not LARS) works well across batch sizes 64–2048 without collapse, contradicting assumptions that large-batch optimizers are necessary",
+   "quote": "Our method works reasonably well over this wide range of batch sizes. Even a batch size of 128 or 64 performs decently, with a drop of 0.8% or 2.0% in accuracy",
+   "delta": {
+    "before": "Large-batch optimizers (LARS) thought necessary for unsupervised representation learning",
+    "after": "Standard SGD with linear scaling rule is sufficient; specialized optimizers not needed to prevent collapse"
+   },
+   "final": true
+  },
+  {
+   "axis": "training",
+   "instance_id": "cosine-lr-decay",
+   "params": {
+    "schedule": "cosine annealing",
+    "baseline_lr": 0.05,
+    "scaled_by": "batch_size / 256",
+    "predictor_lr": "constant (no decay) performs slightly better"
+   },
+   "why": "Cosine decay standard practice. Predictor with constant lr works well (Table 1c), suggesting predictor should track latest representations without forcing convergence",
+   "quote": "We also find that h with a constant lr (without decay) can work well and produce even better results than the baseline (Table 1c)",
+   "delta": {
+    "before": "Assumed predictor should converge like encoder",
+    "after": "Predictor with constant learning rate may better track evolving representations"
+   }
+  },
+  {
+   "axis": "training",
+   "instance_id": "augmentation-pipeline",
+   "params": {
+    "geometric": "RandomResizedCrop (scale 0.2–1.0), RandomHorizontalFlip",
+    "color": "ColorJitter (brightness, contrast, saturation, hue), RandomGrayscale prob 0.2",
+    "blur": "Gaussian blur std in [0.1, 2.0]",
+    "probability": 0.8
+   },
+   "why": "Standard augmentation strategy from SimCLR. Two random augmentations of same image form the positive pair—core to the method",
+   "quote": "Two augmented views of one image are processed by an encoder network f",
+   "delta": null
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "imagenet-linear-eval",
+   "params": {
+    "setup": "frozen ResNet-50 feature backbone, supervised linear classifier trained on ImageNet train, evaluated on val",
+    "simsiam_100ep": "68.1% ± 0.1% (5 trials)",
+    "simsiam_200ep": "70.0%",
+    "simsiam_400ep": "70.8%",
+    "simsiam_800ep": "71.3%",
+    "comparison_simclr_100ep": "66.5%",
+    "comparison_byol_100ep": "66.5%",
+    "comparison_swav_100ep": "66.5%"
+   },
+   "why": "Standard evaluation protocol for unsupervised pre-training quality. SimSiam achieves highest accuracy at 100 epochs despite simplicity; gains diminish beyond 200 epochs",
+   "quote": "SimSiam achieves a nontrivial accuracy of 67.7%... SimSiam is trained with a batch size of 256, using neither negative samples nor a momentum encoder. Despite it simplicity, SimSiam achieves competitive results",
+   "delta": {
+    "before": "Complex mechanisms assumed necessary for competitive representation learning",
+    "after": "Simple method without negative pairs or momentum can match state-of-the-art"
+   },
+   "final": true
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "transfer-learning-downstream-tasks",
+   "params": {
+    "tasks": [
+     "VOC 2007 detection (Faster R-CNN)",
+     "VOC 07+12 detection",
+     "COCO detection (Mask R-CNN)",
+     "COCO instance segmentation"
+    ],
+    "pretraining_epochs": 200,
+    "simsiam_base_voc07_ap": 75.5,
+    "simsiam_optimal_voc07_ap": 77.3,
+    "comparison_byol_voc07_ap": 77.1,
+    "comparison_simclr_voc07_ap": 75.9
+   },
+   "why": "Representations transfer to downstream tasks; SimSiam competitive or superior to BYOL/SimCLR, validating that collapse prevention mechanism does not limit transferability",
+   "quote": "Transfer Learning... SimSiam's representations are transferable beyond the ImageNet task. It is competitive among these leading methods",
+   "delta": null
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "em-like-alternating-optimization",
+   "params": {
+    "formulation": "L(θ, η) = E_x,T || F_θ(T(x)) - η_x ||_2^2",
+    "interpretation": "F is encoder (θ params), η are image-specific target representations",
+    "alternation": "alternates between solving for θ (Eq 7) and η (Eq 8)",
+    "approximation": "one-step alternation with single augmentation sample, predictor approximates expectation"
+   },
+   "why": "Paper hypothesizes underlying optimization problem analogous to k-means. Stop-gradient is natural consequence: η is constant in θ subproblem. Explains why collapse avoided: random initialization of η unlikely to be constant",
+   "quote": "Our hypothesis is that SimSiam is an implementation of an Expectation-Maximization (EM) like algorithm. It implicitly involves two sets of variables, and solves two underlying sub-problems",
+   "delta": {
+    "before": "No explanation for why stop-gradient prevents collapse",
+    "after": "Stop-gradient is consequence of implicit alternating optimization over encoder params and image-specific targets"
+   },
+   "final": true
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "gaussian-output-distribution",
+   "params": {
+    "assumption": "encoder output z follows zero-mean isotropic Gaussian distribution",
+    "predicted_normalized_std": "1/sqrt(d) where d=2048",
+    "observed_with_stopgrad": "std ≈ 1/√2048, indicating non-collapsed scattered outputs"
+   },
+   "why": "Theoretical reference: used to interpret validation that outputs remain scattered (not collapsed) during training",
+   "quote": "If z_j is subject to an i.i.d Gaussian distribution... std[z'_i] ≈ 1/d^(1/2)",
+   "delta": null
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "collapse-initialization-trajectory-open",
+   "params": {
+    "open_gap": "Why alternating optimization starting from random η cannot reach constant ηx for all x despite existing constant solutions"
+   },
+   "why": "Paper acknowledges that even though constant solutions exist, the optimization trajectory initialized from random outputs does not reach them. Root mechanism remains empirical observation",
+   "quote": "Our hypothesis is about what the optimization problem can be. It does not explain why collapsing is prevented... SimSiam and its variants' non-collapsing behavior still remains as an empirical observation",
+   "delta": null
+  }
+ ],
+ "symbols": {
+  "θ": "encoder network parameters (weights)",
+  "η": "image-specific target representations",
+  "F_θ": "encoder function parameterized by θ",
+  "T": "random augmentation function",
+  "f": "encoder (backbone + projection MLP)",
+  "h": "prediction MLP",
+  "p1, p2": "prediction outputs from prediction MLP",
+  "z1, z2": "encoder outputs (projections) from two views",
+  "d": "output dimension (2048)",
+  "D": "similarity function (negative cosine or cross-entropy)",
+  "||·||_2": "Euclidean (L2) norm",
+  "E[·]": "expectation over images and augmentations"
+ }
+}

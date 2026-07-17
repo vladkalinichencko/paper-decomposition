@@ -1,0 +1,260 @@
+{
+ "slug": "vicreg-2022",
+ "title": "VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning",
+ "year": 2022,
+ "one_liner": "Joint embedding self-supervised method avoiding collapse via explicit variance preservation and decorrelation, no weight sharing required",
+ "choices": [
+  {
+   "axis": "problem",
+   "instance_id": "collapse-in-joint-embeddings",
+   "params": {},
+   "why": "Paper explicitly addresses collapse problem where encoders produce constant/non-informative vectors in siamese joint embedding architectures",
+   "quote": "The main challenge is to prevent a collapse in which the encoders produce constant or non-informative vectors"
+  },
+  {
+   "axis": "object",
+   "instance_id": "embedding-vectors-single-view",
+   "params": {
+    "modality": "image or multimodal"
+   },
+   "why": "VICReg operates on embedding vectors Z produced by expander networks on top of representations",
+   "quote": "The representations are fed to an expander producing the embeddings Z and Z′. The distance between two embeddings from the same image is minimized"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "variance-hinge-floor-regularization",
+   "params": {
+    "gamma": 1.0,
+    "epsilon": 0.0001
+   },
+   "why": "Paper's main contribution: explicit variance preservation term using hinge loss on standard deviation prevents norm collapse",
+   "quote": "a term that maintains the variance of each embedding dimension above a threshold...The main contribution of this paper is the Variance preservation term"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "covariance-decorrelation-off-diagonal",
+   "params": {
+    "scaling": "1/d"
+   },
+   "why": "Decorrelation mechanism borrowed from Barlow Twins, prevents informational collapse by zeroing off-diagonal covariance terms",
+   "quote": "a term that decorrelates each pair of variables...We deﬁne the covariance regularization term c as the sum of the squared off-diagonal coefﬁcients of C(Z)"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "mean-squared-euclidean-distance-invariance",
+   "params": {},
+   "why": "Brings embeddings from same image's two views close together, learned invariance term",
+   "quote": "Invariance: the mean square distance between the embedding vectors"
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "batch-statistics-covariance-matrix",
+   "params": {
+    "batch_size": 2048
+   },
+   "why": "Variance and covariance computed over batch dimension; no normalization or standardization applied",
+   "quote": "Using the standard deviation and not directly the variance is crucial...the gradient of v also becomes close to 0 and the embeddings collapse"
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "information-maximization-principle",
+   "params": {},
+   "why": "Preserves information content of embeddings via explicit constraints rather than architectural tricks",
+   "quote": "a self-supervised method for training joint embedding architectures based on the principle of preserving the information content of the embeddings"
+  },
+  {
+   "axis": "architecture",
+   "instance_id": "siamese-two-view-encoding",
+   "params": {
+    "shared_weights": true,
+    "encoder": "ResNet-50",
+    "encoder_dim": 2048
+   },
+   "why": "Default setup uses symmetric siamese architecture with shared weights, but method works with asymmetric branches",
+   "quote": "in most of our experiments, they are Siamese with shared weights: the encoders are ResNet-50 backbones with output dimension 2048"
+  },
+  {
+   "axis": "architecture",
+   "instance_id": "expander-nonlinear-projection",
+   "params": {
+    "layers": 3,
+    "hidden_dim": 8192,
+    "activation": "ReLU",
+    "batch_norm": true
+   },
+   "why": "Expander maps representations to embedding space; eliminates differentiating information and decorrelates via nonlinearity",
+   "quote": "The role of the expander is twofold: (1) eliminate the information by which the two representations differ, (2) expand the dimension in a non-linear fashion so that decorrelating the embedding variables will reduce the dependencies"
+  },
+  {
+   "axis": "training",
+   "instance_id": "joint-three-term-weighted-loss",
+   "params": {
+    "lambda": 25,
+    "mu": 25,
+    "nu": 1
+   },
+   "why": "Overall loss combines invariance, variance, and covariance terms with learned relative weights",
+   "quote": "The overall loss function is a weighted average of the invariance, variance and covariance terms: ℓ(Z, Z′) = λs(Z, Z′) + µ[v(Z) + v(Z′)] + ν[c(Z) + c(Z′)]"
+  },
+  {
+   "axis": "training",
+   "instance_id": "lars-optimizer-cosine-schedule",
+   "params": {
+    "learning_rate_base": 0.2,
+    "batch_size": 2048,
+    "epochs": 1000,
+    "warmup_epochs": 10,
+    "final_lr": 0.002,
+    "weight_decay": 1e-06
+   },
+   "why": "Follows BYOL/Barlow Twins protocol; LARS optimizer with cosine decay and warmup",
+   "quote": "LARS optimizer...run for 1000 epochs with a weight decay of 10−6 and a learning rate lr = batch_size/256 × base_lr...cosine decay schedule...starting from 0 with 10 warmup epochs"
+  },
+  {
+   "axis": "training",
+   "instance_id": "random-crop-color-augmentation",
+   "params": {
+    "crop_scale": [
+     0.08,
+     1.0
+    ],
+    "resize": 224,
+    "color_jitter": [
+     0.4,
+     0.4,
+     0.2,
+     0.1
+    ],
+    "grayscale_prob": 0.2,
+    "blur_kernel": 23,
+    "blur_prob": 0.5,
+    "solarize_prob": 0.1
+   },
+   "why": "Symmetric augmentation pipeline generates two distinct views; follows SimCLR/BYOL standard protocol",
+   "quote": "Two random crops from the input image are sampled and resized to 224 × 224, followed by random horizontal ﬂip, color jittering...Gaussian blur and random grayscale"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "linear-evaluation-imagenet-benchmark",
+   "params": {
+    "protocol": "frozen representations + linear probe",
+    "backbone": "ResNet-50",
+    "dataset": "ImageNet",
+    "metric": "Top-1 accuracy"
+   },
+   "why": "Standard protocol for evaluating self-supervised methods; VICReg achieves 73.2% Top-1",
+   "quote": "Following the ImageNet linear evaluation protocol, we train a linear classiﬁer on top of the frozen representations of the ResNet-50 backbone pretrained with VICReg...73.2"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "semi-supervised-classification-1-10-percent",
+   "params": {
+    "protocol": "fine-tuned linear head",
+    "label_fractions": [
+     0.01,
+     0.1
+    ],
+    "dataset": "ImageNet",
+    "metric": "Top-1 accuracy"
+   },
+   "why": "Demonstrates representation quality with limited labels; VICReg achieves 54.8% at 1%, 69.5% at 10%",
+   "quote": "We also evaluate the performance of the backbone when ﬁne-tuned with a linear classiﬁer on a subset of ImageNet's training set using 1% or 10% of the labels"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "transfer-learning-downstream-tasks",
+   "params": {
+    "tasks": [
+     "detection",
+     "segmentation",
+     "classification"
+    ],
+    "datasets": [
+     "VOC",
+     "COCO",
+     "Places205",
+     "iNat18"
+    ],
+    "metric": "AP/mAP/Top-1"
+   },
+   "why": "Demonstrates generalization across diverse vision tasks; comparable to SOTA",
+   "quote": "We evaluate on...object detection using Faster R-CNN...instance segmentation using Mask-R-CNN...linear classiﬁcation tasks"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "multimodal-image-text-retrieval",
+   "params": {
+    "dataset": "MS-COCO",
+    "metric": "Recall@1/5/10",
+    "modality": "image-text pairs"
+   },
+   "why": "Shows VICReg advantage over Barlow Twins in asymmetric multimodal setting",
+   "quote": "VICReg outperforms the two by a signiﬁcant margin...image-to-text R@1: 33.6% vs 31.4% Barlow Twins"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "variance-regularization-stabilizes-other-methods",
+   "params": {
+    "methods": [
+     "BYOL",
+     "SimSiam"
+    ],
+    "protocol": "100 epochs linear evaluation",
+    "improvement": "0.2-0.9%"
+   },
+   "why": "Shows variance term is general improvement; addresses slow collapse in momentum/stop-gradient methods",
+   "quote": "incorporating VR with SG or ME further improves the performance by small margins...a slow collapse is happening with these methods"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "asymmetric-weight-sharing-ablation",
+   "params": {
+    "conditions": [
+     "shared weights",
+     "different weights",
+     "different architectures"
+    ],
+    "metric": "Top-1 ImageNet"
+   },
+   "why": "Demonstrates VICReg robustness: only 2.1% drop DW vs SW, 2.8% better than Barlow Twins on different architectures",
+   "quote": "The performance drops by 2.1% with VICReg...between the shared weights scenario (SW) and the different weight scenario (DW)"
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "batch-composition-independence",
+   "params": {},
+   "why": "Variance and covariance statistics computed per batch; assumes batch statistics are representative",
+   "quote": "The images are processed in batches...the variance regularization term v as a hinge function on the standard deviation of the embeddings along the batch dimension"
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "hinge-loss-prevents-collapse",
+   "params": {
+    "threshold": 1.0
+   },
+   "why": "Core assumption: maintaining dimensions above variance floor prevents zero-magnitude collapse",
+   "quote": "a hinge loss to maintain the standard deviation (over a batch) of each variable of the embedding above a given threshold. This term forces the embedding vectors of samples within a batch to be different"
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "decorrelation-enables-information-preservation",
+   "params": {},
+   "why": "Paper assumes zero covariance prevents redundancy and information loss",
+   "quote": "This term decorrelates the variables of each embedding and prevents an informational collapse in which the variables would vary together or be highly correlated"
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "expander-nonlinearity-propagates-decorrelation",
+   "params": {},
+   "why": "Paper claims nonlinearity in expander causes representation-level decorrelation from embedding-level constraint",
+   "quote": "Decorrelation at the embedding level ultimately has a decorrelation effect at the representation level, which is a non trivial phenomenon that we study in Appendix D"
+  },
+  {
+   "axis": "problem",
+   "instance_id": "weight-sharing-limits-multimodal-learning-open",
+   "params": {},
+   "why": "Left open by paper: most methods require weight sharing; VICReg does not, enabling future multimodal work",
+   "quote": "This opens the door to the use of non-contrastive self-supervised joint-embedding for multi-modal signals, such as video and audio"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ШАБЛОН: глубокий разбор — {{TITLE}}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+ body{margin:0;font:16.5px/1.65 Georgia,serif;color:#1c1c1c;background:#fdfcf9;display:flex}
+ /* ЛЕВАЯ КОЛОНКА: 70%, весь текст разбора */
+ #text{flex:7;min-width:0;padding:40px 34px 120px;overflow-y:auto;height:100vh;box-sizing:border-box}
+ /* ПРАВАЯ ПАНЕЛЬ: 30%, липкая визуализация активного пункта */
+ #viz{flex:3;min-width:320px;border-left:1px solid #e2dcc9;background:#fff;height:100vh;box-sizing:border-box;
+      display:flex;flex-direction:column;position:sticky;top:0}
+ #viz .holder{flex:1;overflow:auto;padding:16px}
+ #viz .cap{padding:10px 16px;border-top:1px solid #e2dcc9;font:13px/1.5 sans-serif;color:#5e5a4e}
+ h1{font-size:24px;line-height:1.3} h2{margin-top:2em;border-bottom:2px solid #e8e2d5;padding-bottom:6px;font-size:20px}
+ .step{border-left:3px solid #c9b98a;padding:4px 0 4px 16px;margin:18px 0;cursor:pointer;border-radius:0 8px 8px 0}
+ .step:hover{background:#f7f4ea}
+ .step.active{background:#f2edda;border-left-color:#8a6d1f}
+ .step .n{display:inline-block;background:#8a6d1f;color:#fff;font:600 12px/1 sans-serif;border-radius:10px;padding:4px 8px;margin-right:6px}
+ .delta{color:#8a6d1f;font-size:14px;font-family:sans-serif}
+ .why{background:#eef3ea;border-left:4px solid #7a9b5e;padding:10px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+ .gap{background:#fbeee6;border-left:4px solid #d0855c;padding:10px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+ .task{background:#f4f1e8;border:1px dashed #c9b98a;border-radius:10px;padding:12px 16px;margin:16px 0}
+ .task summary{cursor:pointer;font-weight:bold;color:#6b5b2e}
+ .vizpane{display:none}
+ .vizpane.on{display:block}
+ @media(max-width:900px){body{flex-direction:column}#text{height:auto}#viz{height:45vh;position:static;border-left:none;border-top:1px solid #e2dcc9}}
+</style>
+</head>
+<body>
+<div id="text">
+<h1>{{TITLE}}</h1>
+<!--
+ПРАВИЛА НАПОЛНЕНИЯ (см. .claude/skills/paper-explainer: SKILL.md + narrative-style.md + viz-catalog.md):
+- нарратив: термин появляется только после того, как текст создал потребность в нём;
+- каждый шаг вывода: <div class="step" data-viz="vN"><span class="n">K</span> ... <span class="delta">— изменение: ...</span></div>
+  data-viz указывает id панели справа; КАЖДЫЙ содержательный пункт получает свою визуализацию;
+- прологи с задачами (details.task), гэпы метода (div.gap), мотивация (div.why);
+- клик по шагу активирует его картинку; первая активна по умолчанию.
+-->
+<div class="step active" data-viz="v1"><span class="n">1</span>
+  Пример шага. $J = \tfrac12\int p\,(\psi-\partial_x\log p)^2$ …
+  <span class="delta">— изменение: постановка задачи.</span></div>
+<div class="step" data-viz="v2"><span class="n">2</span>
+  Второй шаг … <span class="delta">— изменение: раскрыли квадрат.</span></div>
+</div>
+
+<div id="viz">
+  <div class="holder">
+    <!-- по одной .vizpane на каждый data-viz; внутри — canvas/svg/interactive по viz-catalog.md -->
+    <div class="vizpane on" id="v1"><canvas id="c1" width="640" height="480" style="width:100%"></canvas></div>
+    <div class="vizpane" id="v2"><canvas id="c2" width="640" height="480" style="width:100%"></canvas></div>
+  </div>
+  <div class="cap" id="vizcap">что видно: …</div>
+</div>
+
+<script>
+// переключение панелей по клику на шаг; подпись берётся из data-cap шага (или остаётся)
+document.querySelectorAll('.step').forEach(st=>{
+  st.addEventListener('click', ()=>{
+    document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));
+    st.classList.add('active');
+    document.querySelectorAll('.vizpane').forEach(v=>v.classList.remove('on'));
+    const v = document.getElementById(st.dataset.viz);
+    if(v) v.classList.add('on');
+    if(st.dataset.cap) document.getElementById('vizcap').textContent = 'что видно: ' + st.dataset.cap;
+  });
+});
+// (рисование каждой vizpane — отдельные функции ниже, по одной на панель)
+</script>
+</body>
+</html>

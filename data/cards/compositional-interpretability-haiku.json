@@ -1,0 +1,218 @@
+{
+ "slug": "compositional-interpretability-haiku",
+ "title": "From Mechanistic to Compositional Interpretability",
+ "year": 2026,
+ "one_liner": "Category-theoretic framework formalizing mechanistic interpretability as constrained optimization between faithfulness and complexity via compressive refinement.",
+ "symbols": {
+  "S": "syntactic monoidal category representing model structure",
+  "C": "semantic monoidal category representing model implementation",
+  "D": "string diagram morphism I to O in category S",
+  "IS": "compositional interpretation S to H",
+  "IC": "post-hoc interpretation C to H",
+  "H": "signature of human-interpretable terms",
+  "R": "syntactic refinement functor S to S prime",
+  "M": "compositional model tuple (D, S, C)",
+  "Mprime": "refined compositional model with same semantics C",
+  "d": "semantic distortion metric on morphisms in C",
+  "eps": "tolerance threshold for relaxed faithfulness conditions"
+ },
+ "choices": [
+  {
+   "axis": "problem",
+   "instance_id": "mechanistic-methods-not-verifiable",
+   "params": {},
+   "why": "Existing mechanistic interpretability methods only approximate faithfulness via input-output behavior correlation, not by enforcing that decomposition structure matches internal mechanisms",
+   "quote": "While the goal is sound, current mechanistic methods approximate faithfulness rather than enforce it structurally."
+  },
+  {
+   "axis": "problem",
+   "instance_id": "arch-units-not-functional-units",
+   "params": {},
+   "why": "Architectural units (layers, neurons) are implementation choices not fundamental; cross-layer circuits show true computational atoms are discovered, not given",
+   "quote": "Because multi-layer computations can be flattened or vice versa... this suggests the fundamental units of computation are functional, not architectural."
+  },
+  {
+   "axis": "problem",
+   "instance_id": "mi-no-formal-criterion",
+   "params": {},
+   "why": "No objective, measurable definition of explanation quality exists; interpretations cannot be systematically compared, composed, or optimized",
+   "quote": "Doing so requires a measurable definition of interpretation quality that can be tested and optimised"
+  },
+  {
+   "axis": "problem",
+   "instance_id": "decomposition-non-compositional",
+   "params": {},
+   "why": "If model decomposition lacks compositionality, local part descriptions can be individually correct while global behavior remains unexplained",
+   "quote": "If that basis is non-compositional, then description and validation can be locally correct while remaining globally uninformative."
+  },
+  {
+   "axis": "object",
+   "instance_id": "neural-network-models",
+   "params": {},
+   "why": "The framework applies to trained neural networks whose internal behavior requires explanation",
+   "quote": "Neural models derive their capabilities from emergent complexity rather than explicit design."
+  },
+  {
+   "axis": "object",
+   "instance_id": "string-diagram-decompositions",
+   "params": {},
+   "why": "Framework operates on formal syntactic structures of models represented as string diagrams with wires and boxes",
+   "quote": "String diagrams provide the syntactic skeleton needed to separate a model's wiring from its computational behaviour."
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "commuting-interpretation-pair",
+   "params": {
+    "definition": "Definition 2.4: pair (IS: S to H, IC: C to H) with commutativity IS = IC o [[dot]]"
+   },
+   "why": "Dual grounding in both model structure and observed behavior with commutativity constraint prevents explanations disconnected from mechanisms",
+   "quote": "A compositional interpretation consists of two compatible mappings... For consistent groundings, this diagram must commute"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "compressive-refinement",
+   "params": {
+    "definition": "Definition 4.1: functor R: S to S prime with D prime = R(D), semantics C fixed"
+   },
+   "why": "Systematic restructuring discovers simpler decompositions while preserving semantics, making computational regularities explicit",
+   "quote": "Compressive refinement R operationalises the redistribution of information from semantic atoms to syntactic structure"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "minimum-description-length-objective",
+   "params": {
+    "form": "L([[D]]) = L(IS(D)) + L([[D]]|IS(D))"
+   },
+   "why": "MDL principle operationalizes interpretability as rate-distortion: minimize explanation complexity subject to faithfulness threshold",
+   "quote": "In model selection, MDL identifies the best model M for a dataset D as the one that minimises the total description length"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "compositional-faithfulness-relaxed",
+   "params": {
+    "constraint": "d([[f]], Istar_C(IS(f))) <= eps for each f"
+   },
+   "why": "Per-component reconstruction tolerance reconciles faithfulness with complexity; metric d relative to interpreter goals",
+   "quote": "This constraint is relaxed up to a tolerance eps to reconcile faithfulness and complexity"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "parsimony-criterion",
+   "params": {
+    "decision_rule": "Lrep(M) - Lrep(M prime) >= Lint(M prime,IC) - Lint(M,IC)"
+   },
+   "why": "Proposition 4.2: necessary condition for refined model to improve explanation; representation gain must exceed interpretation complexity cost",
+   "quote": "The refined model M prime yields a more parsimonious explanation... if and only if the gained representation simplicity outweighs the interpretation complexity"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "comonotonic-coding-distribution",
+   "params": {
+    "property": "P_rep(M) comonotonic with interpretation complexity distribution"
+   },
+   "why": "Corollary 4.4: ensures compression explicitly tracks interpretability without requiring explanatory optimism to be true",
+   "quote": "By explicitly adopting a comonotonic coding distribution, compressive refinement is guaranteed to yield more concise explanations."
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "category-theory",
+   "params": {
+    "objects": "monoidal categories S and C",
+    "morphisms": "string diagrams and monoidal representation functor"
+   },
+   "why": "Category theory provides formal language separating syntax from semantics and reasoning about composition with mathematical rigor",
+   "quote": "Category theory provides the mathematical language to formalise this distinction between syntax and semantics"
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "string-diagrams",
+   "params": {
+    "elements": "wires (types), boxes (morphisms), sequential and parallel composition"
+   },
+   "why": "Visual representation of model structure enabling intuitive reasoning about compositionality",
+   "quote": "A string diagram D is a graphical representation of a composite process characterised by wires representing types and boxes representing processes"
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "minimum-description-length-principle",
+   "params": {
+    "form": "L(D) = L(M) + L(D|M)"
+   },
+   "why": "Information-theoretic principle applied meta-level: select explanations minimizing description length subject to faithfulness",
+   "quote": "We apply this principle at a meta-level: interpretability is framed as a constrained communication problem where the goal is to communicate the model's semantics efficiently"
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "rate-distortion-theory",
+   "params": {
+    "framework": "bounding distortion metric d between semantics and reconstructed semantics"
+   },
+   "why": "Operationalizes faithfulness as bounded reconstruction error rather than binary correctness",
+   "quote": "Rate-distortion theory operationalises this by bounding a semantic distortion metric d"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "theorem-3-3-bound",
+   "params": {
+    "statement": "L(IS(D)) <= L(M, IS)"
+   },
+   "why": "Establishes compositional description length as tight upper bound on explanation minimal description length",
+   "quote": "Compositional description length L(M, IS) is an upper bound on the minimal description length L(IS(D)) of a model's explanation."
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "theorem-4-5-sparsity",
+   "params": {
+    "statement": "Polynomial-size networks efficiently approximate compositionally sparse functions"
+   },
+   "why": "Proves refinement search remains tractable: graph size grows polynomially if semantics admit sparse decomposition",
+   "quote": "A function is compositionally sparse if it can be decomposed into polynomially many constituent functions"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "proposition-4-2-parsimony",
+   "params": {
+    "result": "Refined model M prime improves explanation iff representation gain exceeds interpretation cost"
+   },
+   "why": "Formalizes when compression actually yields better explanations, connecting syntactic optimization to semantic interpretability",
+   "quote": "Let M prime be a compressive refinement of M... The refined model M prime yields a more parsimonious explanation... if and only if..."
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "cor-comonotonic-guarantee",
+   "params": {
+    "guarantee": "P_rep comonotonic with interpretation distribution implies all refinements satisfy parsimony criterion"
+   },
+   "why": "Shows proper coding distribution ensures compression aligns with interpretability independent of explanatory optimism",
+   "quote": "Consequently, the closer our chosen coding distribution captures actual interpretation complexity, the more reliably a compressive refinement improves"
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "explanatory-optimism-weak",
+   "params": {
+    "status": "Conjecture 4.3",
+    "content": "Most important behaviors within explanatory complexity class are human-understandable"
+   },
+   "why": "Motivates belief that model regularities align with human concepts; guides coding distribution choice but not required as true",
+   "quote": "Most important behaviour of an intelligence with implicit explanatory knowledge within some explanatory complexity class is human-understandable"
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "semantic-metric-exists",
+   "params": {
+    "definition": "Metric d on morphisms in C quantifying reconstruction error"
+   },
+   "why": "Required to formalize faithfulness; specific choice depends on interpreter goals (observational vs causal)",
+   "quote": "Given a metric d on boxes (parallel morphisms) in C, we require that for all f: d([[f]], Istar_C(IS(f))) <= eps"
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "monoidal-functoriality",
+   "params": {
+    "property": "[[dot]]: S to C is monoidal representation functor"
+   },
+   "why": "Ensures syntactic composition structure is preserved in semantics, enabling information subadditivity",
+   "quote": "a monoidal representation functor [[dot]] : S to C, which assigns a semantic instantiation in C to each syntactic component in S, preserving the diagrammatic structure."
+  }
+ ]
+}

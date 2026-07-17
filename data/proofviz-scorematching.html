@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Доказательство с картинкой: трюк Хьюваринена</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<style>
+ body{max-width:880px;margin:0 auto;padding:30px 20px;font:16px/1.6 Georgia,serif;color:#1c1c1c;background:#fdfcf9}
+ h1{font-size:22px} .k{color:#7a7466;font-size:14px;font-family:sans-serif}
+ #formula{min-height:74px;background:#fff;border:1px solid #e2dcc9;border-radius:12px;padding:14px 18px;margin:14px 0;font-size:18px;display:flex;align-items:center;justify-content:center}
+ #meaning{background:#eef3ea;border-left:4px solid #7a9b5e;padding:10px 16px;border-radius:0 8px 8px 0;min-height:70px}
+ #vizmeaning{background:#f1eafa;border-left:4px solid #7a4fa3;padding:10px 16px;border-radius:0 8px 8px 0;margin-top:10px;min-height:48px;font-size:15px}
+ canvas{width:100%;border:1px solid #e2dcc9;border-radius:12px;background:#fff;margin-top:14px}
+ .nav{display:flex;gap:10px;align-items:center;margin:16px 0;font-family:sans-serif}
+ button{font:14px sans-serif;padding:8px 18px;border:1px solid #c9b98a;border-radius:8px;background:#f4f1e8;cursor:pointer}
+ button:disabled{opacity:.4;cursor:default}
+ .step-ind{color:#8a6d1f;font-weight:600}
+ .hl{color:#c9403f}
+</style>
+</head>
+<body>
+<h1>Зачем score matching не нужна нормировочная константа — каждый шаг алгебры видно глазами</h1>
+<p class="k">Задача: научить модель повторять наклон логарифма плотности данных (score), не зная самой плотности. Внизу — живая картинка: серое — плотность данных p(x), <span style="color:#c9403f">красные стрелки — настоящий score (мы его НЕ знаем)</span>, <span style="color:#3d6bb0">синие — модель ψ(x)</span>. Двигай слайдер «модель» — увидишь, как меняются величины шага.</p>
+
+<div class="nav">
+  <button id="prev" onclick="go(-1)">← назад</button>
+  <span class="step-ind" id="ind"></span>
+  <button id="next" onclick="go(1)">вперёд →</button>
+  <span style="flex:1"></span>
+  <label class="k">модель ψ: <input type="range" id="w" min="-40" max="80" value="10" oninput="draw()"></label>
+</div>
+<div id="formula"></div>
+<div id="meaning"></div>
+<div id="vizmeaning"></div>
+<canvas id="cv" width="1600" height="560"></canvas>
+
+<script>
+const STEPS = [
+ {f: "J = \\tfrac12\\int p(x)\\,\\big(\\psi(x) - \\underbrace{\\partial_x \\log p(x)}_{\\text{не знаем}}\\big)^2 dx",
+  m: "Хотим: синие стрелки = красным. Штраф — квадрат разницы, взвешенный тем, как часто данные там бывают. Проблема: красное вычислить нельзя — для него нужна сама p(x).",
+  v: "Картинка: жёлтая заливка = где сейчас копится штраф (разница стрелок)², умноженная на плотность. Крути ψ — жёлтого меньше там, где стрелки совпали.",
+  mode: "diff"},
+ {f: "J = \\tfrac12\\!\\int\\! p\\,\\psi^2 dx \\;-\\; \\int\\! p\\,\\psi\\,\\partial_x\\log p\\,dx \\;+\\; \\underbrace{\\tfrac12\\!\\int\\! p\\,(\\partial_x\\log p)^2 dx}_{\\text{константа, выкинули}}",
+  m: "Раскрыли квадрат — одно изменение. Третье слагаемое не зависит от модели: на поиск минимума не влияет, выкидываем. Осталась одна плохая часть — средняя, в ней всё ещё неизвестный score.",
+  v: "Жёлтая заливка распалась на две: зелёная (штраф за размер модели, считается легко) и оранжевая (перекрёстный член — там сидит неизвестное красное).",
+  mode: "split"},
+ {f: "\\int p\\,\\psi\\,\\partial_x\\log p\\,dx = \\int \\psi(x)\\, p'(x)\\, dx",
+  m: "Одно изменение: p·∂log p = p·(p'/p) = p'. Логарифм съел деление на p — неизвестный score превратился в наклон самой плотности. Всё ещё не знаем p', но форма стала «функция × производная» — это заготовка для следующего шага.",
+  v: "Оранжевая площадь перерисована: теперь это ψ(x), взвешенная НАКЛОНОМ серой кривой (где p растёт — плюс, где падает — минус). Это та же самая площадь, что и была, — проверь глазами: она не изменилась.",
+  mode: "slope"},
+ {f: "\\int \\psi\\, p'\\, dx \\;=\\; \\big[\\psi\\,p\\big]_{-\\infty}^{\\infty} - \\int \\psi'(x)\\,p(x)\\,dx \\;=\\; -\\int \\psi'\\,p\\,dx",
+  m: "Интегрирование по частям — производная перекинута с p (которую не знаем) на ψ (которая наша, дифференцируй сколько хочешь). Граничный член умер, потому что плотность на бесконечности — ноль.",
+  v: "Смысловой момент всего доказательства: оранжевая площадь «наклон p × ψ» на глазах равна площади «наклон ψ × p» со знаком минус. Картинка показывает обе — они зеркальны. Неизвестное красное больше не нужно НИГДЕ.",
+  mode: "parts"},
+ {f: "J = \\mathbb{E}_{x\\sim\\text{данные}}\\Big[\\tfrac12\\,\\psi(x)^2 + \\psi'(x)\\Big] + \\text{const}",
+  m: "Собрали обратно. Внутри матожидания — только наша модель и её производная; вместо интеграла с p — среднее по сэмплам данных. Учим сеть, никогда не узнав ни p, ни нормировочную константу.",
+  v: "Финальная картинка: штраф в каждой точке = ½ψ² + ψ′, взвешенный плотностью сэмплов (точки внизу). Крути ψ: минимум ровно там, где синие стрелки легли на красные — хотя красных в формуле уже нет.",
+  mode: "final"}
+];
+let step = 0;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const W = 1600, H = 560, X0 = -4, X1 = 4;
+const px = x => (x - X0)/(X1 - X0)*W;
+function p(x){ return 0.55*Math.exp(-((x+1.3)**2)/0.7) + 0.45*Math.exp(-((x-1.5)**2)/1.1); }
+function dp(x){ const h=1e-4; return (p(x+h)-p(x-h))/(2*h); }
+function score(x){ return dp(x)/p(x); }
+function psi(x){ const w = document.getElementById('w').value/20; return -x + w*0.3*Math.sin(1.3*x) + (w-0.5)*0.12; }
+function dpsi(x){ const h=1e-4; return (psi(x+h)-psi(x-h))/(2*h); }
+const Ybase = 430, S = 300;
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const mode = STEPS[step].mode;
+  // density
+  ctx.beginPath(); ctx.moveTo(0, Ybase);
+  for(let i=0;i<=400;i++){ const x = X0+(X1-X0)*i/400; ctx.lineTo(px(x), Ybase - p(x)*S); }
+  ctx.lineTo(W, Ybase); ctx.closePath();
+  ctx.fillStyle = '#eceae2'; ctx.fill(); ctx.strokeStyle='#9a917c'; ctx.stroke();
+  // shaded penalty areas per mode
+  for(let i=0;i<200;i++){
+    const x = X0+(X1-X0)*(i+0.5)/200, wpx = W/200;
+    let cols = [];
+    if(mode==='diff') cols = [['rgba(240,200,60,', 0.5*p(x)*(psi(x)-score(x))**2]];
+    if(mode==='split') cols = [['rgba(122,155,94,', 0.5*p(x)*psi(x)**2], ['rgba(230,140,60,', -p(x)*psi(x)*score(x)]];
+    if(mode==='slope') cols = [['rgba(230,140,60,', -psi(x)*dp(x)]];
+    if(mode==='parts') cols = [['rgba(230,140,60,', -psi(x)*dp(x)], ['rgba(122,79,163,', dpsi(x)*p(x)]];
+    if(mode==='final') cols = [['rgba(240,200,60,', p(x)*(0.5*psi(x)**2 + dpsi(x)) + 0.7*p(x)]];
+    let up = 0, dn = 0;
+    for(const [c, v] of cols){
+      const hpx = Math.max(-140, Math.min(140, v*90));
+      ctx.fillStyle = c + '0.55)';
+      if(hpx >= 0){ ctx.fillRect(px(x)-wpx/2, Ybase - p(x)*S - up - hpx, wpx, hpx); up += hpx; }
+      else { ctx.fillRect(px(x)-wpx/2, Ybase + dn, wpx, -hpx); dn += -hpx; }
+    }
+  }
+  // arrows: true score (red) and model (blue)
+  for(let i=1;i<16;i++){
+    const x = X0+(X1-X0)*i/16;
+    arrow(px(x), Ybase - p(x)*S - 14, score(x), '#c9403f');
+    arrow(px(x), Ybase + 46, psi(x), '#3d6bb0');
+  }
+  // samples
+  ctx.fillStyle = '#6b6least'; ctx.fillStyle = '#6b6455';
+  let seed = 42;
+  for(let i=0;i<70;i++){
+    seed = (seed*16807)%2147483647; const u = seed/2147483647;
+    const x = u<0.55 ? -1.3+Math.sqrt(0.35)*gauss(seed) : 1.5+Math.sqrt(0.55)*gauss(seed*7);
+    ctx.beginPath(); ctx.arc(px(x), Ybase+18+((i*37)%12), 2.3, 0, 7); ctx.fill();
+  }
+  ctx.fillStyle='#7a7466'; ctx.font='13px sans-serif';
+  ctx.fillText('красное — настоящий score (недоступен)', 20, 24);
+  ctx.fillText('синее — модель ψ', 20, 44);
+}
+function gauss(s){ let a=(s%1000)/1000, b=((s*7)%1000)/1000; return Math.sqrt(-2*Math.log(a+1e-9))*Math.cos(6.283*b); }
+function arrow(x, y, v, col){
+  const L = Math.max(-46, Math.min(46, v*18));
+  ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x+L, y); ctx.stroke();
+  const s = Math.sign(L)||1;
+  ctx.beginPath(); ctx.moveTo(x+L, y); ctx.lineTo(x+L-6*s, y-4); ctx.lineTo(x+L-6*s, y+4); ctx.closePath(); ctx.fill();
+  ctx.lineWidth = 1;
+}
+function go(d){ step = Math.max(0, Math.min(STEPS.length-1, step+d)); show(); }
+function show(){
+  const s = STEPS[step];
+  katex.render(s.f, document.getElementById('formula'), {displayMode:true, throwOnError:false});
+  document.getElementById('meaning').innerHTML = '<b>алгебра:</b> ' + s.m;
+  document.getElementById('vizmeaning').innerHTML = '<b>что видно:</b> ' + s.v;
+  document.getElementById('ind').textContent = `шаг ${step+1} / ${STEPS.length}`;
+  document.getElementById('prev').disabled = step===0;
+  document.getElementById('next').disabled = step===STEPS.length-1;
+  draw();
+}
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Research Tree</title>
+<style>
+ body{margin:0 auto;max-width:760px;font:15px/1.6 -apple-system,system-ui,sans-serif;background:#fdfcf9;color:#20222a;padding:34px 20px}
+ h1{font-size:22px;margin:0 0 18px}
+ a.card{display:block;border:1px solid #e2dcc9;border-radius:12px;background:#fff;padding:12px 16px;margin:12px 0;text-decoration:none;color:inherit}
+ a.card:hover{border-color:#c9b98a}
+ a.card b{color:#8a4b1f} a.card .d{font-size:13.5px;color:#5e5a4e;margin-top:2px}
+ h2{font-size:14px;color:#7a7466;text-transform:uppercase;letter-spacing:.06em;margin:26px 0 4px}
+ .paper{display:flex;gap:10px;align-items:baseline;padding:7px 4px;border-bottom:1px solid #f0ece0;font-size:14px}
+ .paper .y{color:#a89f8a;font-size:12px;min-width:38px}
+ .paper a{color:#3d6bb0;text-decoration:none;font-size:12px;margin-left:6px}
+ .paper .t{flex:1}
+</style>
+</head>
+<body>
+<h1>Research Tree</h1>
+
+<a class="card" href="atlas.html"><b>Атлас</b><div class="d">Проблемы поля и их решения из всех разобранных статей.</div></a>
+<a class="card" href="facets.html"><b>Линия решений</b><div class="d">Одна статья по осям; линзы; семейства.</div></a>
+<a class="card" href="citetree.html"><b>Дерево цитирований</b><div class="d">Хронология по цитированию от статьи-сида.</div></a>
+
+<h2>Разобранные статьи</h2>
+<div id="papers"></div>
+
+<h2>Новая статья</h2>
+<a class="card" href="https://github.com/" onclick="return false" style="cursor:default"><b>/paper-explainer &lt;arxiv id | pdf&gt;</b><div class="d">Команда в Claude Code из корня проекта — декомпозиция, глубокий разбор, дерево цитирований. Подробности в README.md.</div></a>
+
+<script>
+const ROOT = (typeof location!=='undefined' && String(location.protocol).startsWith('http')) ? '..' : 'http://localhost:8787';
+(async()=>{
+  try{
+    const idx = await (await fetch(ROOT+'/data/papers-index.json?'+Date.now(),{cache:'no-store'})).json();
+    document.getElementById('papers').innerHTML = idx.papers.map(p=>`
+      <div class="paper"><span class="y">${p.year||''}</span><span class="t">${p.title}</span>
+        <a href="facets.html">оси</a>
+        ${p.deep?`<a href="${ROOT}/${p.deep}">разбор</a>`:''}
+        ${p.card?`<a href="${ROOT}/${p.card}">json</a>`:''}
+      </div>`).join('');
+  }catch(e){ document.getElementById('papers').textContent = 'нет данных: '+e; }
+})();
+</script>
+</body>
+</html>

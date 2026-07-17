@@ -1,0 +1,57 @@
+{
+ "slug": "towards-monosemanticity-sae",
+ "title": "Towards Monosemanticity: SAE (Bricken et al. 2023)",
+ "year": 2023,
+ "provenance": "DEMO-карточка: собрана вручную для демонстрации линз, не авто-экстракция",
+ "one_liner": "Активации LLM раскладываются разреженным автоэнкодером на моносемантичные фичи.",
+ "choices": [
+  {
+   "axis": "problem",
+   "instance_id": "polysemanticity",
+   "params": "",
+   "why": "нейроны непригодны как атомы интерпретации",
+   "quote": "",
+   "final": true
+  },
+  {
+   "axis": "object",
+   "instance_id": "mlp-activations",
+   "params": "512-нейронный MLP одного слоя, миллиарды токенов",
+   "why": "",
+   "quote": "",
+   "final": true
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "sae-dictionary-decomposition",
+   "params": "словарь 4096–131k фич (8–256× overcomplete)",
+   "why": "суперпозиция ⇒ фич больше, чем нейронов ⇒ нужен overcomplete базис",
+   "quote": "",
+   "final": true
+  },
+  {
+   "axis": "training",
+   "instance_id": "l1-sparsity-loss",
+   "params": "λ подбирается по L0≈10–100 активных фич/токен",
+   "why": "unjustified formal choice -> research gap: λ выбирают по ощущению интерпретируемости",
+   "quote": "",
+   "final": true
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "human-interp-scoring",
+   "params": "",
+   "why": "формальной метрики интерпретируемости нет — используют людей",
+   "quote": "",
+   "final": true
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "linear-representation-hypothesis",
+   "params": "",
+   "why": "",
+   "quote": "",
+   "final": true
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "slug": "uniformity-rethink-2024",
+ "title": "Rethinking the Uniformity Metric in Self-Supervised Learning",
+ "year": 2024,
+ "venue": "ICLR 2024",
+ "one_liner": "Identifies limitations of prior uniformity metric and proposes a new metric based on Wasserstein distance that satisfies four principled properties.",
+ "symbols": {
+  "m": "embedding dimension",
+  "n": "number of instances/samples",
+  "D": "set of learned representations {z1, ..., zn}",
+  "Z": "random variable from isotropic Gaussian N(0, σ²I_m)",
+  "Y": "normalized version Z/||Z||_2 on unit hypersphere",
+  "t": "temperature parameter for Gaussian potential",
+  "μ": "mean of representation distribution",
+  "Σ": "covariance matrix of representation distribution",
+  "μ_hat": "sample mean estimator",
+  "Σ_hat": "sample covariance estimator",
+  "α_t": "time-dependent weight for auxiliary loss",
+  "L_U": "Wang & Isola uniformity loss (baseline)",
+  "W_2": "quadratic Wasserstein distance-based uniformity loss (proposed)",
+  "L_A": "alignment loss between positive pairs",
+  "η": "proportion of zero-valued coordinates (dimensional collapse ratio)"
+ },
+ "choices": [
+  {
+   "axis": "problem",
+   "instance_id": "gaussian-potential-uniformity-metric-limitations",
+   "final": true,
+   "params": {},
+   "why": "The paper empirically and theoretically demonstrates that the Wang & Isola (2020) uniformity metric based on log of average pairwise Gaussian potential has fundamental limitations in detecting dimensional collapse and feature redundancy.",
+   "quote": "Surprisingly, we find that the uniformity metric proposed by Wang & Isola (2020) fails to satisfy the majority of these properties. Specifically, their metric is sensitive to sample replications, and can not account for feature redundancy and dimensional collapse correctly."
+  },
+  {
+   "axis": "object",
+   "instance_id": "learned-feature-representations-on-hypersphere",
+   "final": true,
+   "params": {
+    "space": "unit hypersphere S^(m-1)",
+    "normalization": "ℓ2 unit norm"
+   },
+   "why": "The paper analyzes how self-supervised learning methods produce feature embeddings distributed on a hypersphere, and whether they maintain sufficient uniformity and information.",
+   "quote": "feature vectors should be roughly uniformly distributed on the unit hypersphere S^(m−1), preserving as much information of the data as possible"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "gaussian-hypersphere-approximation",
+   "final": false,
+   "params": {
+    "theorem": 2,
+    "approximation": "Z/(σ√m) ~ N(0, I_m/m) approximates Z/||Z||_2 distribution",
+    "convergence": "W_2(Y_i, Ŷ_i) → 0 as m → ∞"
+   },
+   "why": "Theorem 2 establishes that a Gaussian distribution N(0, I_m/m) asymptotically approximates the coordinate-wise distribution of normalized uniform spherical points, enabling closed-form computation of Wasserstein distance.",
+   "quote": "the quadratic Wasserstein distance between Y_i and Ŷ_i converges to zero as m → ∞"
+  },
+  {
+   "axis": "mechanism",
+   "instance_id": "wasserstein-distance-uniformity-metric",
+   "final": true,
+   "params": {
+    "formula": "W_2 = sqrt(||μ̂||²_2 + 1 + tr(Σ̂) - 2√m tr(Σ̂^(1/2)))",
+    "target_distribution": "N(0, I_m/m)",
+    "properties_satisfied": [
+     "instance-permutation-invariant",
+     "instance-cloning-invariant",
+     "feature-cloning-decreasing",
+     "feature-baby-decreasing"
+    ]
+   },
+   "why": "By adopting a Gaussian hypothesis for learned representations and using the closed-form quadratic Wasserstein distance between two Gaussian distributions (Lemma 1), the paper derives a computationally efficient uniformity metric that satisfies all four desired properties.",
+   "quote": "the quadratic Wasserstein distance can be easily computed using the population mean and covariance of the representations"
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "instance-permutation-constraint",
+   "final": false,
+   "params": {
+    "property_number": 1,
+    "mathematical_form": "U(π(D)) = U(D) for any permutation π"
+   },
+   "why": "Invariance to instance permutation ensures the uniformity metric is a function only of the distribution, not the labeling order of samples.",
+   "quote": "an effective uniformity metric should be invariant to the permutation of instances, as the distribution of representations should not be affected by permutations"
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "instance-cloning-constraint",
+   "final": false,
+   "params": {
+    "property_number": 2,
+    "mathematical_form": "U(D ⊎ D) = U(D) for instance cloning"
+   },
+   "why": "Invariance to duplicating instances ensures the metric depends only on the underlying distribution, not on sample multiplicity or replication.",
+   "quote": "an effective uniformity metric should be invariant to instance clones, as instance cloning does not vary the distribution of representations"
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "feature-cloning-constraint",
+   "final": false,
+   "params": {
+    "property_number": 3,
+    "mathematical_form": "U(D ⊕ D) < U(D) when features are duplicated",
+    "interpretation": "dimensional collapse indicator"
+   },
+   "why": "Metric must strictly decrease when each feature is replicated, signaling redundancy and loss of effective dimensionality.",
+   "quote": "an effective uniformity metric should strictly decrease as feature-level cloning for each instance occurs, as this duplication introduces redundancy, which corresponds to dimensional collapse"
+  },
+  {
+   "axis": "formalism",
+   "instance_id": "feature-baby-constraint",
+   "final": true,
+   "params": {
+    "property_number": 4,
+    "mathematical_form": "U(D ⊕ 0^k) < U(D) when null features are added",
+    "interpretation": "dimensional collapse from unused dimensions"
+   },
+   "why": "Metric must strictly decrease when uninformative null features are added, as these introduce unused dimensions representing collapse.",
+   "quote": "an effective uniformity metric should strictly decrease with the addition of constant features for each instance, as this introduces uninformative and thus redundant features, which again corresponds to dimensional collapse"
+  },
+  {
+   "axis": "training",
+   "instance_id": "wasserstein-uniformity-auxiliary-loss",
+   "final": true,
+   "params": {
+    "integration_method": "add -W_2 as auxiliary loss term",
+    "weighting": "α_t controls contribution relative to primary loss",
+    "baseline_comparison": "compared against adding L_U as auxiliary"
+   },
+   "why": "Integrating the proposed Wasserstein metric as an auxiliary penalty loss within existing self-supervised methods (MoCo v2, BYOL, BarlowTwins, Zero-CL) consistently improves downstream accuracy by better preventing dimensional collapse.",
+   "quote": "integrating this new metric as an auxiliary loss within existing self-supervised learning methods effectively mitigates dimensional collapse and consistently improves their performance on downstream tasks"
+  },
+  {
+   "axis": "training",
+   "instance_id": "linear-decay-weight-schedule",
+   "final": false,
+   "params": {
+    "formula": "α_t = α_max - t(α_max - α_min)/T",
+    "components": {
+     "t": "current epoch",
+     "T": "maximum epochs",
+     "α_max": "maximum weight (model-specific, 0.2-30.0)",
+     "α_min": "minimum weight (model-specific, 0.0-30.0)"
+    }
+   },
+   "why": "Linear decay scheduling allows the auxiliary uniformity loss to guide early training (when collapse risk is highest) then gradually fade, avoiding conflict with alignment objectives late in training.",
+   "quote": "we propose using linear decay to weight the Wasserstein uniformity loss during training. This is achieved by setting α_t = α_max − (α_max − α_min)t/T"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "theorem-1-baseline-metric-violations",
+   "final": false,
+   "params": {
+    "statement": "Existing metric -L_U satisfies Property 1 (IPC) but violates Properties 2 (ICC), 3 (FCC), 4 (FBC)",
+    "implications": [
+     "sensitive to sample replications",
+     "cannot detect feature redundancy",
+     "cannot detect dimensional collapse"
+    ]
+   },
+   "why": "Theorem 1 provides formal proof that the Wang & Isola metric has critical flaws in property satisfaction, establishing need for a new metric.",
+   "quote": "The uniformity metric −L_U satisfies Property 1, but violates Properties 2, 3, and 4."
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "theorem-2-wasserstein-approximation-convergence",
+   "final": false,
+   "params": {
+    "convergence_rate": "O(1/m) asymptotic",
+    "distribution_pair": [
+     "uniform spherical coordinates Y_i",
+     "Gaussian approximation Ŷ_i ~ N(0, 1/m)"
+    ],
+    "metric": "quadratic Wasserstein distance W_2"
+   },
+   "why": "Theorem 2 justifies the Gaussian approximation used for tractable computation by proving asymptotic equivalence on the Wasserstein metric, which is central to deriving the closed-form loss.",
+   "quote": "the quadratic Wasserstein distance between Y_i and bY_i converges to zero as m → ∞"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "theorem-3-proposed-metric-all-properties",
+   "final": false,
+   "params": {
+    "statement": "Proposed metric -W_2 satisfies all four properties (IPC, ICC, FCC, FBC)",
+    "key_difference": "Unlike -L_U, correctly captures feature redundancy and dimensional collapse"
+   },
+   "why": "Theorem 3 proves that the Wasserstein distance-based metric overcomes all limitations of the baseline, establishing its theoretical superiority.",
+   "quote": "The uniformity metric −W_2 satisfies all four properties, that is, Properties 1–4."
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "synthetic-dimensional-collapse-sensitivity",
+   "final": true,
+   "params": {
+    "setup": "Sample from isotropic Gaussian, normalize to unit norm, zero out η proportion of coordinates",
+    "metric_1": "-L_U remains constant over η ∈ [0, 1]",
+    "metric_2": "-W_2 strictly decreases with η",
+    "datasets": [
+     "m ∈ {200, 500, 1000}"
+    ]
+   },
+   "why": "Synthetic experiments empirically validate the theoretical predictions: the proposed metric correctly detects varying degrees of dimensional collapse while the baseline metric is insensitive.",
+   "quote": "our proposed metric −W_2 effectively captures different collapse degrees, whereas −L_U remains almost unchanged even with 80% collapse (η = 80%), indicating that −L_U is insensitive to the degrees of dimensional collapse"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "cifar-downstream-accuracy-improvement",
+   "final": false,
+   "params": {
+    "datasets": [
+     "CIFAR-10",
+     "CIFAR-100"
+    ],
+    "models_tested": [
+     "MoCo v2",
+     "BYOL",
+     "BarlowTwins",
+     "Zero-CL"
+    ],
+    "evaluation_protocol": "linear evaluation on 500 pre-training epochs + 100 classifier epochs",
+    "metric": "Top-1 accuracy (Acc@1)"
+   },
+   "why": "Downstream task performance on standard benchmarks demonstrates practical benefit: adding -W_2 auxiliary loss consistently outperforms baseline and the old -L_U metric.",
+   "quote": "incorporating W_2 as an additional loss consistently yields superior performance compared to models without this loss or those with L_U as the additional term"
+  },
+  {
+   "axis": "evidence",
+   "instance_id": "singular-value-spectra-dimensional-collapse-analysis",
+   "final": false,
+   "params": {
+    "measurement": "singular values of covariance matrix of learned representations",
+    "dataset": "CIFAR-100",
+    "observation": "Adding -W_2 reduces collapsed (near-zero) singular values compared to baseline",
+    "visualization": "log scale eigenvalue plots"
+   },
+   "why": "Singular value spectrum visualization provides geometric evidence that the proposed metric successfully mitigates dimensional collapse in learned representations.",
+   "quote": "the numbers of collapsed coordinates decrease to zeros in both cases; see Figure 7(b) and Figure 7(c). This verifies that our proposed uniformity loss W_2 can effectively address the dimensional collapse issue"
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "gaussian-distribution-hypothesis-representations",
+   "final": true,
+   "params": {
+    "assumption": "learned representations follow multivariate Gaussian N(μ, Σ)",
+    "justification": "enables closed-form computation of Wasserstein distance between representations and target distribution",
+    "validation": "empirical correlation analysis in Appendix E.1 shows isotropic Gaussian achieves maximum uniformity"
+   },
+   "why": "The Gaussian hypothesis is necessary for deriving the tractable closed-form metric formula (Eq. 8), though it is an approximation to the actual data distribution.",
+   "quote": "To facilitate computation, we adopt a Gaussian hypothesis for the learned representations and assume they follow N(μ, Σ)"
+  },
+  {
+   "axis": "assumption",
+   "instance_id": "unit-norm-representation-normalization",
+   "final": false,
+   "params": {
+    "normalization_type": "ℓ2 unit norm",
+    "preprocessing_step": "applied before metrics computation",
+    "canonical_form": "z_i / ||z_i||_2"
+   },
+   "why": "Unit normalization projects representations onto the unit hypersphere, which is the natural space for uniformity analysis and required for the uniform spherical distribution target.",
+   "quote": "In this paper, we always first normalize the representations to have unit ℓ2 norms."
+  }
+ ]
+}
