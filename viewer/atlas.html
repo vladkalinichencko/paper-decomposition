@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-store">
-<title>Атлас поля — одна конструкция</title>
+<title>Атлас поля</title>
+<link rel="stylesheet" href="style.css">
 <style>
- :root{--bg:#fdfcf9;--txt:#20222a;--dim:#7a7466;--red:#c9403f;--blue:#3d6bb0;--border:#e2dcc9}
- body{margin:0 auto;max-width:900px;font:15px/1.6 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--txt);padding:28px 20px 80px}
- h1{font-size:21px;margin:0 0 4px} .k{color:var(--dim);font-size:13px}
+ #content{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+ .k{color:var(--dim);font-size:13px}
  .problem{margin:26px 0 0;border:1px solid var(--border);border-radius:14px;background:#fff;overflow:hidden}
  .problem>header{padding:12px 18px;background:#faf6ec;border-bottom:1px solid var(--border)}
- .problem h2{margin:0;font-size:16px;color:#8a4b1f}
+ .problem h2{margin:0;font-size:18px;color:#8a4b1f;text-transform:none;letter-spacing:0}
  .problem .pdef{margin:4px 0 0;font-size:13.5px;color:#5e5a4e}
- .sol{padding:12px 18px;border-bottom:1px solid #f0ece0;display:grid;grid-template-columns:230px 1fr;gap:14px}
+ .sol{padding:14px 20px;border-bottom:1px solid #f0ece0;display:grid;grid-template-columns:250px 1fr;gap:16px;font-size:15.5px}
  .sol:last-child{border-bottom:none}
  .sol .name{font-weight:600;font-size:14px}
  .sol .name .fam{color:#7a4fa3;font-size:11px;font-weight:400}
  .papers{margin-top:5px;display:flex;gap:5px;flex-wrap:wrap}
  .chip{font-size:11px;background:#e9eef6;color:#2c4a75;border-radius:6px;padding:1px 7px}
- .sol .def{font-size:13.5px}
+ .sol .def{font-size:15px}
  .delta{margin-top:6px;font-size:13px}
  .delta .b{color:#a05b32}.delta .a{color:#1d7a4f}
  .ops{background:#f4f1e8;border-radius:8px;padding:6px 10px;margin-top:6px;font:11.5px/1.5 ui-monospace,monospace;white-space:pre-wrap;color:#4a4636}
@@ -28,7 +28,8 @@
 </style>
 </head>
 <body>
-<h1>Атлас: проблемы поля и кто их чем решил</h1>
+<div class="topbar"><a class="back" href="index.html">← все статьи</a><span class="title">Атлас поля</span></div>
+<div id="content">
 <div id="err"></div>
 <div id="atlas"></div>
 <script>
@@ -86,5 +87,6 @@ async function boot(){
 }
 boot();
 </script>
+</div>
 </body>
 </html>

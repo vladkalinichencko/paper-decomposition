@@ -32,10 +32,14 @@
 </style>
 </head>
 <body>
+<div class="topbar" style="position:sticky;top:0;background:#fdfcf9;border-bottom:1px solid #e2dcc9;padding:10px 22px;font:14px sans-serif;z-index:5"><a href="../viewer/paper.html?slug={{SLUG}}" style="color:#7a7466;text-decoration:none">← к статье</a></div>
 <div id="text">
 <h1>{{TITLE}}</h1>
 <!--
 ПРАВИЛА НАПОЛНЕНИЯ (см. .claude/skills/paper-explainer: SKILL.md + narrative-style.md + viz-catalog.md):
+- ТЕКСТ КАК В КНИГЕ: обычные связные абзацы <p>, а не набор цветных блоков; курсив/жирный —
+  только там, где акцент реально нужен; цветные блоки (.why/.gap/.task) — редкие исключения,
+  не строительный материал; шаги (.step) — только для настоящих цепочек вывода;
 - нарратив: термин появляется только после того, как текст создал потребность в нём;
 - каждый шаг вывода: <div class="step" data-viz="vN"><span class="n">K</span> ... <span class="delta">— изменение: ...</span></div>
   data-viz указывает id панели справа; КАЖДЫЙ содержательный пункт получает свою визуализацию;

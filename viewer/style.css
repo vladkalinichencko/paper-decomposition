@@ -1,0 +1,53 @@
+/* Research Tree — единый стиль всех страниц */
+:root{
+  --bg:#fdfcf9; --panel:#f6f3ea; --card:#fff;
+  --txt:#20222a; --dim:#7a7466; --accent:#8a4b1f;
+  --red:#c9403f; --blue:#3d6bb0; --green:#1d7a4f; --brown:#a05b32;
+  --border:#e2dcc9; --border-strong:#c9b98a;
+}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+
+/* верхняя навигация — одинаковая везде */
+.topbar{display:flex;gap:14px;align-items:baseline;padding:14px 22px;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:5}
+.topbar a.back{color:var(--dim);text-decoration:none;font-size:14px;white-space:nowrap}
+.topbar a.back:hover{color:var(--accent)}
+.topbar .title{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.wrap{max-width:720px;margin:0 auto;padding:36px 20px}
+h1{font-size:26px;margin:0 0 24px}
+h2{font-size:14px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:32px 0 8px}
+
+.card{display:block;border:1px solid var(--border);border-radius:14px;background:var(--card);padding:16px 20px;margin:12px 0;text-decoration:none;color:inherit;font-size:16px}
+a.card:hover{border-color:var(--border-strong)}
+.card b{color:var(--accent)}
+.card .d{font-size:14px;color:var(--dim);margin-top:3px}
+.card.off{opacity:.45;pointer-events:none}
+
+input[type=text],input:not([type]){padding:13px 16px;border:1px solid var(--border);border-radius:12px;font-size:16px;background:var(--card);color:inherit;width:100%}
+button{padding:13px 26px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+select{background:var(--card);color:var(--txt);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:15px}
+label{color:var(--dim);font-size:15px}
+
+.err{color:#a33332;font-size:14px;white-space:pre-wrap}
+
+/* боковая панель деталей (facets) */
+.sidepanel{width:420px;border-left:1px solid var(--border);padding:20px 22px;overflow:auto;background:var(--panel);font-size:15.5px;display:none}
+.sidepanel.open{display:block}
+.sidepanel h3{margin:2px 0 10px;font-size:19px}
+.sidepanel .k{color:var(--dim);font-size:13.5px}
+.sidepanel .field{margin:12px 0}
+.sidepanel .quote{font-style:italic;color:#5e5a4e;border-left:2px solid var(--red);padding-left:10px}
+.sidepanel .mgap{background:#fbeee6;border-left:3px solid var(--red);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14.5px}
+.sidepanel code,.sidepanel pre{background:#ece7d8;border-radius:6px;font-size:13.5px}
+.sidepanel pre{padding:10px 12px;line-height:1.55;overflow-x:auto}
+.sidepanel details summary{cursor:pointer;color:var(--dim);font-size:14px}
+.lensbox{background:#f1eafa;border-left:3px solid #7a4fa3;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px}
+.lensbox table{font-size:14px;border-collapse:collapse;margin:8px 0}
+.lensbox td{padding:3px 10px 3px 0;vertical-align:top}
+.lensbox td:first-child{color:#7a4fa3;white-space:nowrap}
+
+/* список статей (история) */
+a.paper{display:block;padding:14px 20px;margin:10px 0;border:1px solid var(--border);border-radius:14px;background:var(--card);text-decoration:none;color:inherit;font-size:16px}
+a.paper:hover{border-color:var(--border-strong)}

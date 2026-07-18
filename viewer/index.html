@@ -4,13 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-store">
 <title>Research Tree</title>
+<link rel="stylesheet" href="style.css">
 <style>
- body{margin:0 auto;max-width:680px;font:15px/1.6 -apple-system,system-ui,sans-serif;background:#fdfcf9;color:#20222a;padding:44px 20px}
- h1{font-size:24px;margin:0 0 22px}
+ body{max-width:680px;margin:0 auto;padding:44px 20px}
  #inbox{display:flex;gap:8px}
- #arxiv{flex:1;padding:11px 14px;border:1px solid #e2dcc9;border-radius:10px;font-size:15px;background:#fff;color:inherit}
- #go{padding:11px 22px;border:none;border-radius:10px;background:#8a4b1f;color:#fff;font-size:15px;cursor:pointer}
- #go:disabled{opacity:.5;cursor:default}
+ #arxiv{flex:1}
  #progress{margin:18px 0;display:none;border:1px solid #e2dcc9;border-radius:12px;background:#fff;padding:14px 18px}
  .stg{display:flex;gap:10px;align-items:baseline;padding:6px 0;font-size:14px}
  .stg .ic{width:18px;text-align:center}
@@ -20,9 +18,6 @@
  .stg.error .det{color:#a33332}
  .spin{display:inline-block;width:11px;height:11px;border:2px solid #c9b98a;border-top-color:#8a4b1f;border-radius:50%;animation:r 0.8s linear infinite;vertical-align:-1px}
  @keyframes r{to{transform:rotate(360deg)}}
- h2{font-size:13px;color:#7a7466;text-transform:uppercase;letter-spacing:.06em;margin:34px 0 6px}
- a.paper{display:block;padding:12px 16px;margin:8px 0;border:1px solid #e2dcc9;border-radius:12px;background:#fff;text-decoration:none;color:inherit;font-size:14.5px}
- a.paper:hover{border-color:#c9b98a}
  #err{color:#a33332;font-size:13px;margin-top:8px}
 </style>
 </head>
@@ -30,7 +25,7 @@
 <h1>Research Tree</h1>
 
 <div id="inbox">
-  <input id="arxiv" placeholder="Ссылка на arXiv или номер (например 2011.10566)" onkeydown="if(event.key==='Enter')go()">
+  <input id="arxiv" placeholder="Ссылка: arXiv, OpenReview или прямой PDF" onkeydown="if(event.key==='Enter')go()">
   <button id="go" onclick="go()">Разобрать</button>
 </div>
 <div id="err"></div>

@@ -13,7 +13,7 @@ DATA MODEL (data/facets.json + data/cards/<slug>.json):
 - Merge: instances are canonical; aliases accumulate. Same slot + equivalent definition = same node.
 
 EXTRACTION PROMPT (codified; run via call_llm_json when backend available).
-HTML explainer generation lives in pipeline1.make_explainer_html — paused, rules kept there."""
+HTML-объяснитель делается по templates/deep-explainer-template.html (см. скилл paper-explainer)."""
 import json, os
 
 AXES = [

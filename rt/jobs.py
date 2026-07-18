@@ -19,10 +19,26 @@ def _slugify(t):
     s = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
     return s[:50].rsplit("-", 1)[0] if len(s) > 50 else s
 
+def _parse_source(raw):
+    """-> (kind, pdf_url, arxiv_id|None). Понимает arXiv, OpenReview, прямой PDF."""
+    r = raw.strip()
+    m = re.search(r"arxiv\.org/(?:abs|pdf|html)/([0-9]{4}\.[0-9]{4,5})", r) or \
+        re.fullmatch(r"(?:arXiv:)?([0-9]{4}\.[0-9]{4,5})(?:v\d+)?", r)
+    if m:
+        aid = m.group(1)
+        return "arxiv", f"https://arxiv.org/pdf/{aid}", aid
+    m = re.search(r"openreview\.net/(?:forum|pdf|attachment)\?id=([\w-]+)", r)
+    if m:
+        return "openreview", f"https://openreview.net/pdf?id={m.group(1)}", None
+    if r.lower().endswith(".pdf") and r.startswith("http"):
+        return "pdf", r, None
+    return None, None, None
+
 class Job:
     def __init__(self, arxiv):
         self.id = f"j{int(time.time())}"
-        self.arxiv = re.sub(r".*arxiv\.org/(?:abs|pdf|html)/", "", arxiv.strip()).replace("arXiv:", "").split("v")[0]
+        self.kind, self.pdf_url, self.arxiv = _parse_source(arxiv)
+        self.raw = arxiv.strip()
         self.state = {"id": self.id, "arxiv": self.arxiv, "title": None, "slug": None,
                       "started": time.time(), "done": False,
                       "stages": [{"id": s, "label": l, "eta_s": e, "status": "pending", "detail": ""}
@@ -48,26 +64,36 @@ class Job:
         try:
             # --- fetch ---
             self.set("fetch", "running")
-            pdf = f"/tmp/rt-{self.arxiv.replace('/','-')}.pdf"
-            urllib.request.urlretrieve(f"https://arxiv.org/pdf/{self.arxiv}", pdf)
+            if not self.pdf_url:
+                self.set("fetch", "error", "Не понял ссылку. Подойдёт: arxiv.org/..., openreview.net/forum?id=..., или прямой .pdf")
+                self.state["done"] = True; self._save(); return
+            pdf = f"/tmp/rt-{self.id}.pdf"
+            req = urllib.request.Request(self.pdf_url, headers={"User-Agent": "research-tree/0.1"})
+            open(pdf, "wb").write(urllib.request.urlopen(req, timeout=120).read())
             from extract import pdf_to_text
             text = pdf_to_text(pdf)
             title = None
-            try:
-                r = json.load(urllib.request.urlopen(
-                    f"https://api.openalex.org/works/https://doi.org/10.48550/arXiv.{self.arxiv}?mailto=rt@example.com", timeout=20))
-                title = r.get("title")
-            except Exception:
-                pass
-            title = title or text.strip().split("\n")[0][:90]
+            if self.arxiv:
+                try:
+                    r = json.load(urllib.request.urlopen(
+                        f"https://api.openalex.org/works/https://doi.org/10.48550/arXiv.{self.arxiv}?mailto=rt@example.com", timeout=20))
+                    title = r.get("title")
+                except Exception:
+                    pass
+            if not title:
+                head = [l.strip() for l in text.strip().split("\n") if len(l.strip()) > 12][:3]
+                title = " ".join(head)[:90] if head else self.raw[:90]
             slug = _slugify(title)
             self.state["title"], self.state["slug"] = title, slug
             open(f"{DATA}/paper-text-{slug}.txt", "w").write(text)
             self.set("fetch", "done", f"{len(text)//1000} тыс. знаков")
 
             # --- citegraph ---
-            self.set("citegraph", "running")
-            try:
+            if not self.arxiv:
+                self.set("citegraph", "skipped", "дерево цитирований пока строится только для arXiv-статей")
+            else:
+              self.set("citegraph", "running")
+              try:
                 r = subprocess.run([sys.executable, f"{RT}/snowball.py", self.arxiv, "1"],
                                    capture_output=True, text=True, timeout=600)
                 os.makedirs(f"{DATA}/citegraphs", exist_ok=True)
@@ -75,7 +101,7 @@ class Job:
                     os.replace(f"{DATA}/citegraph.json", f"{DATA}/citegraphs/{slug}.json")
                 last = (r.stdout.strip().splitlines() or ["?"])[-1]
                 self.set("citegraph", "done", last)
-            except Exception as e:
+              except Exception as e:
                 self.set("citegraph", "error", str(e)[:200])
 
             # --- decompose (LLM) ---
