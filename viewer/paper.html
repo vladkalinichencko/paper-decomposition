@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Статья</title>
+<style>
+ body{margin:0 auto;max-width:680px;font:15px/1.6 -apple-system,system-ui,sans-serif;background:#fdfcf9;color:#20222a;padding:44px 20px}
+ a.back{color:#7a7466;text-decoration:none;font-size:13px}
+ h1{font-size:21px;margin:8px 0 22px;line-height:1.35}
+ a.card{display:block;border:1px solid #e2dcc9;border-radius:12px;background:#fff;padding:14px 18px;margin:12px 0;text-decoration:none;color:inherit}
+ a.card:hover{border-color:#c9b98a}
+ a.card b{color:#8a4b1f}
+ a.card .d{font-size:13px;color:#7a7466;margin-top:2px}
+ a.card.off{opacity:.45;pointer-events:none}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← все статьи</a>
+<h1 id="title">…</h1>
+<div id="cards"></div>
+<script>
+const ROOT = (typeof location!=='undefined' && String(location.protocol).startsWith('http')) ? '..' : 'http://localhost:8787';
+(async()=>{
+  const slug = new URLSearchParams(location.search).get('slug');
+  const idx = await (await fetch(ROOT+'/data/papers-index.json?'+Date.now(), {cache:'no-store'})).json();
+  const p = idx.papers.find(x=>x.slug===slug) || {title: slug, slug};
+  document.getElementById('title').textContent = p.title;
+  document.title = p.title;
+  const cards = [
+    {href:`${ROOT}/data/${slug}.deep.html`, on:p.deep, t:'Глубокий разбор', d:'Текст слева, визуализации справа', offd:'ещё не создан'},
+    {href:`facets.html?paper=${slug}`, on:p.card, t:'Линия решений', d:'Статья по осям: проблема, механизм, обучение…', offd:'ещё не разложена по осям'},
+    {href:`citetree.html?slug=${slug}`, on:p.citegraph, t:'Дерево цитирований', d:'Хронология: на чём стоит и кто ссылается', offd:'ещё не построено'},
+    {href:`atlas.html`, on:true, t:'Атлас поля', d:'Эта статья среди решений общих проблем'},
+  ];
+  document.getElementById('cards').innerHTML = cards.map(c=>
+    `<a class="card${c.on?'':' off'}" href="${c.href}"><b>${c.t}</b><div class="d">${c.on?c.d:(c.offd||c.d)}</div></a>`).join('');
+})();
+</script>
+</body>
+</html>

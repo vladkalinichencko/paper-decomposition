@@ -5,44 +5,91 @@
 <meta http-equiv="Cache-Control" content="no-store">
 <title>Research Tree</title>
 <style>
- body{margin:0 auto;max-width:760px;font:15px/1.6 -apple-system,system-ui,sans-serif;background:#fdfcf9;color:#20222a;padding:34px 20px}
- h1{font-size:22px;margin:0 0 18px}
- a.card{display:block;border:1px solid #e2dcc9;border-radius:12px;background:#fff;padding:12px 16px;margin:12px 0;text-decoration:none;color:inherit}
- a.card:hover{border-color:#c9b98a}
- a.card b{color:#8a4b1f} a.card .d{font-size:13.5px;color:#5e5a4e;margin-top:2px}
- h2{font-size:14px;color:#7a7466;text-transform:uppercase;letter-spacing:.06em;margin:26px 0 4px}
- .paper{display:flex;gap:10px;align-items:baseline;padding:7px 4px;border-bottom:1px solid #f0ece0;font-size:14px}
- .paper .y{color:#a89f8a;font-size:12px;min-width:38px}
- .paper a{color:#3d6bb0;text-decoration:none;font-size:12px;margin-left:6px}
- .paper .t{flex:1}
+ body{margin:0 auto;max-width:680px;font:15px/1.6 -apple-system,system-ui,sans-serif;background:#fdfcf9;color:#20222a;padding:44px 20px}
+ h1{font-size:24px;margin:0 0 22px}
+ #inbox{display:flex;gap:8px}
+ #arxiv{flex:1;padding:11px 14px;border:1px solid #e2dcc9;border-radius:10px;font-size:15px;background:#fff;color:inherit}
+ #go{padding:11px 22px;border:none;border-radius:10px;background:#8a4b1f;color:#fff;font-size:15px;cursor:pointer}
+ #go:disabled{opacity:.5;cursor:default}
+ #progress{margin:18px 0;display:none;border:1px solid #e2dcc9;border-radius:12px;background:#fff;padding:14px 18px}
+ .stg{display:flex;gap:10px;align-items:baseline;padding:6px 0;font-size:14px}
+ .stg .ic{width:18px;text-align:center}
+ .stg .lbl{flex:0 0 auto}
+ .stg .det{color:#7a7466;font-size:12.5px}
+ .stg.running .lbl{color:#8a4b1f;font-weight:600}
+ .stg.error .det{color:#a33332}
+ .spin{display:inline-block;width:11px;height:11px;border:2px solid #c9b98a;border-top-color:#8a4b1f;border-radius:50%;animation:r 0.8s linear infinite;vertical-align:-1px}
+ @keyframes r{to{transform:rotate(360deg)}}
+ h2{font-size:13px;color:#7a7466;text-transform:uppercase;letter-spacing:.06em;margin:34px 0 6px}
+ a.paper{display:block;padding:12px 16px;margin:8px 0;border:1px solid #e2dcc9;border-radius:12px;background:#fff;text-decoration:none;color:inherit;font-size:14.5px}
+ a.paper:hover{border-color:#c9b98a}
+ #err{color:#a33332;font-size:13px;margin-top:8px}
 </style>
 </head>
 <body>
 <h1>Research Tree</h1>
 
-<a class="card" href="atlas.html"><b>Атлас</b><div class="d">Проблемы поля и их решения из всех разобранных статей.</div></a>
-<a class="card" href="facets.html"><b>Линия решений</b><div class="d">Одна статья по осям; линзы; семейства.</div></a>
-<a class="card" href="citetree.html"><b>Дерево цитирований</b><div class="d">Хронология по цитированию от статьи-сида.</div></a>
+<div id="inbox">
+  <input id="arxiv" placeholder="Ссылка на arXiv или номер (например 2011.10566)" onkeydown="if(event.key==='Enter')go()">
+  <button id="go" onclick="go()">Разобрать</button>
+</div>
+<div id="err"></div>
 
-<h2>Разобранные статьи</h2>
+<div id="progress"></div>
+
+<h2>История</h2>
 <div id="papers"></div>
-
-<h2>Новая статья</h2>
-<a class="card" href="https://github.com/" onclick="return false" style="cursor:default"><b>/paper-explainer &lt;arxiv id | pdf&gt;</b><div class="d">Команда в Claude Code из корня проекта — декомпозиция, глубокий разбор, дерево цитирований. Подробности в README.md.</div></a>
 
 <script>
 const ROOT = (typeof location!=='undefined' && String(location.protocol).startsWith('http')) ? '..' : 'http://localhost:8787';
-(async()=>{
+let JOB = localStorage.getItem('rt-job') || null;
+
+async function go(){
+  const v = document.getElementById('arxiv').value.trim();
+  if(!v) return;
+  document.getElementById('go').disabled = true;
+  document.getElementById('err').textContent = '';
   try{
-    const idx = await (await fetch(ROOT+'/data/papers-index.json?'+Date.now(),{cache:'no-store'})).json();
-    document.getElementById('papers').innerHTML = idx.papers.map(p=>`
-      <div class="paper"><span class="y">${p.year||''}</span><span class="t">${p.title}</span>
-        <a href="facets.html">оси</a>
-        ${p.deep?`<a href="${ROOT}/${p.deep}">разбор</a>`:''}
-        ${p.card?`<a href="${ROOT}/${p.card}">json</a>`:''}
-      </div>`).join('');
-  }catch(e){ document.getElementById('papers').textContent = 'нет данных: '+e; }
-})();
+    const r = await (await fetch(ROOT+'/api/process', {method:'POST', body: JSON.stringify({arxiv: v})})).json();
+    if(r.error) throw new Error(r.error);
+    JOB = r.job; localStorage.setItem('rt-job', JOB);
+    poll();
+  }catch(e){
+    document.getElementById('err').textContent = 'Не получилось: ' + e.message;
+    document.getElementById('go').disabled = false;
+  }
+}
+async function poll(){
+  if(!JOB) return;
+  let j;
+  try{ j = await (await fetch(ROOT+'/api/job/'+JOB, {cache:'no-store'})).json(); }
+  catch(e){ return; }
+  if(j.error){ JOB=null; localStorage.removeItem('rt-job'); return; }
+  const box = document.getElementById('progress');
+  box.style.display = 'block';
+  const eta = j.stages.filter(s=>s.status==='pending'||s.status==='running').reduce((a,s)=>a+s.eta_s,0);
+  box.innerHTML = `<b style="font-size:14px">${j.title || 'arXiv:'+j.arxiv}</b>
+    <span style="color:#7a7466;font-size:12.5px">${j.done ? '' : '· осталось ~' + Math.ceil(eta/60) + ' мин'}</span>` +
+    j.stages.map(s=>{
+      const ic = {pending:'○', running:'<span class="spin"></span>', done:'✓', error:'✕', skipped:'–'}[s.status];
+      return `<div class="stg ${s.status}"><span class="ic">${ic}</span><span class="lbl">${s.label}</span><span class="det">${s.detail||''}</span></div>`;
+    }).join('');
+  if(j.done){
+    document.getElementById('go').disabled = false;
+    if(j.slug) box.innerHTML += `<a class="paper" style="margin-top:10px" href="paper.html?slug=${j.slug}">Открыть разбор →</a>`;
+    JOB = null; localStorage.removeItem('rt-job');
+    loadHistory();
+  } else setTimeout(poll, 1200);
+}
+async function loadHistory(){
+  try{
+    const idx = await (await fetch(ROOT+'/data/papers-index.json?'+Date.now(), {cache:'no-store'})).json();
+    document.getElementById('papers').innerHTML = idx.papers.map(p=>
+      `<a class="paper" href="paper.html?slug=${p.slug}">${p.title}</a>`).join('') || '—';
+  }catch(e){ document.getElementById('papers').textContent = '—'; }
+}
+loadHistory();
+if(JOB) poll();
 </script>
 </body>
 </html>

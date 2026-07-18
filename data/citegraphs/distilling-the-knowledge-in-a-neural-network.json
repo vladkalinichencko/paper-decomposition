@@ -1,0 +1,843 @@
+{
+ "seed_arxiv": "1503.02531",
+ "nodes": {
+  "W1821462560": {
+   "title": "Distilling the Knowledge in a Neural Network",
+   "year": 2015,
+   "cites": 13987,
+   "oa_id": "W1821462560",
+   "depth": 0,
+   "seed": true
+  },
+  "W2163605009": {
+   "title": "ImageNet classification with deep convolutional neural networks",
+   "year": 2017,
+   "cites": 75715,
+   "oa_id": "W2163605009",
+   "depth": 1
+  },
+  "W2095705004": {
+   "title": "Dropout: a simple way to prevent neural networks from overfitting",
+   "year": 2014,
+   "cites": 34283,
+   "oa_id": "W2095705004",
+   "depth": 1
+  },
+  "W2160815625": {
+   "title": "Deep Neural Networks for Acoustic Modeling in Speech Recognition: The Shared Views of Four Research Groups",
+   "year": 2012,
+   "cites": 10344,
+   "oa_id": "W2160815625",
+   "depth": 1
+  },
+  "W2150884987": {
+   "title": "Adaptive Mixtures of Local Experts",
+   "year": 1991,
+   "cites": 5054,
+   "oa_id": "W2150884987",
+   "depth": 1
+  },
+  "W2168231600": {
+   "title": "Large Scale Distributed Deep Networks",
+   "year": 2012,
+   "cites": 2917,
+   "oa_id": "W2168231600",
+   "depth": 1
+  },
+  "W1534477342": {
+   "title": "Ensemble Methods in Machine Learning",
+   "year": 2000,
+   "cites": 7934,
+   "oa_id": "W1534477342",
+   "depth": 1
+  },
+  "W1904365287": {
+   "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+   "year": 2012,
+   "cites": 6658,
+   "oa_id": "W1904365287",
+   "depth": 1
+  },
+  "W2294370754": {
+   "title": "Model compression",
+   "year": 2006,
+   "cites": 2097,
+   "oa_id": "W2294370754",
+   "depth": 1
+  },
+  "W2402040300": {
+   "title": "Learning small-size DNN with output-distribution-based criteria",
+   "year": 2014,
+   "cites": 263,
+   "oa_id": "W2402040300",
+   "depth": 1
+  },
+  "W2531409750": {
+   "title": "Xception: Deep Learning with Depthwise Separable Convolutions",
+   "year": 2017,
+   "cites": 19096,
+   "oa_id": "W2531409750",
+   "depth": 1
+  },
+  "W2964309882": {
+   "title": "Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation",
+   "year": 2018,
+   "cites": 14619,
+   "oa_id": "W2964309882",
+   "depth": 1
+  },
+  "W2612445135": {
+   "title": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications",
+   "year": 2017,
+   "cites": 9901,
+   "oa_id": "W2612445135",
+   "depth": 1
+  },
+  "W2981731882": {
+   "title": "Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI",
+   "year": 2019,
+   "cites": 9236,
+   "oa_id": "W2981731882",
+   "depth": 1
+  },
+  "W2963125010": {
+   "title": "ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices",
+   "year": 2018,
+   "cites": 9079,
+   "oa_id": "W2963125010",
+   "depth": 1
+  },
+  "W2891503716": {
+   "title": "Peeking Inside the Black-Box: A Survey on Explainable Artificial Intelligence (XAI)",
+   "year": 2018,
+   "cites": 5926,
+   "oa_id": "W2891503716",
+   "depth": 1
+  },
+  "W2884367402": {
+   "title": "Object Detection With Deep Learning: A Review",
+   "year": 2019,
+   "cites": 5389,
+   "oa_id": "W2884367402",
+   "depth": 1
+  },
+  "W3159481202": {
+   "title": "Emerging Properties in Self-Supervised Vision Transformers",
+   "year": 2021,
+   "cites": 5079,
+   "oa_id": "W3159481202",
+   "depth": 1
+  },
+  "W2787091153": {
+   "title": "Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation",
+   "year": 2018,
+   "cites": 4669,
+   "oa_id": "W2787091153",
+   "depth": 1
+  },
+  "W2978017171": {
+   "title": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+   "year": 2019,
+   "cites": 4593,
+   "oa_id": "W2978017171",
+   "depth": 1
+  },
+  "W3035414587": {
+   "title": "GhostNet: More Features From Cheap Operations",
+   "year": 2020,
+   "cites": 4492,
+   "oa_id": "W3035414587",
+   "depth": 1
+  },
+  "W3100789280": {
+   "title": "Deep Reinforcement Learning: A Brief Survey",
+   "year": 2017,
+   "cites": 4333,
+   "oa_id": "W3100789280",
+   "depth": 1
+  },
+  "W2535690855": {
+   "title": "Membership Inference Attacks Against Machine Learning Models",
+   "year": 2017,
+   "cites": 4284,
+   "oa_id": "W2535690855",
+   "depth": 1
+  },
+  "W2996290406": {
+   "title": "UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation",
+   "year": 2019,
+   "cites": 4187,
+   "oa_id": "W2996290406",
+   "depth": 1
+  },
+  "W2604319603": {
+   "title": "Efficient Processing of Deep Neural Networks: A Tutorial and Survey",
+   "year": 2017,
+   "cites": 4054,
+   "oa_id": "W2604319603",
+   "depth": 1
+  },
+  "W2473930607": {
+   "title": "Learning without Forgetting",
+   "year": 2017,
+   "cites": 3875,
+   "oa_id": "W2473930607",
+   "depth": 1
+  },
+  "W2981852735": {
+   "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+   "year": 2019,
+   "cites": 3692,
+   "oa_id": "W2981852735",
+   "depth": 1
+  },
+  "W2798991696": {
+   "title": "Unsupervised Feature Learning via Non-parametric Instance Discrimination",
+   "year": 2018,
+   "cites": 3590,
+   "oa_id": "W2798991696",
+   "depth": 1
+  },
+  "W3034368386": {
+   "title": "Knowledge Distillation: A Survey",
+   "year": 2021,
+   "cites": 3541,
+   "oa_id": "W3034368386",
+   "depth": 1
+  },
+  "W2622826443": {
+   "title": "Deep Convolutional Neural Networks for Image Classification: A Comprehensive Review",
+   "year": 2017,
+   "cites": 3540,
+   "oa_id": "W2622826443",
+   "depth": 1
+  },
+  "W2765793020": {
+   "title": "Grad-CAM++: Generalized Gradient-Based Visual Explanations for Deep Convolutional Networks",
+   "year": 2018,
+   "cites": 3098,
+   "oa_id": "W2765793020",
+   "depth": 1
+  },
+  "W2788388592": {
+   "title": "Continual lifelong learning with neural networks: A review",
+   "year": 2019,
+   "cites": 3048,
+   "oa_id": "W2788388592",
+   "depth": 1
+  },
+  "W3030163527": {
+   "title": "Language Models are Few-Shot Learners",
+   "year": 2020,
+   "cites": 3029,
+   "oa_id": "W3030163527",
+   "depth": 1
+  },
+  "W2988916019": {
+   "title": "Deep Learning for Generic Object Detection: A Survey",
+   "year": 2019,
+   "cites": 2798,
+   "oa_id": "W2988916019",
+   "depth": 1
+  },
+  "W2966926453": {
+   "title": "Deformable ConvNets V2: More Deformable, Better Results",
+   "year": 2019,
+   "cites": 2682,
+   "oa_id": "W2966926453",
+   "depth": 1
+  },
+  "W2963466845": {
+   "title": "CheXpert: A Large Chest Radiograph Dataset with Uncertainty Labels and Expert Comparison",
+   "year": 2019,
+   "cites": 2589,
+   "oa_id": "W2963466845",
+   "depth": 1
+  },
+  "W2953070460": {
+   "title": "Mean teachers are better role models: Weight-averaged consistency\\n targets improve semi-supervised deep learning results",
+   "year": 2017,
+   "cites": 2532,
+   "oa_id": "W2953070460",
+   "depth": 1
+  },
+  "W2914237854": {
+   "title": "ICLabel: An automated electroencephalographic independent component classifier, dataset, and website",
+   "year": 2019,
+   "cites": 2342,
+   "oa_id": "W2914237854",
+   "depth": 1
+  },
+  "W2962843773": {
+   "title": "Revisiting Unreasonable Effectiveness of Data in Deep Learning Era",
+   "year": 2017,
+   "cites": 2299,
+   "oa_id": "W2962843773",
+   "depth": 1
+  },
+  "W3035160371": {
+   "title": "Self-Training With Noisy Student Improves ImageNet Classification",
+   "year": 2020,
+   "cites": 2286,
+   "oa_id": "W3035160371",
+   "depth": 1
+  },
+  "W2951934944": {
+   "title": "Opportunities and obstacles for deep learning in biology and medicine",
+   "year": 2018,
+   "cites": 2269,
+   "oa_id": "W2951934944",
+   "depth": 1
+  },
+  "W3121523901": {
+   "title": "Tokens-to-Token ViT: Training Vision Transformers from Scratch on ImageNet",
+   "year": 2021,
+   "cites": 2262,
+   "oa_id": "W3121523901",
+   "depth": 1
+  },
+  "W3195577433": {
+   "title": "On the Opportunities and Risks of Foundation Models",
+   "year": 2021,
+   "cites": 2223,
+   "oa_id": "W3195577433",
+   "depth": 1
+  },
+  "W2786808285": {
+   "title": "Deep visual domain adaptation: A survey",
+   "year": 2018,
+   "cites": 2194,
+   "oa_id": "W2786808285",
+   "depth": 1
+  },
+  "W4386047745": {
+   "title": "Run, Don't Walk: Chasing Higher FLOPS for Faster Neural Networks",
+   "year": 2023,
+   "cites": 2110,
+   "oa_id": "W4386047745",
+   "depth": 1
+  },
+  "W3149839747": {
+   "title": "Ensemble deep learning: A review",
+   "year": 2022,
+   "cites": 2073,
+   "oa_id": "W3149839747",
+   "depth": 1
+  },
+  "W2962700793": {
+   "title": "Threat of Adversarial Attacks on Deep Learning in Computer Vision: A Survey",
+   "year": 2018,
+   "cites": 2054,
+   "oa_id": "W2962700793",
+   "depth": 1
+  },
+  "W2964303497": {
+   "title": "Machine Learning Interpretability: A Survey on Methods and Metrics",
+   "year": 2019,
+   "cites": 1780,
+   "oa_id": "W2964303497",
+   "depth": 1
+  },
+  "W2620998106": {
+   "title": "Deep Mutual Learning",
+   "year": 2018,
+   "cites": 1767,
+   "oa_id": "W2620998106",
+   "depth": 1
+  },
+  "W2963178695": {
+   "title": "Adversarial Examples: Attacks and Defenses for Deep Learning",
+   "year": 2019,
+   "cites": 1754,
+   "oa_id": "W2963178695",
+   "depth": 1
+  },
+  "W2746600820": {
+   "title": "ZOO",
+   "year": 2017,
+   "cites": 1752,
+   "oa_id": "W2746600820",
+   "depth": 1
+  },
+  "W2626967530": {
+   "title": "On Calibration of Modern Neural Networks",
+   "year": 2017,
+   "cites": 1738,
+   "oa_id": "W2626967530",
+   "depth": 1
+  },
+  "W3215769467": {
+   "title": "Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields",
+   "year": 2022,
+   "cites": 1688,
+   "oa_id": "W3215769467",
+   "depth": 1
+  },
+  "W3176923149": {
+   "title": "Text Data Augmentation for Deep Learning",
+   "year": 2021,
+   "cites": 1684,
+   "oa_id": "W3176923149",
+   "depth": 1
+  },
+  "W2966284335": {
+   "title": "AutoML: A survey of the state-of-the-art",
+   "year": 2020,
+   "cites": 1674,
+   "oa_id": "W2966284335",
+   "depth": 1
+  },
+  "W3105966348": {
+   "title": "TinyBERT: Distilling BERT for Natural Language Understanding",
+   "year": 2020,
+   "cites": 1661,
+   "oa_id": "W3105966348",
+   "depth": 1
+  },
+  "W2739879705": {
+   "title": "A Gift from Knowledge Distillation: Fast Optimization, Network Minimization and Transfer Learning",
+   "year": 2017,
+   "cites": 1649,
+   "oa_id": "W2739879705",
+   "depth": 1
+  },
+  "W4288083516": {
+   "title": "The Open Images Dataset V4: Unified image classification, object detection, and visual relationship detection at scale",
+   "year": 2018,
+   "cites": 1634,
+   "oa_id": "W4288083516",
+   "depth": 1
+  },
+  "W2962369866": {
+   "title": "Unsupervised Data Augmentation for Consistency Training",
+   "year": 2019,
+   "cites": 1623,
+   "oa_id": "W2962369866",
+   "depth": 1
+  },
+  "W3030364939": {
+   "title": "A continual learning survey: Defying forgetting in classification tasks",
+   "year": 2021,
+   "cites": 1608,
+   "oa_id": "W3030364939",
+   "depth": 1
+  },
+  "W2963140444": {
+   "title": "Relational Knowledge Distillation",
+   "year": 2019,
+   "cites": 1596,
+   "oa_id": "W2963140444",
+   "depth": 1
+  },
+  "W4366262984": {
+   "title": "Explainable Artificial Intelligence (XAI): What we know and what is left to attain Trustworthy Artificial Intelligence",
+   "year": 2023,
+   "cites": 1568,
+   "oa_id": "W4366262984",
+   "depth": 1
+  },
+  "W2963855133": {
+   "title": "Bag of Tricks for Image Classification with Convolutional Neural Networks",
+   "year": 2019,
+   "cites": 1558,
+   "oa_id": "W2963855133",
+   "depth": 1
+  },
+  "W3011574394": {
+   "title": "Pre-trained models for natural language processing: A survey",
+   "year": 2020,
+   "cites": 1503,
+   "oa_id": "W3011574394",
+   "depth": 1
+  },
+  "W2951970475": {
+   "title": "Temporal Ensembling for Semi-Supervised Learning",
+   "year": 2016,
+   "cites": 1502,
+   "oa_id": "W2951970475",
+   "depth": 1
+  },
+  "W2960833983": {
+   "title": "Deep Learning With Edge Computing: A Review",
+   "year": 2019,
+   "cites": 1457,
+   "oa_id": "W2960833983",
+   "depth": 1
+  },
+  "W2962814013": {
+   "title": "Convergence of Edge Computing and Deep Learning: A Comprehensive Survey",
+   "year": 2020,
+   "cites": 1454,
+   "oa_id": "W2962814013",
+   "depth": 1
+  },
+  "W3100779497": {
+   "title": "Federated Learning for Healthcare Informatics",
+   "year": 2020,
+   "cites": 1428,
+   "oa_id": "W3100779497",
+   "depth": 1
+  },
+  "W2408141691": {
+   "title": "Transferability in Machine Learning: from Phenomena to Black-Box Attacks using Adversarial Samples",
+   "year": 2016,
+   "cites": 1420,
+   "oa_id": "W2408141691",
+   "depth": 1
+  },
+  "W3169651898": {
+   "title": "Towards Total Recall in Industrial Anomaly Detection",
+   "year": 2022,
+   "cites": 1415,
+   "oa_id": "W3169651898",
+   "depth": 1
+  }
+ },
+ "edges": [
+  {
+   "src": "W1821462560",
+   "dst": "W1534477342",
+   "rel": "cites"
+  },
+  {
+   "src": "W1821462560",
+   "dst": "W1904365287",
+   "rel": "cites"
+  },
+  {
+   "src": "W1821462560",
+   "dst": "W2095705004",
+   "rel": "cites"
+  },
+  {
+   "src": "W1821462560",
+   "dst": "W2150884987",
+   "rel": "cites"
+  },
+  {
+   "src": "W1821462560",
+   "dst": "W2160815625",
+   "rel": "cites"
+  },
+  {
+   "src": "W1821462560",
+   "dst": "W2163605009",
+   "rel": "cites"
+  },
+  {
+   "src": "W1821462560",
+   "dst": "W2168231600",
+   "rel": "cites"
+  },
+  {
+   "src": "W1821462560",
+   "dst": "W2294370754",
+   "rel": "cites"
+  },
+  {
+   "src": "W1821462560",
+   "dst": "W2402040300",
+   "rel": "cites"
+  },
+  {
+   "src": "W2531409750",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2964309882",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2612445135",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2981731882",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2963125010",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2891503716",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2884367402",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3159481202",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2787091153",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2978017171",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035414587",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3100789280",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2535690855",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2996290406",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2604319603",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2473930607",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2981852735",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2798991696",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3034368386",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2622826443",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2765793020",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2788388592",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3030163527",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2988916019",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2966926453",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2963466845",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2953070460",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2914237854",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2962843773",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3035160371",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2951934944",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3121523901",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3195577433",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2786808285",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W4386047745",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3149839747",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2962700793",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2964303497",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2620998106",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2963178695",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2746600820",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2626967530",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3215769467",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3176923149",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2966284335",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3105966348",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2739879705",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W4288083516",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2962369866",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3030364939",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2963140444",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W4366262984",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2963855133",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3011574394",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2951970475",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2960833983",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2962814013",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3100779497",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W2408141691",
+   "dst": "W1821462560",
+   "rel": "cites"
+  },
+  {
+   "src": "W3169651898",
+   "dst": "W1821462560",
+   "rel": "cites"
+  }
+ ]
+}

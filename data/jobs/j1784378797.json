@@ -1,0 +1,45 @@
+{
+ "id": "j1784378797",
+ "arxiv": "1503.02531",
+ "title": "Distilling the Knowledge in a Neural Network",
+ "slug": "distilling-the-knowledge-in-a-neural-network",
+ "started": 1784378797.9205,
+ "done": true,
+ "stages": [
+  {
+   "id": "fetch",
+   "label": "Скачиваю статью и извлекаю текст",
+   "eta_s": 15,
+   "status": "done",
+   "detail": "33 тыс. знаков"
+  },
+  {
+   "id": "citegraph",
+   "label": "Строю дерево цитирований (OpenAlex)",
+   "eta_s": 120,
+   "status": "done",
+   "detail": "70 papers, 69 citation edges -> /Users/vladislavkalinichenko/VSCodeProjects/Research Tree/rt/../data/citegraph.json"
+  },
+  {
+   "id": "decompose",
+   "label": "Раскладываю по осям (нужен Claude)",
+   "eta_s": 240,
+   "status": "error",
+   "detail": "Claude CLI не залогинен. Один раз в терминале: claude login — и перезапусти разбор."
+  },
+  {
+   "id": "deep",
+   "label": "Готовлю глубокий разбор",
+   "eta_s": 5,
+   "status": "skipped",
+   "detail": "создаётся командой /paper-explainer (шаблон templates/)"
+  },
+  {
+   "id": "finalize",
+   "label": "Обновляю атлас и историю",
+   "eta_s": 5,
+   "status": "done",
+   "detail": ""
+  }
+ ]
+}

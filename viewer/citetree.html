@@ -43,7 +43,9 @@ function wrapFull(t, chars){
 }
 async function boot(){
  try{
-  G = await (await fetch(ROOT+'/data/citegraph.json?'+Date.now(), {cache:'no-store'})).json();
+  const slugQ = new URLSearchParams(location.search).get('slug');
+  const src = slugQ ? `/data/citegraphs/${slugQ}.json` : '/data/citegraph.json';
+  G = await (await fetch(ROOT+src+'?'+Date.now(), {cache:'no-store'})).json();
   let ns = Object.entries(G.nodes).map(([id,n])=>({id,...n}));
   let byId = {}; ns.forEach(n=>byId[n.id]=n);
   const seed = ns.find(n=>n.seed);

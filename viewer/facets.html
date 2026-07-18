@@ -60,7 +60,10 @@ async function boot(){
   const sel = document.getElementById('paperSel');
   sel.innerHTML = slugs.map(s=>`<option value="${s}">${CARDS[s].title}${s.endsWith('-haiku')?' [haiku]':''}</option>`).join('');
   sel.onchange = ()=>{expanded.clear(); render(sel.value);};
-  render(slugs[0]);
+  const want = new URLSearchParams(location.search).get('paper');
+  const start = (want && slugs.includes(want)) ? want : slugs[0];
+  sel.value = start;
+  render(start);
  }catch(e){ document.getElementById('err').textContent = 'Ошибка загрузки данных: '+e+'\nЗапусти сервер из корня проекта: python3 -m http.server 8787'; }
 }
 function rerender(){ render(curSlug); }
